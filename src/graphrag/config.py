@@ -16,7 +16,7 @@ from pydantic import AliasChoices, Field, SecretStr, field_validator, model_vali
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 LLMProvider = Literal["anthropic", "ollama", "none"]
-EmbeddingProvider = Literal["sentence-transformers", "ollama", "none"]
+EmbeddingProvider = Literal["sentence-transformers", "ollama", "hashing", "none"]
 VectorBackend = Literal["numpy", "qdrant"]
 FusionMethod = Literal["rrf", "weighted"]
 
@@ -46,6 +46,8 @@ class Settings(BaseSettings):
     llm_model: str = "claude-opus-5-6"
     # Bulk extraction can run on a different (e.g. cheaper) model; empty means "use llm_model".
     extraction_model: str = ""
+    # "llm" asks llm_provider; "rules" is the model-free baseline in extraction/rules.py.
+    extractor: Literal["llm", "rules"] = "llm"
     anthropic_api_key: SecretStr | None = Field(
         default=None,
         validation_alias=AliasChoices("GRAPHRAG_ANTHROPIC_API_KEY", "ANTHROPIC_API_KEY"),
@@ -108,6 +110,7 @@ class Settings(BaseSettings):
         return {
             "llm_provider": self.llm_provider,
             "llm_model": self.llm_model,
+            "extractor": self.extractor,
             "extraction_model": self.effective_extraction_model,
             "embedding_provider": self.embedding_provider,
             "embedding_model": self.embedding_model,

@@ -1,0 +1,94 @@
+"""Model-free extraction: capitalised names and sentence co-occurrence.
+
+A baseline, not a substitute for a model. It finds proper names, guesses a type from the words in
+them, and links names that share a sentence with one relation type, ``CO_OCCURS``. It reads no
+grammar, so it cannot say *how* two things are related. Select it with
+``GRAPHRAG_EXTRACTOR=rules``; how well it does is measured by the evaluation.
+"""
+
+from __future__ import annotations
+
+import re
+from itertools import combinations
+from typing import Any
+
+from graphrag.extraction.schema import EntityCandidate, Extraction, RelationshipCandidate
+from graphrag.llm.base import LLMUnavailableError
+
+_TITLE = re.compile(r"\b(?:Dr|Mr|Mrs|Ms|Prof)\.\s+")
+_NAME = re.compile(r"\b[A-Z][A-Za-z0-9'-]*(?:\s+(?:of\s+(?:the\s+)?)?[A-Z][A-Za-z0-9'-]*)*")
+_SENTENCE = re.compile(r"(?<=[.!?])\s+|\n+")
+_NOT_NAMES = frozenset(
+    "A An And Are As At But By Each For From He Her His How I If In Into It Its Of On Or Our She So "
+    "That The Their Then There These They This Those To Was We What When Where Which Who Why With "
+    "You January February March April May June July August September October November December "
+    "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()
+)
+_ORGANISATION = frozenset(
+    "Institute University Group Fund Robotics Optics Systems Cooperative Ventures Labs Inc Ltd "
+    "Company Corporation Foundation Agency Laboratory".split()
+)
+#: Names per sentence that get linked to each other; a long list sentence would otherwise explode.
+_MAX_LINKED = 6
+
+
+def _names(sentence: str) -> list[str]:
+    found: list[str] = []
+    for match in _NAME.finditer(sentence):
+        parts = match.group().split()
+        while parts and (parts[0] in _NOT_NAMES or parts[0].endswith("'s")):
+            parts = parts[1:]
+        name = " ".join(parts).removesuffix("'s")
+        if len(name) > 1 and name not in found:
+            found.append(name)
+    return found
+
+
+def _type(name: str) -> str:
+    parts = name.split()
+    if _ORGANISATION.intersection(parts):
+        return "organization"
+    if len(parts) == 2 and all(p.istitle() for p in parts):
+        return "person"
+    return "concept"
+
+
+class RuleExtractor:
+    """Stands where an ``LLMClient`` stands for extraction, and can do nothing else."""
+
+    model = "rules-v1"
+
+    def extract(self, text: str) -> Extraction:
+        entities: dict[str, EntityCandidate] = {}
+        links: dict[tuple[str, str], RelationshipCandidate] = {}
+        for sentence in _SENTENCE.split(_TITLE.sub("", text)):
+            names = _names(sentence)
+            for name in names:
+                entities.setdefault(
+                    name, EntityCandidate(name=name, type=_type(name), confidence=0.5)
+                )
+            for source, target in combinations(names[:_MAX_LINKED], 2):
+                links.setdefault(
+                    (source, target),
+                    RelationshipCandidate(
+                        source=source,
+                        target=target,
+                        type="CO_OCCURS",
+                        supporting_text=sentence.strip(),
+                        confidence=0.3,
+                    ),
+                )
+        return Extraction(entities=list(entities.values()), relationships=list(links.values()))
+
+    def generate(self, prompt: str, *, system: str | None = None, max_tokens: int = 4096) -> str:
+        raise LLMUnavailableError("the rule extractor cannot generate text")
+
+    def generate_json(
+        self,
+        prompt: str,
+        *,
+        schema: dict[str, Any],
+        system: str | None = None,
+        max_tokens: int = 4096,
+    ) -> dict[str, Any]:
+        raise LLMUnavailableError("the rule extractor cannot generate text")

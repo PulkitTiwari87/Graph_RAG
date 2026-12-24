@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from graphrag.config import Settings
+from graphrag.extraction.rules import RuleExtractor
 from graphrag.llm.anthropic_client import AnthropicClient
 from graphrag.llm.base import LLMClient, LLMUnavailableError
 from graphrag.llm.ollama_client import OllamaClient
@@ -10,6 +11,13 @@ from graphrag.llm.ollama_client import OllamaClient
 
 def build_extraction_client(settings: Settings) -> LLMClient:
     """The client for bulk extraction. Raises ``LLMUnavailableError`` when none is configured."""
+    if settings.extractor == "rules":
+        return RuleExtractor()
+    return build_client(settings)
+
+
+def build_client(settings: Settings) -> LLMClient:
+    """The configured model, for extraction, answers, routing and summaries."""
     if settings.llm_provider == "anthropic":
         # Low effort: extraction is bulk work, and thinking counts against max_tokens.
         effort = None if settings.effective_extraction_model.startswith(

@@ -95,6 +95,110 @@ CREATE TABLE IF NOT EXISTS relationship_candidates (
 CREATE INDEX IF NOT EXISTS idx_relationship_candidates_chunk ON relationship_candidates(chunk_id);
 """
 
+# The knowledge graph (rebuilt from the candidates of active chunks), what a person decided about
+# merges, community summaries (kept across rebuilds) and query traces.
+MIGRATION_0004 = """
+CREATE TABLE IF NOT EXISTS entities (
+    id TEXT PRIMARY KEY,
+    canonical_name TEXT NOT NULL,
+    normalized_name TEXT NOT NULL,
+    type TEXT NOT NULL,
+    description TEXT NOT NULL,
+    confidence REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_entities_name ON entities(normalized_name);
+
+CREATE TABLE IF NOT EXISTS entity_aliases (
+    entity_id TEXT NOT NULL REFERENCES entities(id) ON DELETE CASCADE,
+    alias TEXT NOT NULL,
+    normalized_alias TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_aliases_entity ON entity_aliases(entity_id);
+CREATE INDEX IF NOT EXISTS idx_aliases_name ON entity_aliases(normalized_alias);
+
+CREATE TABLE IF NOT EXISTS entity_mentions (
+    entity_id TEXT NOT NULL REFERENCES entities(id) ON DELETE CASCADE,
+    chunk_id TEXT NOT NULL REFERENCES chunks(id) ON DELETE CASCADE,
+    document_id TEXT NOT NULL,
+    surface TEXT NOT NULL,
+    confidence REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_mentions_entity ON entity_mentions(entity_id);
+CREATE INDEX IF NOT EXISTS idx_mentions_chunk ON entity_mentions(chunk_id);
+
+CREATE TABLE IF NOT EXISTS relationships (
+    id TEXT PRIMARY KEY,
+    source_id TEXT NOT NULL REFERENCES entities(id) ON DELETE CASCADE,
+    target_id TEXT NOT NULL REFERENCES entities(id) ON DELETE CASCADE,
+    type TEXT NOT NULL,
+    description TEXT NOT NULL,
+    weight REAL NOT NULL,
+    confidence REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_relationships_source ON relationships(source_id);
+CREATE INDEX IF NOT EXISTS idx_relationships_target ON relationships(target_id);
+
+CREATE TABLE IF NOT EXISTS relationship_evidence (
+    relationship_id TEXT NOT NULL REFERENCES relationships(id) ON DELETE CASCADE,
+    chunk_id TEXT NOT NULL REFERENCES chunks(id) ON DELETE CASCADE,
+    document_id TEXT NOT NULL,
+    supporting_text TEXT NOT NULL,
+    confidence REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_evidence_relationship ON relationship_evidence(relationship_id);
+CREATE INDEX IF NOT EXISTS idx_evidence_chunk ON relationship_evidence(chunk_id);
+
+CREATE TABLE IF NOT EXISTS merge_log (
+    kept_name TEXT NOT NULL,
+    merged_name TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    score REAL NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS merge_overrides (
+    name_a TEXT NOT NULL,
+    name_b TEXT NOT NULL,
+    merge INTEGER NOT NULL,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (name_a, name_b)
+);
+
+CREATE TABLE IF NOT EXISTS communities (
+    id TEXT PRIMARY KEY,
+    level INTEGER NOT NULL,
+    parent_id TEXT,
+    title TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    size INTEGER NOT NULL,
+    summary_status TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS community_members (
+    community_id TEXT NOT NULL REFERENCES communities(id) ON DELETE CASCADE,
+    entity_id TEXT NOT NULL REFERENCES entities(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_members_community ON community_members(community_id);
+CREATE INDEX IF NOT EXISTS idx_members_entity ON community_members(entity_id);
+
+CREATE TABLE IF NOT EXISTS community_summaries (
+    community_id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    summary TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS query_traces (
+    id TEXT PRIMARY KEY,
+    question TEXT NOT NULL,
+    strategy TEXT NOT NULL,
+    plan_json TEXT NOT NULL,
+    evidence_json TEXT NOT NULL,
+    answer_json TEXT,
+    timings_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+"""
+
 # Every statement in a migration must be safe to run twice (IF NOT EXISTS): a crash between applying
 # one and recording it re-runs it at the next start. ALTER TABLE ADD COLUMN has no such form, so the
 # first migration that needs it must also change how migrate() records versions.
@@ -102,6 +206,7 @@ MIGRATIONS: tuple[tuple[int, str], ...] = (
     (1, MIGRATION_0001),
     (2, MIGRATION_0002),
     (3, MIGRATION_0003),
+    (4, MIGRATION_0004),
 )
 
 

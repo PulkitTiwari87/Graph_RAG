@@ -16,6 +16,7 @@ from dataclasses import dataclass
 
 from graphrag.domain.models import Chunk
 from graphrag.extraction.prompts import PROMPT_VERSION, SYSTEM, user_prompt
+from graphrag.extraction.rules import RuleExtractor
 from graphrag.extraction.schema import EXTRACTION_SCHEMA, Extraction, parse_extraction
 from graphrag.llm.base import (
     LLMClient,
@@ -44,6 +45,8 @@ class ExtractionSummary:
 
 
 def extract_text(client: LLMClient, text: str, *, chunk_id: str) -> Extraction:
+    if isinstance(client, RuleExtractor):
+        return client.extract(text)
     reply = client.generate_json(
         user_prompt(text), schema=EXTRACTION_SCHEMA, system=SYSTEM, max_tokens=MAX_TOKENS
     )

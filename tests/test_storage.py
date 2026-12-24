@@ -57,7 +57,7 @@ def test_migrate_is_idempotent(settings: Settings) -> None:
         tables = {
             r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")
         }
-        assert versions == [1, 2, 3]
+        assert versions == [1, 2, 3, 4]
         assert {"documents", "chunks", "jobs", "schema_migrations"} <= tables
     finally:
         conn.close()
