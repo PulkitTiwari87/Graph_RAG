@@ -30,6 +30,34 @@ function report(error) {
 
 const run = (task) => task().then(() => report(null), report);
 
+// --- theme and light ---------------------------------------------------------------------------
+
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let colours = {};
+
+function theme(name) {
+  document.documentElement.dataset.theme = name;
+  for (const b of document.querySelectorAll("[data-set]")) b.setAttribute("aria-pressed", b.dataset.set === name);
+  const css = getComputedStyle(document.documentElement);
+  colours = Object.fromEntries(["a", "b", "c", "ink", "quiet"].map((k) => [k, css.getPropertyValue("--" + k).trim()]));
+  try { localStorage.setItem("theme", name); } catch {}
+}
+let savedTheme = "aurora";
+try { savedTheme = localStorage.getItem("theme") || savedTheme; } catch {}
+theme(savedTheme); // the same choice as on the landing page
+for (const b of document.querySelectorAll("[data-set]")) {
+  b.addEventListener("click", () => { theme(b.dataset.set); if (!$("graph").hidden) draw(); });
+}
+
+// cards light up under the pointer
+addEventListener("pointermove", (event) => {
+  const lit = event.target.closest?.(".card");
+  if (!lit) return;
+  const box = lit.getBoundingClientRect();
+  lit.style.setProperty("--x", `${event.clientX - box.left}px`);
+  lit.style.setProperty("--y", `${event.clientY - box.top}px`);
+}, { passive: true });
+
 // --- tabs and status ---------------------------------------------------------------------------
 
 for (const tab of document.querySelectorAll("[data-tab]")) {
@@ -79,7 +107,7 @@ $("ask-form").addEventListener("submit", (event) => {
   });
 });
 
-const card = (title, ...body) => el("div", { class: "card" }, el("h3", {}, title), ...body);
+const card = (title, ...body) => el("div", { class: "card rise" }, el("h3", {}, title), ...body);
 
 function showResult(r) {
   const s = r.retrieval_strategy;
@@ -104,7 +132,24 @@ function showResult(r) {
       el("p", {}, source.text),
       el("p", { class: "muted" }, `characters ${source.char_start}–${source.char_end}, score ${source.score}`)));
   }
+  parts.forEach((part, i) => { part.style.animationDelay = `${Math.min(i, 8) * 70}ms`; });
   $("result").replaceChildren(...parts);
+}
+
+// One-click questions, offered only while the sample documents are the ones loaded.
+async function loadExamples() {
+  const { documents } = await api("/documents?status=active&limit=200");
+  if (!documents.some((d) => d.source_name.startsWith("sample/"))) return;
+  const questions = [
+    "Who runs the company that manufactures the camera used on the Porter arm?",
+    "How is Virtus Optics connected to Marlin Offshore Systems?",
+    "What are the main problems caused by cold weather?",
+  ];
+  $("examples").replaceChildren(...questions.map((q) => el("button", {
+    type: "button",
+    onclick: () => { $("question").value = q; $("ask-form").requestSubmit(); },
+  }, q)));
+  $("examples").hidden = false;
 }
 
 // --- documents ---------------------------------------------------------------------------------
@@ -249,14 +294,17 @@ function fit() {
   view.y = -((top + bottom) / 2) * view.k;
 }
 
-function draw() {
+function draw(time = performance.now()) {
   const ratio = window.devicePixelRatio || 1;
   const { width, height } = canvas.getBoundingClientRect();
-  canvas.width = width * ratio; canvas.height = height * ratio;
+  if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+    canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+  }
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  context.clearRect(0, 0, width, height);
   context.translate(width / 2 + view.x, height / 2 + view.y);
   context.scale(view.k, view.k);
-  const ink = getComputedStyle(document.body).color;
+  const { ink } = colours;
   const near = new Set(selected ? [selected] : []);
   for (const e of edges) {
     if (e.a === selected) near.add(e.b);
@@ -275,10 +323,31 @@ function draw() {
       context.fillText(e.type.replaceAll("_", " ").toLowerCase(), (e.a.x + e.b.x) / 2, (e.a.y + e.b.y) / 2);
     }
   }
+  // light running along the links: all of them, or only the selected node's
+  if (!still) {
+    edges.forEach((e, i) => {
+      if (!visible(e.a) || !visible(e.b)) return;
+      const lit = e.a === selected || e.b === selected;
+      if (selected ? !lit : i % 3) return;
+      const head = (time / (lit ? 1300 : 2600) + (i % 7) / 7) % 1;
+      const tail = Math.max(0, head - 0.25);
+      const at = (t) => [e.a.x + (e.b.x - e.a.x) * t, e.a.y + (e.b.y - e.a.y) * t];
+      const glow = context.createLinearGradient(...at(tail), ...at(head));
+      glow.addColorStop(0, "transparent");
+      glow.addColorStop(1, colours.a);
+      context.globalAlpha = 1;
+      context.strokeStyle = glow;
+      context.lineWidth = (lit ? 3 : 2) / view.k;
+      context.beginPath(); context.moveTo(...at(tail)); context.lineTo(...at(head)); context.stroke();
+    });
+  }
   for (const n of nodes) {
     if (!visible(n)) continue;
-    context.globalAlpha = selected && !near.has(n) ? 0.35 : 1;
-    context.fillStyle = colourOf($("by-community").checked ? n.community : n.type);
+    const dim = selected && !near.has(n) ? 0.3 : 1;
+    context.fillStyle = colourFor(n);
+    context.globalAlpha = 0.18 * dim; // halo
+    context.beginPath(); context.arc(n.x, n.y, radiusOf(n) * 2.4, 0, 7); context.fill();
+    context.globalAlpha = dim;
     context.beginPath(); context.arc(n.x, n.y, radiusOf(n), 0, 7); context.fill();
     if (nodes.length <= 80 || view.k > 0.7 || near.has(n) || n.degree > 6) {
       context.fillStyle = ink;
@@ -290,7 +359,22 @@ function draw() {
   context.globalAlpha = 1;
 }
 
-const radiusOf = (n) => (5 + Math.min(Math.sqrt(n.degree || 0) * 2, 10)) / Math.min(1, Math.sqrt(view.k));
+// Types take the theme's own colours; communities need more of them, so they keep a fixed set.
+const colourFor = (n) =>
+  $("by-community").checked
+    ? colourOf(n.community)
+    : { person: colours.b, organization: colours.c }[n.type] || colours.a;
+
+// Redraw while the graph is on screen, so the light moves.
+if (!still) {
+  const frame = (time) => {
+    if (!$("graph").hidden && !document.hidden && nodes.length) draw(time);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+const radiusOf =(n) => (5 + Math.min(Math.sqrt(n.degree || 0) * 2, 10)) / Math.min(1, Math.sqrt(view.k));
 
 function pointAt(event) {
   const box = canvas.getBoundingClientRect();
@@ -359,8 +443,8 @@ async function select(node) {
 }
 
 $("graph-reset").addEventListener("click", () => run(() => loadGraph()));
-$("graph-type").addEventListener("change", draw);
-$("by-community").addEventListener("change", draw);
+$("graph-type").addEventListener("change", () => draw());
+$("by-community").addEventListener("change", () => draw());
 window.addEventListener("resize", () => !$("graph").hidden && draw());
 $("graph-search").addEventListener("change", () => run(async () => {
   const q = $("graph-search").value.trim();
@@ -373,3 +457,4 @@ $("graph-search").addEventListener("change", () => run(async () => {
 }));
 
 run(loadStatus);
+run(loadExamples);

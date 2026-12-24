@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="aurora">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <header>
     <strong>GraphRAG</strong>
     <nav role="tablist">
@@ -21,10 +22,13 @@
 
   <main>
     <section id="ask">
-      <form id="ask-form">
+      <h2>Ask your <span class="grad">documents</span></h2>
+      <p class="lead">Every result shows the passages it came from and the relationships it followed.</p>
+      <form id="ask-form" class="card">
         <label for="question">Question</label>
         <textarea id="question" rows="2" required maxlength="2000"
           placeholder="Who advised the engineer who leads engineering at Lumen Robotics?"></textarea>
+        <div class="examples" id="examples" hidden></div>
         <div class="row">
           <label>Retrieval
             <select id="strategy">
@@ -46,33 +50,45 @@
     </section>
 
     <section id="graph" hidden>
+      <h2>Walk the <span class="grad">graph</span></h2>
+      <p class="lead">Click a node to see where it came from. Double-click to focus on it. Drag to move, scroll to zoom.</p>
       <div class="row">
         <input id="graph-search" type="search" placeholder="Find an entity" aria-label="Find an entity">
         <select id="graph-type" aria-label="Filter by type"><option value="">all types</option></select>
         <label><input type="checkbox" id="by-community"> colour by community</label>
         <button id="graph-reset" type="button">Show all</button>
-        <span id="graph-count"></span>
+        <span id="graph-count" class="muted"></span>
       </div>
       <div class="split">
         <canvas id="canvas" aria-label="Knowledge graph. Drag to pan, scroll to zoom, double-click a node to focus on it."></canvas>
-        <aside id="detail"><p class="muted">Click a node to see where it came from. Double-click to focus on it.</p></aside>
+        <aside id="detail"><p class="muted">Nothing selected yet.</p></aside>
       </div>
     </section>
 
     <section id="documents" hidden>
-      <form id="upload-form" class="row">
+      <h2>Your <span class="grad">library</span></h2>
+      <p class="lead">Add a file, then extract its entities into the graph.</p>
+      <form id="upload-form" class="card row">
         <input type="file" id="file" required aria-label="File to add"
           accept=".txt,.text,.md,.markdown,.csv,.json,.docx,.pdf">
         <button type="submit" class="primary">Add document</button>
         <span id="upload-state" aria-live="polite"></span>
       </form>
-      <table>
-        <thead><tr><th>Document</th><th>Version</th><th>Status</th><th>Chunks</th><th></th></tr></thead>
-        <tbody id="document-rows"></tbody>
-      </table>
+      <div class="card scroll">
+        <table>
+          <thead><tr><th>Document</th><th>Version</th><th>Status</th><th>Chunks</th><th></th></tr></thead>
+          <tbody id="document-rows"></tbody>
+        </table>
+      </div>
       <div id="chunks"></div>
     </section>
   </main>
+
+  <div class="themes" role="group" aria-label="Theme">
+    <button type="button" data-set="aurora">Aurora</button>
+    <button type="button" data-set="candy">Candy</button>
+    <button type="button" data-set="daylight">Daylight</button>
+  </div>
   <script src="/static/app.js"></script>
 </body>
 </html>
