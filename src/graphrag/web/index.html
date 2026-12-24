@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GraphRAG app</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <strong>GraphRAG</strong>
+    <nav role="tablist">
+      <button role="tab" data-tab="ask" aria-selected="true">Ask</button>
+      <button role="tab" data-tab="graph" aria-selected="false">Graph</button>
+      <button role="tab" data-tab="documents" aria-selected="false">Documents</button>
+    </nav>
+    <div id="status" aria-live="polite"></div>
+    <a href="/">How it works</a>
+  </header>
+  <p id="notice" role="alert" hidden></p>
+
+  <main>
+    <section id="ask">
+      <form id="ask-form">
+        <label for="question">Question</label>
+        <textarea id="question" rows="2" required maxlength="2000"
+          placeholder="Who advised the engineer who leads engineering at Lumen Robotics?"></textarea>
+        <div class="row">
+          <label>Retrieval
+            <select id="strategy">
+              <option value="auto">auto (router decides)</option>
+              <option value="vector">vector only</option>
+              <option value="entity">entity</option>
+              <option value="relationship">relationship</option>
+              <option value="traversal">graph traversal</option>
+              <option value="ppr">personalised PageRank</option>
+              <option value="community">community</option>
+              <option value="hybrid">hybrid</option>
+            </select>
+          </label>
+          <label id="answer-label"><input type="checkbox" id="want-answer"> write an answer</label>
+          <button type="submit" class="primary">Search</button>
+        </div>
+      </form>
+      <div id="result"></div>
+    </section>
+
+    <section id="graph" hidden>
+      <div class="row">
+        <input id="graph-search" type="search" placeholder="Find an entity" aria-label="Find an entity">
+        <select id="graph-type" aria-label="Filter by type"><option value="">all types</option></select>
+        <label><input type="checkbox" id="by-community"> colour by community</label>
+        <button id="graph-reset" type="button">Show all</button>
+        <span id="graph-count"></span>
+      </div>
+      <div class="split">
+        <canvas id="canvas" aria-label="Knowledge graph. Drag to pan, scroll to zoom, double-click a node to focus on it."></canvas>
+        <aside id="detail"><p class="muted">Click a node to see where it came from. Double-click to focus on it.</p></aside>
+      </div>
+    </section>
+
+    <section id="documents" hidden>
+      <form id="upload-form" class="row">
+        <input type="file" id="file" required aria-label="File to add"
+          accept=".txt,.text,.md,.markdown,.csv,.json,.docx,.pdf">
+        <button type="submit" class="primary">Add document</button>
+        <span id="upload-state" aria-live="polite"></span>
+      </form>
+      <table>
+        <thead><tr><th>Document</th><th>Version</th><th>Status</th><th>Chunks</th><th></th></tr></thead>
+        <tbody id="document-rows"></tbody>
+      </table>
+      <div id="chunks"></div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

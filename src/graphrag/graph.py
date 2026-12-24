@@ -24,6 +24,9 @@ import numpy as np
 
 from graphrag.config import Settings
 from graphrag.embeddings import EmbeddingError, build_embedder
+from graphrag.extraction.extractor import extract_document
+from graphrag.ingestion.pipeline import run_ingest
+from graphrag.llm.factory import build_extraction_client
 from graphrag.resolution import Mention, normalise, resolve
 from graphrag.vector import NumpyVectorStore, sync
 
@@ -334,6 +337,17 @@ def refresh_index(
     store = NumpyVectorStore(settings.vector_path)
     sync(conn, store, embedder, batch_size=settings.embedding_batch_size)
     return stats
+
+
+def index_documents(
+    conn: sqlite3.Connection, settings: Settings, documents: dict[str, str]
+) -> dict[str, int]:
+    """Ingest, extract with the configured extractor, build the graph and embed, in one go."""
+    client = build_extraction_client(settings)
+    for name, text in documents.items():
+        result = run_ingest(conn, settings, source_name=name, raw_bytes=text.encode("utf-8"))
+        extract_document(conn, client, result.document.id)
+    return refresh_index(conn, settings)
 
 
 # --- reads with provenance --------------------------------------------------------------------

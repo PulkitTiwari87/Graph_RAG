@@ -1,0 +1,41 @@
+/* GraphRAG web app. */
+:root {
+  --bg: #fbfaf7; --panel: #fff; --ink: #1c2024; --muted: #626a73; --line: #dedbd3;
+  --accent: #0f6e6e; --accent-ink: #fff; --bad: #a12b2b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14171a; --panel: #1c2024; --ink: #e8e6e1; --muted: #9aa3ac; --line: #30363c;
+    --accent: #4fc3b5; --accent-ink: #0b1514; --bad: #ff8d85; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 10px 20px;
+  border-bottom: 1px solid var(--line); background: var(--panel); }
+header a { margin-left: auto; color: var(--accent); }
+nav { display: flex; gap: 4px; }
+nav button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+#status { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); border-radius: 99px; padding: 0 9px; font-size: 12px; color: var(--muted); }
+main { padding: 16px 20px; max-width: 1400px; margin: 0 auto; }
+button, input, select, textarea { font: inherit; color: inherit; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+button { cursor: pointer; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+textarea { width: 100%; display: block; margin: 4px 0 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.muted { color: var(--muted); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+.card h3 { margin: 0 0 4px; font-size: 14px; }
+.card p { margin: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 12px; }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+canvas { width: 100%; height: 68vh; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; touch-action: none; cursor: grab; }
+aside { max-height: 68vh; overflow: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+td button.link { border: 0; padding: 0; background: none; color: var(--accent); text-align: left; }
+#notice { margin: 0; padding: 8px 20px; color: var(--bad); border-bottom: 1px solid var(--line); }

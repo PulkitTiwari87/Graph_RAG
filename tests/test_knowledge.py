@@ -11,6 +11,7 @@ import numpy as np
 from fastapi.testclient import TestClient
 from tests.fake_llm import FakeLLM
 
+from graphrag.__main__ import demo_settings, load_demo
 from graphrag.api.app import create_app
 from graphrag.config import Settings
 from graphrag.embeddings import HashingEmbedder
@@ -83,6 +84,14 @@ def test_sync_embeds_active_chunks_once_and_drops_superseded_ones(
 
 def test_the_store_searches_nothing_without_complaint(tmp_path: Path) -> None:
     assert NumpyVectorStore(tmp_path).search("chunk", "m", np.ones(4), 3) == []
+
+
+def test_of_joins_an_institution_name_but_not_a_person_and_their_employer() -> None:
+    text = "Ines Halloran of the Northgate Institute studied at the University of Tartu."
+
+    names = {e.name for e in RuleExtractor().extract(text).entities}
+
+    assert names == {"Ines Halloran", "Northgate Institute", "University of Tartu"}
 
 
 # --- resolution and graph --------------------------------------------------------------------
@@ -291,6 +300,19 @@ def test_an_extraction_job_leaves_the_graph_built(settings: Settings) -> None:
     assert "Mara Velling" in [n["canonical_name"] for n in view["nodes"]] and view["edges"]
     assert "Mara Velling" in [e["name"] for e in found["entities"]]
     assert found["sources"][0]["source_name"] == "uploads/a.txt"
+
+
+def test_the_demo_loads_the_sample_documents_once_and_serves_the_app(tmp_path: Path) -> None:
+    demo = demo_settings().model_copy(update={"data_dir": tmp_path / "demo"})
+
+    assert load_demo(demo) == 12
+    assert load_demo(demo) == 12  # a second start does not load them again
+
+    with TestClient(create_app(demo)) as client:
+        assert "GraphRAG" in client.get("/app").text
+        assert client.get("/static/app.js").status_code == 200
+        assert client.get("/api/graph/stats").json()["entities"] >= 30
+        assert client.get("/api/graph/communities").json()["communities"]
 
 
 # --- rule extraction -------------------------------------------------------------------------

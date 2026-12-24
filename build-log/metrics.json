@@ -1,0 +1,117 @@
+{
+  "takenAt": "2026-12-23T03:41:07.068Z",
+  "events": {
+    "messages": 10,
+    "hires": 7,
+    "agentExits": 3,
+    "archived": 4
+  },
+  "agents": [
+    {
+      "id": "orion",
+      "calls": 60,
+      "input": 118,
+      "output": 48087,
+      "cacheWrite": 433995,
+      "cacheRead": 7777300,
+      "models": [
+        "<synthetic>",
+        "claude-sonnet-5",
+        "claude-opus-5"
+      ],
+      "first": "2026-12-21T19:06:49.953Z",
+      "last": "2026-12-23T03:40:43.949Z"
+    },
+    {
+      "id": "tech-lead",
+      "calls": 10,
+      "input": 20,
+      "output": 23679,
+      "cacheWrite": 109162,
+      "cacheRead": 826155,
+      "models": [
+        "claude-sonnet-5"
+      ],
+      "first": "2026-12-21T19:10:21.126Z",
+      "last": "2026-12-21T19:14:58.365Z"
+    },
+    {
+      "id": "backend-lead",
+      "calls": 0,
+      "input": 0,
+      "output": 0,
+      "cacheWrite": 0,
+      "cacheRead": 0,
+      "models": [],
+      "first": "",
+      "last": ""
+    },
+    {
+      "id": "code-reviewer",
+      "calls": 0,
+      "input": 0,
+      "output": 0,
+      "cacheWrite": 0,
+      "cacheRead": 0,
+      "models": [],
+      "first": "",
+      "last": ""
+    },
+    {
+      "id": "qa-tester",
+      "calls": 0,
+      "input": 0,
+      "output": 0,
+      "cacheWrite": 0,
+      "cacheRead": 0,
+      "models": [],
+      "first": "",
+      "last": ""
+    },
+    {
+      "id": "forge",
+      "calls": 15,
+      "input": 30,
+      "output": 2498,
+      "cacheWrite": 117270,
+      "cacheRead": 1476296,
+      "models": [
+        "claude-opus-5"
+      ],
+      "first": "2026-12-23T03:34:25.614Z",
+      "last": "2026-12-23T03:38:38.125Z"
+    },
+    {
+      "id": "lens",
+      "calls": 0,
+      "input": 0,
+      "output": 0,
+      "cacheWrite": 0,
+      "cacheRead": 0,
+      "models": [],
+      "first": "",
+      "last": ""
+    },
+    {
+      "id": "probe",
+      "calls": 0,
+      "input": 0,
+      "output": 0,
+      "cacheWrite": 0,
+      "cacheRead": 0,
+      "models": [],
+      "first": "",
+      "last": ""
+    }
+  ],
+  "code": {
+    "src": {
+      "files": 5,
+      "loc": 233
+    },
+    "tests": {
+      "files": 3,
+      "loc": 132
+    }
+  }
+}

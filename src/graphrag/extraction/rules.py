@@ -29,6 +29,8 @@ _ORGANISATION_TEXT = """
     Company Corporation Foundation Agency Laboratory
 """
 _NOT_NAMES = frozenset(_SKIP_TEXT.split())
+#: Words after which "of" continues the same name.
+_HEADS = frozenset(("University", "Institute", "Bank", "Ministry", "Department", "Society"))
 _ORGANISATION = frozenset(_ORGANISATION_TEXT.split())
 #: Names per sentence that get linked to each other; a long list sentence would otherwise explode.
 _MAX_LINKED = 6
@@ -37,13 +39,22 @@ _MAX_LINKED = 6
 def _names(sentence: str) -> list[str]:
     found: list[str] = []
     for match in _NAME.finditer(sentence):
-        parts = match.group().split()
-        while parts and (parts[0] in _NOT_NAMES or parts[0].endswith("'s")):
-            parts = parts[1:]
-        name = " ".join(parts).removesuffix("'s")
-        if len(name) > 1 and name not in found:
-            found.append(name)
+        for candidate in _split_of(match.group()):
+            parts = candidate.split()
+            while parts and (parts[0] in _NOT_NAMES or parts[0].endswith("'s")):
+                parts = parts[1:]
+            name = " ".join(parts).removesuffix("'s")
+            if len(name) > 1 and name not in found:
+                found.append(name)
     return found
+
+
+def _split_of(phrase: str) -> list[str]:
+    """"University of Tartu" is one name; "Ines Halloran of the Northgate Institute" is two."""
+    head, of, tail = phrase.partition(" of ")
+    if not of or head.split()[-1] in _HEADS:
+        return [phrase]
+    return [head, *_split_of(tail.removeprefix("the "))]
 
 
 def _type(name: str) -> str:

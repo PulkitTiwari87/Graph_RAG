@@ -17,7 +17,8 @@ from typing import Any
 
 from fastapi import APIRouter, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from graphrag import __version__
@@ -34,6 +35,7 @@ from graphrag.storage.db import connect, migrate
 from graphrag.storage.jobs import JobRepo
 
 log = logging.getLogger("graphrag.api")
+WEB = Path(__file__).resolve().parent.parent / "web"
 
 
 def _error(
@@ -181,4 +183,15 @@ def create_app(
     app.include_router(documents_router, prefix="/api")
     app.include_router(jobs_router, prefix="/api")
     app.include_router(knowledge_router, prefix="/api")
+
+    # The pages: how it works at /, the app at /app, their files under /static.
+    @app.get("/", include_in_schema=False)
+    def landing() -> FileResponse:
+        return FileResponse(WEB / "landing.html")
+
+    @app.get("/app", include_in_schema=False)
+    def web_app() -> FileResponse:
+        return FileResponse(WEB / "index.html")
+
+    app.mount("/static", StaticFiles(directory=WEB), name="static")
     return app
