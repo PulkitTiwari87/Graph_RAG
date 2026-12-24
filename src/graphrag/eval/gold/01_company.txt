@@ -1,0 +1,1 @@
+Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask. The company builds warehouse robots. Its first product, the Porter arm, sorts parcels using the OpenGrip control software. In 2023 Lumen Robotics opened a second office in Riga. Velling serves as chief executive, while Kask leads engineering.

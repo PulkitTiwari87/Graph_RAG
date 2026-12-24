@@ -1,0 +1,53 @@
+{
+  "01_company.txt": {
+    "entities": [
+      {"name": "Lumen Robotics", "aliases": []},
+      {"name": "Tallinn", "aliases": []},
+      {"name": "Mara Velling", "aliases": ["Velling"]},
+      {"name": "Teodor Kask", "aliases": ["Kask"]},
+      {"name": "Porter arm", "aliases": ["Porter"]},
+      {"name": "OpenGrip", "aliases": ["OpenGrip control software"]},
+      {"name": "Riga", "aliases": []}
+    ],
+    "relationships": [
+      ["Mara Velling", "Lumen Robotics"],
+      ["Teodor Kask", "Lumen Robotics"],
+      ["Lumen Robotics", "Tallinn"],
+      ["Lumen Robotics", "Porter arm"],
+      ["Porter arm", "OpenGrip"],
+      ["Lumen Robotics", "Riga"]
+    ]
+  },
+  "02_partnership.txt": {
+    "entities": [
+      {"name": "Baltic Freight Group", "aliases": []},
+      {"name": "Lumen Robotics", "aliases": []},
+      {"name": "Porter arm", "aliases": ["Porter"]},
+      {"name": "Klaipeda hub", "aliases": ["Klaipeda"]},
+      {"name": "Jonas Petrauskas", "aliases": ["Petrauskas"]}
+    ],
+    "relationships": [
+      ["Baltic Freight Group", "Lumen Robotics"],
+      ["Baltic Freight Group", "Porter arm"],
+      ["Jonas Petrauskas", "Baltic Freight Group"],
+      ["Baltic Freight Group", "Klaipeda hub"]
+    ]
+  },
+  "03_research.txt": {
+    "entities": [
+      {"name": "Ines Halloran", "aliases": ["Dr. Ines Halloran", "Halloran"]},
+      {"name": "Northgate Institute", "aliases": []},
+      {"name": "SoftTouch", "aliases": ["SoftTouch method"]},
+      {"name": "OpenGrip", "aliases": []},
+      {"name": "Baltic Science Fund", "aliases": []},
+      {"name": "Teodor Kask", "aliases": ["Kask"]}
+    ],
+    "relationships": [
+      ["Ines Halloran", "Northgate Institute"],
+      ["Ines Halloran", "SoftTouch"],
+      ["OpenGrip", "SoftTouch"],
+      ["Baltic Science Fund", "Northgate Institute"],
+      ["Ines Halloran", "Teodor Kask"]
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+# environments and secrets
+.venv/
+.env
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# runtime data (graph database, vectors, uploads, evaluation outputs)
+data/
+*.sqlite3
+*.sqlite3-*
+
+# build-log captures and raw numbers stay local
+build-log/frames/
