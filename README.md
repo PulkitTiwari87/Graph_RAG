@@ -89,7 +89,22 @@ it on your own machine, or put it behind something that has.
 .venv/Scripts/python.exe -m ruff check .
 ```
 
-`docker compose up --build` should run the app in a container; the image has not been built yet.
+## Docker
+
+```powershell
+docker compose up --build
+```
+
+Then open http://127.0.0.1:8000. If that port is taken, set `GRAPHRAG_API_PORT`.
+
+- **Compose reads `.env`**, so the container uses the same providers and Gemini key as `serve`, and
+  `docker inspect` on this machine can show that key. To run with no provider, put
+  `GRAPHRAG_LLM_PROVIDER=none` and `GRAPHRAG_EMBEDDING_PROVIDER=hashing` in another file and add
+  `--env-file <that file>` after `docker compose`.
+- Extraction uses the built-in rules unless `GRAPHRAG_EXTRACTOR=llm`.
+- The container starts empty, with its own storage, separate from `data/`.
+- The image reads Word and PDF files. It does not include the Claude or Qdrant packages, so those two
+  settings do not work in it.
 
 | Document | What it answers |
 | --- | --- |

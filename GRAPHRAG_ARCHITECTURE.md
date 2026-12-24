@@ -182,7 +182,7 @@ Asynchronous ingestion jobs (in-process worker with a persisted queue first), re
 embedding calls (the Anthropic SDK already retries), batch embedding, caching of embeddings by content
 hash and of community summaries, SQLite indexes on every foreign key and normalised name, per-IP rate
 limiting on the query endpoint, structured logs with request ids, `.env`-based configuration, a Dockerfile
-and compose file (API plus optional Qdrant). Scale ceiling of the default stack: roughly 10^5 entities
+and compose file (the API only; it has no Qdrant service). Scale ceiling of the default stack: roughly 10^5 entities
 and 10^6 edges in memory; beyond that, swap the graph store adapter (Neo4j) and the vector store (Qdrant server).
 
 ## 12. Block diagram (drawn by the Hivedesk Architecture board)

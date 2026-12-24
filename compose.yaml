@@ -1,12 +1,16 @@
 # The API and app. It has no login, so the port is published on this machine only.
+# Compose reads .env by itself, so the container is set up like `python -m graphrag serve`,
+# except that extraction uses the rules unless GRAPHRAG_EXTRACTOR says otherwise.
 services:
   graphrag:
     build: .
-    ports: ["127.0.0.1:8000:8000"]
+    ports: ["127.0.0.1:${GRAPHRAG_API_PORT:-8000}:8000"]
     volumes: ["graphrag-data:/data"]
     environment:
       GRAPHRAG_EXTRACTOR: ${GRAPHRAG_EXTRACTOR:-rules}
       GRAPHRAG_EMBEDDING_PROVIDER: ${GRAPHRAG_EMBEDDING_PROVIDER:-hashing}
       GRAPHRAG_LLM_PROVIDER: ${GRAPHRAG_LLM_PROVIDER:-none}
+      # Blank is ignored. When set, `docker inspect` on this machine can show it.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
 volumes:
   graphrag-data:
