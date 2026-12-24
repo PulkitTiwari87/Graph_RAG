@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import math
 import re
 import sqlite3
@@ -27,17 +28,22 @@ from typing import Any
 import networkx as nx
 
 from graphrag.config import Settings
-from graphrag.embeddings import HashingEmbedder
+from graphrag.embeddings import Embedder, build_embedder
 from graphrag.eval.metrics import Score, score_entities, score_relationships
 from graphrag.extraction import extractor
 from graphrag.extraction.rules import RuleExtractor
 from graphrag.extraction.schema import EntityCandidate, Extraction, RelationshipCandidate
+from graphrag.generation import answer, collect_evidence
 from graphrag.graph import list_entities, projection, refresh_index
 from graphrag.ingestion.pipeline import run_ingest
+from graphrag.llm.base import LLMClient, LLMError
+from graphrag.llm.factory import build_extraction_client
 from graphrag.resolution import normalise
 from graphrag.retrieval import Index, retrieve
 from graphrag.storage.db import connect, migrate
 from graphrag.vector import NumpyVectorStore
+
+log = logging.getLogger("graphrag.eval")
 
 HERE = Path(__file__).parent
 CAVEAT = (
@@ -97,15 +103,24 @@ def _mean(values: Iterable[float]) -> float:
 
 
 def _evaluate(
-    corpus: dict[str, Any], questions: list[dict[str, Any]], client: RuleExtractor
+    corpus: dict[str, Any],
+    questions: list[dict[str, Any]],
+    client: LLMClient,
+    live: Settings | None = None,
 ) -> dict[str, Any]:
+    """Model-free unless ``live`` settings are given; then its embedder is used and every
+    question is also answered."""
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
-        settings = Settings(
-            data_dir=Path(folder),
-            extractor="rules",
-            embedding_provider="hashing",
-            llm_provider="none",
-            _env_file=None,  # type: ignore[call-arg]
+        settings = (
+            live.model_copy(update={"data_dir": Path(folder)})
+            if live
+            else Settings(
+                data_dir=Path(folder),
+                extractor="rules",
+                embedding_provider="hashing",
+                llm_provider="none",
+                _env_file=None,  # type: ignore[call-arg]
+            )
         )
         conn = connect(settings.db_path)
         try:
@@ -129,7 +144,7 @@ def _evaluate(
                     " JOIN documents d ON d.id = c.document_id"
                 )
             }
-            store, embedder = NumpyVectorStore(settings.vector_path), HashingEmbedder()
+            store, embedder = NumpyVectorStore(settings.vector_path), build_embedder(settings)
             systems: dict[str, Any] = {}
             for label, strategy in SYSTEMS.items():
                 scored: list[tuple[str, dict[str, float]]] = []
@@ -159,6 +174,9 @@ def _evaluate(
                 }
             drawing = _drawing(conn)
             resolution = resolution_scores(conn, corpus)
+            answers = (
+                _answers(conn, store, embedder, client, questions, names) if live else None
+            )
         finally:
             conn.close()
     return {
@@ -168,6 +186,45 @@ def _evaluate(
         "build_peak_mb": round(peak / 1_000_000, 1),
         "drawing": drawing,
         "resolution": resolution,
+        "answers": answers,
+    }
+
+
+def _answers(
+    conn: sqlite3.Connection,
+    store: NumpyVectorStore,
+    embedder: Embedder,
+    client: LLMClient,
+    questions: list[dict[str, Any]],
+    names: dict[str, str],
+) -> dict[str, Any]:
+    """Answer every question and check what can be checked by program: did it cite a document that
+    holds the answer, and did it decline when none does?"""
+    cited_right, answered, refused, failed = [], 0, [], 0
+    for item in questions:
+        found = retrieve(Index(conn, store, embedder), item["q"], strategy="auto", top_k=5)
+        evidence = collect_evidence(conn, found.fused)
+        try:
+            reply = answer(client, item["q"], evidence, [])
+        except LLMError as exc:
+            log.warning("question not answered: %s", type(exc).__name__)
+            failed += 1
+            continue
+        if not item["docs"]:
+            refused.append(float(reply["insufficient_evidence"]))
+            continue
+        answered += not reply["insufficient_evidence"]
+        used = {i for claim in reply["claims"] for i in claim["evidence_ids"]}
+        cited = {e.source_name for e in evidence if e.id in used}
+        if cited:
+            cited_right.append(len(cited & set(item["docs"])) / len(cited))
+    answerable = sum(1 for q in questions if q["docs"])
+    return {
+        "answerable": answerable,
+        "answered": answered,
+        "citation_precision": _mean(cited_right),
+        "unanswerable_declined": _mean(refused),
+        "failed": failed,
     }
 
 
@@ -220,11 +277,13 @@ def _drawing(conn: sqlite3.Connection) -> dict[str, Any]:
     }
 
 
-def extraction_scores(corpus: dict[str, Any]) -> dict[str, Any]:
-    """How much of the hand-labelled entities and relationships the rule extractor finds."""
+def extraction_scores(
+    corpus: dict[str, Any], client: LLMClient | None = None
+) -> dict[str, Any]:
+    """How much of the hand-labelled entities and relationships an extractor finds."""
     entities, relations = Score(0, 0, 0), Score(0, 0, 0)
-    for document in corpus.values():
-        found = RuleExtractor().extract(document["text"])
+    for name, document in corpus.items():
+        found = extractor.extract_text(client or RuleExtractor(), document["text"], chunk_id=name)
         gold = [
             {"name": parts[0], "aliases": parts[1:]}
             for parts in (entry.split("|") for entry in document["entities"])
@@ -359,10 +418,76 @@ def write_page(results: dict[str, Any], page: Path = PAGE) -> None:
     page.write_text(text, encoding="utf-8", newline="\n")
 
 
+def run_live(settings: Settings) -> dict[str, Any]:
+    """The same comparison with the configured model and embedder. Sends the corpus to them."""
+    # A free tier allows a few requests a minute; be prepared to wait several times.
+    settings = settings.model_copy(update={"llm_max_retries": 10})
+    corpus = json.loads((HERE / "corpus.json").read_text(encoding="utf-8"))
+    questions = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))
+    client = build_extraction_client(settings)
+    part = _evaluate(corpus, questions, client, live=settings)
+    part.pop("drawing")
+    for system in part["systems"].values():
+        system.pop("rankings")
+    return {
+        "model": client.model,
+        "embedder": build_embedder(settings).model,
+        "extraction": extraction_scores(corpus, client),
+        **part,
+    }
+
+
+def live_report(results: dict[str, Any]) -> str:
+    a = results["answers"]
+    return "\n".join(
+        [
+            "# Evaluation with a real model",
+            "",
+            f"`python -m graphrag.eval.runner --live` on {time.strftime('%Y-%m-%d')}:"
+            f" extraction and answers by `{results['model']}`, vectors by"
+            f" `{results['embedder']}`. The same 12"
+            " documents and 35 questions. One run; a model's replies vary between runs.",
+            "",
+            "## Extraction against the hand labels",
+            "",
+            "| | Precision | Recall | F1 |",
+            "| --- | ---: | ---: | ---: |",
+            *[
+                f"| {kind} | {s['precision']:.2f} | {s['recall']:.2f} | {s['f1']:.2f} |"
+                for kind, s in results["extraction"].items()
+            ],
+            "",
+            "## Retrieval",
+            "",
+            _table(results).replace("Word matching only", "Embedding search only"),
+            "",
+            "## Answers (router's choice of retrievers)",
+            "",
+            f"- {a['answered']} of {a['answerable']} answerable questions answered.",
+            f"- {a['citation_precision']:.0%} of cited documents hold the answer.",
+            f"- {a['unanswerable_declined']:.0%} of unanswerable questions declined.",
+            f"- {a['failed']} questions got no reply from the provider.",
+            "",
+        ]
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Retrieval comparison on the sample corpus")
     parser.add_argument("--out", type=Path, default=Path("docs/eval"))
+    parser.add_argument(
+        "--live", action="store_true", help="use the model in your settings (.env); may be billed"
+    )
     args = parser.parse_args(argv)
+    if args.live:
+        results = run_live(Settings())
+        args.out.mkdir(parents=True, exist_ok=True)
+        (args.out / "results-live.json").write_text(
+            json.dumps(results, indent=2) + "\n", encoding="utf-8"
+        )
+        (args.out / "report-live.md").write_text(live_report(results), encoding="utf-8")
+        print(live_report(results))
+        return 0
     results = run()
     write_page(results)
     args.out.mkdir(parents=True, exist_ok=True)

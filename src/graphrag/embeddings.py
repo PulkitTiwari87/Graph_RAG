@@ -129,8 +129,19 @@ class GeminiEmbedder:
         self._name = settings.gemini_embedding_model
         self.model = f"{self._name}@{self.DIMENSIONS}"
         self._client = client or gemini_http(settings)
+        #: One query is embedded several times while it is answered; ask the service once.
+        self._recent: dict[str, np.ndarray] = {}
 
     def embed(self, texts: list[str]) -> np.ndarray:
+        if len(texts) != 1:
+            return self._request(texts)
+        if texts[0] not in self._recent:
+            if len(self._recent) >= 256:
+                self._recent.pop(next(iter(self._recent)))
+            self._recent[texts[0]] = self._request(texts)
+        return self._recent[texts[0]]
+
+    def _request(self, texts: list[str]) -> np.ndarray:
         rows: list[list[float]] = []
         for start in range(0, len(texts), self.BATCH):
             requests = [

@@ -40,6 +40,7 @@ def post(client: httpx.Client, settings: Settings, path: str, body: dict[str, An
         raise LLMUnavailableError("no Gemini key is configured (GEMINI_API_KEY in .env)")
     headers = {"x-goog-api-key": settings.gemini_api_key.get_secret_value()}
     for attempt in range(settings.llm_max_retries + 1):
+        asked = 0.0
         try:
             response = client.post(path, json=body, headers=headers)
         except httpx.HTTPError as exc:
@@ -48,13 +49,27 @@ def post(client: httpx.Client, settings: Settings, path: str, body: dict[str, An
             if response.status_code == 200:
                 return response.json()
             failure = _error(response)
+            asked = _wait_asked(response)
             if not isinstance(failure, (LLMRateLimitError, LLMUnavailableError)):
                 raise failure
             if response.status_code in (401, 403, 404):
                 raise failure  # waiting will not fix a key or a model name
         if attempt < settings.llm_max_retries:
-            time.sleep(min(2 ** (attempt + 1), 60))
+            wait = asked or min(2 ** (attempt + 1), 60)
+            log.warning("%s; retrying in %ss", failure, wait)
+            time.sleep(wait)
     raise failure
+
+
+def _wait_asked(response: httpx.Response) -> float:
+    """The ``retryDelay`` a rate-limit reply names, in seconds, or 0."""
+    try:
+        for detail in response.json()["error"].get("details", []):
+            if "retryDelay" in detail:
+                return min(float(str(detail["retryDelay"]).rstrip("s")), 90.0)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        pass
+    return 0.0
 
 
 def _error(response: httpx.Response) -> LLMError:

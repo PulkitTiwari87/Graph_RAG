@@ -102,6 +102,33 @@ def test_a_rate_limit_is_retried_before_giving_up(
     assert replies == []
 
 
+def test_a_rate_limit_waits_as_long_as_the_server_asks(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    waits: list[float] = []
+    monkeypatch.setattr("graphrag.llm.gemini_client.time.sleep", waits.append)
+    limited = httpx.Response(429, json={"error": {"details": [{"retryDelay": "37s"}]}})
+    replies = [limited, _reply("hello")]
+    client = GeminiClient(_settings(settings), model="m", client=_client(lambda _: replies.pop(0)))
+
+    assert client.generate("q") == "hello"
+    assert waits == [37.0]
+
+
+def test_the_same_question_is_embedded_once(settings: Settings) -> None:
+    calls: list[int] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(1)
+        return httpx.Response(200, json={"embeddings": [{"values": [1.0, 0.0]}]})
+
+    embedder = GeminiEmbedder(_settings(settings), client=_client(handler))
+
+    first, again = embedder.embed(["who?"]), embedder.embed(["who?"])
+
+    assert len(calls) == 1 and np.allclose(first, again)
+
+
 def test_embeddings_are_sent_in_batches_and_normalised(settings: Settings) -> None:
     sizes: list[int] = []
 

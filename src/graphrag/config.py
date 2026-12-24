@@ -56,7 +56,8 @@ class Settings(BaseSettings):
         default=None,
         validation_alias=AliasChoices("GRAPHRAG_GEMINI_API_KEY", "GEMINI_API_KEY"),
     )
-    gemini_model: str = "gemini-3.8-flash"
+    # Lite: the larger flash models were often overloaded (503) when this was chosen, 2026-12-25.
+    gemini_model: str = "gemini-3.5-flash-lite"
     gemini_embedding_model: str = "gemini-embedding-001"
     ollama_base_url: str = "http://127.0.0.1:11434"
     # A pulled Ollama model tag. No default: which models exist is up to the machine.
