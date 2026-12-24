@@ -19,12 +19,12 @@ Entity resolution on the rule-built graph: 5 of 5 alternate spellings joined to 
 
 | Strategy | Recall@3 | Recall@5 | MRR | NDCG@5 | Nothing for unanswerable | Median ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Word matching only | 0.86 | 0.92 | 0.96 | 0.90 | 60% | 1.0 |
+| Word matching only | 0.86 | 0.92 | 0.96 | 0.90 | 60% | 0.9 |
 | Graph: PageRank | 0.68 | 0.74 | 0.61 | 0.59 | 60% | 1.2 |
-| Graph: traversal | 0.64 | 0.76 | 0.59 | 0.59 | 60% | 0.4 |
-| Graph: communities | 0.56 | 0.70 | 0.57 | 0.57 | 60% | 0.8 |
-| Hybrid (words + graph) | 0.83 | 0.92 | 0.86 | 0.81 | 60% | 3.3 |
-| Router picks | 0.84 | 0.92 | 0.96 | 0.89 | 60% | 2.0 |
+| Graph: traversal | 0.64 | 0.76 | 0.59 | 0.59 | 60% | 0.7 |
+| Graph: communities | 0.56 | 0.70 | 0.57 | 0.57 | 60% | 1.0 |
+| Hybrid (words + graph) | 0.84 | 0.92 | 0.92 | 0.87 | 60% | 6.3 |
+| Router picks | 0.84 | 0.92 | 0.94 | 0.89 | 60% | 2.9 |
 
 Recall@3 by question type:
 
@@ -34,7 +34,7 @@ Recall@3 by question type:
 | Graph: PageRank | 0.80 | 0.52 | 1.00 | 0.62 | 0.25 |
 | Graph: traversal | 0.80 | 0.35 | 1.00 | 0.62 | 0.25 |
 | Graph: communities | 0.40 | 0.58 | 1.00 | 0.62 | 0.17 |
-| Hybrid (words + graph) | 1.00 | 0.58 | 1.00 | 0.88 | 0.56 |
+| Hybrid (words + graph) | 1.00 | 0.58 | 1.00 | 1.00 | 0.56 |
 | Router picks | 1.00 | 0.58 | 1.00 | 1.00 | 0.56 |
 
 ## Retrieval on a graph built from the hand labels
@@ -43,12 +43,12 @@ The same retrieval code on hand-labelled names and links. It is not a perfect gr
 
 | Strategy | Recall@3 | Recall@5 | MRR | NDCG@5 | Nothing for unanswerable | Median ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Word matching only | 0.86 | 0.92 | 0.96 | 0.90 | 60% | 1.0 |
-| Graph: PageRank | 0.70 | 0.76 | 0.68 | 0.66 | 60% | 1.2 |
-| Graph: traversal | 0.68 | 0.79 | 0.72 | 0.69 | 60% | 0.4 |
-| Graph: communities | 0.62 | 0.73 | 0.59 | 0.59 | 60% | 0.8 |
-| Hybrid (words + graph) | 0.84 | 0.92 | 0.91 | 0.85 | 60% | 4.6 |
-| Router picks | 0.86 | 0.92 | 0.96 | 0.89 | 60% | 2.4 |
+| Word matching only | 0.86 | 0.92 | 0.96 | 0.90 | 60% | 0.9 |
+| Graph: PageRank | 0.70 | 0.76 | 0.68 | 0.66 | 60% | 1.4 |
+| Graph: traversal | 0.68 | 0.79 | 0.72 | 0.69 | 60% | 0.7 |
+| Graph: communities | 0.62 | 0.73 | 0.59 | 0.59 | 60% | 1.1 |
+| Hybrid (words + graph) | 0.84 | 0.92 | 0.94 | 0.88 | 60% | 5.9 |
+| Router picks | 0.86 | 0.92 | 0.96 | 0.90 | 60% | 2.8 |
 
 Recall@3 by question type:
 

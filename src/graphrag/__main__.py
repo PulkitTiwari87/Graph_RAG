@@ -50,9 +50,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m graphrag")
     parser.add_argument("command", choices=["demo", "serve"])
     parser.add_argument("--port", type=int, help="port to listen on (default: from settings)")
+    parser.add_argument(
+        "--data", type=Path, help="demo only: a different data folder (sample docs load if empty)"
+    )
     args = parser.parse_args(argv)
     if args.command == "demo":
         settings = demo_settings()
+        if args.data:
+            settings = settings.model_copy(update={"data_dir": args.data})
         print(f"sample documents indexed: {load_demo(settings)}")
     else:
         settings = get_settings()

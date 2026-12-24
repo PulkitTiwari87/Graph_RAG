@@ -170,9 +170,20 @@ async function loadDocuments() {
 
 async function showChunks(id) {
   const detail = await api(`/documents/${encodeURIComponent(id)}`);
+  // A book is thousands of passages: draw them a page at a time.
+  const list = el("div", {});
+  const more = el("button", { type: "button" }, "Show more passages");
+  let shown = 0;
+  const grow = () => {
+    list.append(...detail.chunks.slice(shown, shown + 30).map((c) => card(`passage ${c.ordinal + 1}`, el("p", {}, c.text))));
+    shown += 30;
+    more.hidden = shown >= detail.chunks.length;
+  };
+  more.addEventListener("click", grow);
+  grow();
   $("chunks").replaceChildren(
-    el("h3", {}, detail.document.source_name),
-    ...detail.chunks.map((c) => card(`chunk ${c.ordinal + 1}`, el("p", {}, c.text))));
+    el("h3", {}, `${detail.document.source_name} · ${detail.chunks.length} passages`), list, more);
+  $("chunks").scrollIntoView({ behavior: "smooth" });
 }
 
 async function extract(id, button) {
@@ -228,7 +239,8 @@ const colourOf = (key) => {
 
 async function loadGraph(center = "") {
   focus = center;
-  const data = await api(`/graph?limit=500&depth=2${center ? `&center=${encodeURIComponent(center)}` : ""}`);
+  // the best-connected 150: more than that is a ball of lines; search or double-click reaches the rest
+  const data = await api(`/graph?limit=150&depth=2${center ? `&center=${encodeURIComponent(center)}` : ""}`);
   const byId = new Map();
   nodes = data.nodes.map((n, i) => {
     const angle = i * 2.4, radius = 12 * Math.sqrt(i + 1); // spread on a spiral to start
@@ -237,6 +249,8 @@ async function loadGraph(center = "") {
     return node;
   });
   edges = data.edges.map((e) => ({ ...e, a: byId.get(e.source_id), b: byId.get(e.target_id) })).filter((e) => e.a && e.b);
+  // in a large graph only the best-connected are named until you zoom in
+  [...nodes].sort((p, q) => q.degree - p.degree).slice(0, 30).forEach((n) => { n.major = true; });
   const types = [...new Set(nodes.map((n) => n.type))].sort();
   const chosen = $("graph-type").value;
   $("graph-type").replaceChildren(el("option", { value: "" }, "all types"), ...types.map((t) => el("option", { value: t }, t)));
@@ -349,7 +363,7 @@ function draw(time = performance.now()) {
     context.beginPath(); context.arc(n.x, n.y, radiusOf(n) * 2.4, 0, 7); context.fill();
     context.globalAlpha = dim;
     context.beginPath(); context.arc(n.x, n.y, radiusOf(n), 0, 7); context.fill();
-    if (nodes.length <= 80 || view.k > 0.7 || near.has(n) || n.degree > 6) {
+    if (nodes.length <= 80 || near.has(n) || n.major || view.k > 1.6) {
       context.fillStyle = ink;
       // the same size on screen at any zoom
       context.font = `${n === selected ? "bold " : ""}${12 / view.k}px system-ui`;
@@ -374,7 +388,9 @@ if (!still) {
   requestAnimationFrame(frame);
 }
 
-const radiusOf =(n) => (5 + Math.min(Math.sqrt(n.degree || 0) * 2, 10)) / Math.min(1, Math.sqrt(view.k));
+// Zooming in spreads nodes apart without inflating them; zooming out keeps them visible.
+const radiusOf = (n) =>
+  (5 + Math.min(Math.sqrt(n.degree || 0) * 2, 10)) / (view.k < 1 ? Math.sqrt(view.k) : view.k);
 
 function pointAt(event) {
   const box = canvas.getBoundingClientRect();

@@ -293,6 +293,10 @@ def detect_communities(
 def _store_communities(conn: sqlite3.Connection) -> int:
     graph = projection(conn)
     names = {r["id"]: r["canonical_name"] for r in conn.execute("SELECT * FROM entities")}
+    # Read once: a query per pair of members takes minutes on a book-sized graph.
+    links: defaultdict[str, list[tuple[str, str]]] = defaultdict(list)
+    for r in conn.execute("SELECT source_id, target_id, type FROM relationships ORDER BY id"):
+        links[r["source_id"]].append((r["target_id"], r["type"]))
     ids: list[str] = []
     for level, parent, members in detect_communities(graph):
         community_id = stable_id("community", str(level), *members)
@@ -307,14 +311,12 @@ def _store_communities(conn: sqlite3.Connection) -> int:
         else:
             # Not a written summary: a listing of the facts, which is enough to search.
             title = ", ".join(names[m] for m in top[:3])
+            inside = set(members)
             facts = [
-                f"{names[a]} {r['type'].replace('_', ' ').lower()} {names[b]}"
+                f"{names[a]} {kind.replace('_', ' ').lower()} {names[b]}"
                 for a in top
-                for b in members
-                if a != b
-                for r in conn.execute(
-                    "SELECT type FROM relationships WHERE source_id = ? AND target_id = ?", (a, b)
-                )
+                for b, kind in sorted(links[a])
+                if b in inside and a != b
             ]
             summary = f"{', '.join(names[m] for m in top)}. {'; '.join(facts[:20])}"
             status = "facts"

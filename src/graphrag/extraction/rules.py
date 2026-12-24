@@ -16,13 +16,19 @@ from graphrag.extraction.schema import EntityCandidate, Extraction, Relationship
 from graphrag.llm.base import LLMUnavailableError
 
 _TITLE = re.compile(r"\b(?:Dr|Mr|Mrs|Ms|Prof)\.\s+")
-_NAME = re.compile(r"\b[A-Z][A-Za-z0-9'-]*(?:\s+(?:of\s+(?:the\s+)?)?[A-Z][A-Za-z0-9'-]*)*")
+_CAPITAL = r"[A-ZÀ-ÖØ-Þ]"  # accented capitals too, or "Natásha" is read as "Nat"
+_NAME = re.compile(rf"\b{_CAPITAL}[\w'-]*(?:\s+(?:of\s+(?:the\s+)?)?{_CAPITAL}[\w'-]*)*")
 _SENTENCE = re.compile(r"(?<=[.!?])\s+|\n+")
 _SKIP_TEXT = """
     A An And Are As At But By Each For From He Her His How I If In Into It Its Of On Or Our She So
     That The Their Then There These They This Those To Was We What When Where Which Who Why With
     You January February March April May June July August September October November December
     Monday Tuesday Wednesday Thursday Friday Saturday Sunday
+    Yes No Oh Ah Well Now All My Our Your One Two Some Any Such Not Only Even Still Just Here Yet
+    Thus Also Indeed Perhaps Certainly Surely Nothing Something Everything Nobody Never Ever Do
+    Does Did Is Am Are Was Were Be Have Has Had Will Would Shall Should Can Could Might Must Let
+    Come Go Look See Very Much Many More Most After Before While Though Although Because Since
+    Until Unless Thank Dear Good Pray Sir Madam Chapter Book Volume Part
 """
 _ORGANISATION_TEXT = """
     Institute University Group Fund Robotics Optics Systems Cooperative Ventures Labs Inc Ltd
@@ -69,13 +75,16 @@ def _type(name: str) -> str:
 class RuleExtractor:
     """Stands where an ``LLMClient`` stands for extraction, and can do nothing else."""
 
-    model = "rules-v1"
+    model = "rules-v2"
 
     def extract(self, text: str) -> Extraction:
         entities: dict[str, EntityCandidate] = {}
         links: dict[tuple[str, str], RelationshipCandidate] = {}
-        for sentence in _SENTENCE.split(_TITLE.sub("", text)):
-            names = _names(sentence)
+        # A line in capitals is a heading. A single word also written in lower case here is a word.
+        body = "\n".join(line for line in text.split("\n") if not line.strip().isupper())
+        ordinary = {word for word in re.findall(r"\w+", body) if word.islower()}
+        for sentence in _SENTENCE.split(_TITLE.sub("", body)):
+            names = [n for n in _names(sentence) if " " in n or n.lower() not in ordinary]
             for name in names:
                 entities.setdefault(
                     name, EntityCandidate(name=name, type=_type(name), confidence=0.5)

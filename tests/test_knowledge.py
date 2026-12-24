@@ -99,6 +99,67 @@ def test_of_joins_an_institution_name_but_not_a_person_and_their_employer() -> N
     assert names == {"Ines Halloran", "Northgate Institute", "University of Tartu"}
 
 
+# Found by loading four novels (2026-12-25).
+
+
+def test_headings_and_everyday_words_are_not_names() -> None:
+    text = (
+        "CHAPTER III\n\nOh, yes. Well, said Pierre. No answer came. Now Pierre waited.\n"
+        "THE END OF THE FIRST EPILOGUE\nMoscow was quiet and the captain said the word captain."
+        " Captain!"
+    )
+
+    names = {e.name for e in RuleExtractor().extract(text).entities}
+
+    assert names == {"Pierre", "Moscow"}
+
+
+def test_fuzzy_merging_leaves_single_words_and_numbered_names_alone() -> None:
+    names = ["Prince", "Princes", "Henry VII", "Henry VIII", "Baltic Freight Group"]
+
+    clusters, merges = resolve([_mention(n) for n in [*names, "Baltic Freight Grop"]])
+
+    assert [m.reason for m in merges] == ["near-identical spelling"]
+    assert len(clusters) == 5
+
+
+def test_a_hub_entity_does_not_bury_the_passage_the_question_is_about(
+    conn: sqlite3.Connection, settings: Settings
+) -> None:
+    documents = {f"{i:02}.txt": f"Pierre walked through Moscow on day {i}." for i in range(12)}
+    documents["zz.txt"] = "Pierre married Helene in the spring."
+    _corpus(conn, settings, documents)
+    store, embedder = NumpyVectorStore(settings.vector_path), HashingEmbedder()
+    sync(conn, store, embedder)
+
+    found = retrieve(Index(conn, store, embedder), "Who married Pierre?", strategy="entity")
+
+    assert _sources(Index(conn, store, embedder), found.fused)[0] == "zz.txt"
+
+
+def test_accented_names_are_read_whole() -> None:
+    names = {e.name for e in RuleExtractor().extract("Natásha Rostóv met Hélène.").entities}
+
+    assert names == {"Natásha Rostóv", "Hélène"}
+
+
+def test_one_long_document_can_fill_the_whole_result(
+    conn: sqlite3.Connection, settings: Settings
+) -> None:
+    book = " ".join(f"The captain sailed on day {i} across the grey sea." for i in range(400))
+    run_ingest(conn, settings, source_name="book.txt", raw_bytes=book.encode())
+    run_ingest(conn, settings, source_name="note.txt", raw_bytes=b"A captain lives here.")
+    store, embedder = NumpyVectorStore(settings.vector_path), HashingEmbedder()
+    sync(conn, store, embedder)
+    index = Index(conn, store, embedder)
+
+    found = retrieve(index, "Where did the captain sail?", strategy="vector", top_k=8)
+
+    sources = _sources(index, found.fused)
+    assert len(found.fused) == 8
+    assert "note.txt" in sources  # other documents still get their place first
+
+
 # --- resolution and graph --------------------------------------------------------------------
 
 

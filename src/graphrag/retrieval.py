@@ -90,6 +90,12 @@ class Index:
             self._graph = knowledge.projection(self.conn)
         return self._graph
 
+    def closest_to(self, question: str) -> Callable[[str], tuple[float, str]]:
+        """Orders tied chunks by likeness to the question. In a large corpus one name can tie
+        hundreds of them, and their place in the book says nothing about which one is wanted."""
+        likeness = dict(self.similar("chunk", question, 1_000_000))
+        return lambda chunk_id: (-likeness.get(chunk_id, 0.0), self.order(chunk_id))
+
     def similar(self, kind: str, text: str, k: int) -> list[tuple[str, float]]:
         if self.embedder is None:
             return []
@@ -98,7 +104,7 @@ class Index:
 
 
 def _ranked(
-    scores: dict[str, float], k: int, tie: Callable[[str], str] = str
+    scores: dict[str, float], k: int, tie: Callable[[str], Any] = str
 ) -> list[tuple[str, float]]:
     # Rounded, so that float noise from summing in a different order is still a tie.
     return sorted(scores.items(), key=lambda item: (-round(item[1], 9), tie(item[0])))[:k]
@@ -154,7 +160,8 @@ def vector_search(index: Index, question: str, k: int, depth: int = 0) -> Result
 def entity_search(index: Index, question: str, k: int, depth: int = 0) -> Result:
     matched = match_entities(index, question)
     chunks = _chunks_of_entities(index, {entity: 1.0 for entity in matched})
-    return Result(chunks=_ranked(chunks, k, index.order), entities=matched)
+    tie = index.closest_to(question) if chunks else index.order
+    return Result(chunks=_ranked(chunks, k, tie), entities=matched)
 
 
 def relationship_search(index: Index, question: str, k: int, depth: int = 0) -> Result:
@@ -168,8 +175,9 @@ def relationship_search(index: Index, question: str, k: int, depth: int = 0) -> 
         for relationship_id, score in index.similar("relationship", question, k):
             weights[relationship_id] += score
     top = dict(_ranked(dict(weights), max(k, 10)))
+    tie = index.closest_to(question) if top else index.order
     return Result(
-        chunks=_ranked(_chunks_of_relationships(index, top), k, index.order),
+        chunks=_ranked(_chunks_of_relationships(index, top), k, tie),
         entities=sorted(matched),
         relationships=list(top),
     )
@@ -283,18 +291,26 @@ def fuse(
 
 
 def _diversify(index: Index, ranked: list[tuple[str, float]], k: int) -> list[tuple[str, float]]:
+    """The best ``k``, no document taking more than its share while others have something to add.
+    Places still empty are then filled in rank order, so a single long book can fill them all."""
     kept: list[tuple[str, float]] = []
+    spare: list[tuple[str, float]] = []
     per_document: defaultdict[str, int] = defaultdict(int)
     for chunk_id, score in ranked:
         row = index.conn.execute(
             "SELECT document_id FROM chunks WHERE id = ? AND superseded = 0", (chunk_id,)
         ).fetchone()
-        if row and per_document[row["document_id"]] < MAX_CHUNKS_PER_DOCUMENT:
+        if row is None:
+            continue
+        if per_document[row["document_id"]] < MAX_CHUNKS_PER_DOCUMENT:
             per_document[row["document_id"]] += 1
             kept.append((chunk_id, score))
+        else:
+            spare.append((chunk_id, score))
         if len(kept) == k:
-            break
-    return kept
+            return kept
+    chosen = {c for c, _ in kept + spare[: k - len(kept)]}
+    return [item for item in ranked if item[0] in chosen]
 
 
 # --- routing ----------------------------------------------------------------------------------

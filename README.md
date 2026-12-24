@@ -17,6 +17,14 @@ Then open <http://127.0.0.1:8000/app> for the app (ask, graph view, documents) a
 **word-matching vectors**. They are real but limited: relations are "appear in the same sentence",
 search matches words rather than meaning, and no answers are written.
 
+## Large documents
+
+Tried on four novels from Project Gutenberg (5.7 MB of text, 5,866 passages), without a model:
+indexed in about 12 s, the graph has about 6,200 entities, and a question takes 0.1 to 0.4 s. On ten
+questions with known answers, word matching had the answer in its top five passages for 7, the combined
+method for 6, and graph-only PageRank for 5. The misses are questions whose wording differs from the
+book's ("where does Darcy live" against "his estate at Pemberley"), which needs a semantic model.
+
 ## With a model
 
 Set these in `.env` (git-ignored; see `.env.example`), then run `python -m graphrag serve`.

@@ -74,6 +74,17 @@ def _compatible(a: str, b: str) -> bool:
     return a == b or a in UNTYPED or b in UNTYPED
 
 
+_NUMERAL = re.compile(r"^(?:\d+|[ivxlcdm]+)$")
+
+
+def _may_be_a_typo(a: list[str], b: list[str]) -> bool:
+    """Only full names are compared by spelling: "Prince" and "Princes" are different words, and
+    "Henry VII" is not a misprint of "Henry VIII"."""
+    if len(a) < 2 or len(a) != len(b):
+        return False
+    return [w for w in a if _NUMERAL.match(w)] == [w for w in b if _NUMERAL.match(w)]
+
+
 def _by_name_and_type(mentions: list[Mention]) -> list[Cluster]:
     named: defaultdict[str, list[Mention]] = defaultdict(list)
     for mention in mentions:
@@ -133,21 +144,30 @@ def resolve(
         merges.append(Merge(names[a], names[b], reason, round(score, 3)))
 
     words = [n.split() for n in names]
+    # Indexes, so that each name is compared with a few others and not with all of them.
+    by_name: defaultdict[str, list[int]] = defaultdict(list)
+    by_word: defaultdict[str, list[int]] = defaultdict(list)
+    by_edge: defaultdict[str, list[int]] = defaultdict(list)
+    for index, (name, parts) in enumerate(zip(names, words, strict=True)):
+        by_name[name].append(index)
+        for word in set(parts):
+            by_word[word].append(index)
+        if len(parts) > 1 and "of" not in parts:
+            for word in {parts[0], parts[-1]}:
+                by_edge[word].append(index)
+    for pair, merge in overrides.items():
+        if merge and len(pair) == 2:
+            first, second = sorted(pair)
+            for i in by_name.get(first, []):
+                for j in by_name.get(second, []):
+                    union(i, j, "decided by a person", 1.0)
+
     for i, (name, parts) in enumerate(zip(names, words, strict=True)):
-        if len(parts) == 1:
-            longer = [
-                j
-                for j, other in enumerate(words)
-                if len(other) > 1 and "of" not in other and parts[0] in (other[0], other[-1])
-            ]
-            if len(longer) == 1:
-                union(longer[0], i, "part of a longer name", 0.95)
-        for j in range(i + 1, len(names)):
-            if overrides.get(frozenset((name, names[j]))):
-                union(i, j, "decided by a person", 1.0)
+        if len(parts) == 1 and len(by_edge.get(parts[0], [])) == 1:
+            union(by_edge[parts[0]][0], i, "part of a longer name", 0.95)
+        for j in sorted({j for word in parts for j in by_word[word] if j > i}):
+            if not _may_be_a_typo(parts, words[j]):
                 continue
-            if not set(parts) & set(words[j]) and name[:3] != names[j][:3]:
-                continue  # blocking: only compare names that share a word or a prefix
             score = SequenceMatcher(None, name, names[j]).ratio()
             if score >= MERGE_AT:
                 union(i, j, "near-identical spelling", score)
