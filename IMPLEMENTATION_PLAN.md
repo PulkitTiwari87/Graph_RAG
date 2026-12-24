@@ -129,9 +129,9 @@ extraction and retrieval. Answers were then checked once with Claude, blind, wit
 (`docs/eval/review/report.md`). Answers from Gemini, or any model called through its API, are still unchecked,
 and the other unverified items below stand.
 
-M3 to M10 are built. None has been reviewed by anyone but the author, and nothing that needs a model
-has run, so these criteria are **unverified**: M2 extraction accuracy, M4 semantic retrieval, M7 answer
-quality and routing by model, M9 answer metrics. The Docker image builds and passes its health check
+M3 to M10 are built. None has been reviewed by anyone but the author. Still **unverified**: whether
+answers from a model called through its API are correct (M7, M9), routing by model, and anything with the
+Claude or Ollama APIs. The Docker image builds and passes its health check
 (M10); uploads of text, Word and PDF, search and a restart were tried in it with no provider. The Qdrant
 adapter (M4) is built and was run in embedded mode, not against a server. A 500-node graph was checked in
 the browser on four books (M8). **M5's multi-hop goal was not met:** on the sample
@@ -284,8 +284,8 @@ Full corpus (about 12 documents, 30+ questions including multi-hop, comparative,
 runners for vector, graph-only and hybrid, report, `python -m graphrag.eval run` (**paid**: state the cost first).
 
 ### M10: production readiness
-Fixes the benchmark justifies, rate limiting, caching, indexes, upload hardening (the whole file is read into memory
-before the size check, `routes_documents.py:93`), security pass, Dockerfile and compose, final docs.
+Fixes the benchmark justifies, rate limiting, caching, indexes, upload hardening (since done: an upload is read only
+to one byte past the limit, and a test covers the 413), security pass, Dockerfile and compose, final docs.
 
 ## Risks and open decisions
 
