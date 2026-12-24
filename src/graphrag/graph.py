@@ -28,7 +28,7 @@ from graphrag.extraction.extractor import extract_document
 from graphrag.ingestion.pipeline import run_ingest
 from graphrag.llm.factory import build_extraction_client
 from graphrag.resolution import Mention, normalise, resolve
-from graphrag.vector import NumpyVectorStore, sync
+from graphrag.vector import VectorStoreError, build_store, sync
 
 log = logging.getLogger("graphrag.graph")
 
@@ -348,8 +348,10 @@ def refresh_index(
     except EmbeddingError as exc:
         log.info("vectors not updated: %s", exc)
         return stats
-    store = NumpyVectorStore(settings.vector_path)
-    sync(conn, store, embedder, batch_size=settings.embedding_batch_size)
+    try:
+        sync(conn, build_store(settings), embedder, batch_size=settings.embedding_batch_size)
+    except VectorStoreError as exc:  # the database is saved; the next sync catches up
+        log.warning("vectors not updated: %s", exc)
     return stats
 
 

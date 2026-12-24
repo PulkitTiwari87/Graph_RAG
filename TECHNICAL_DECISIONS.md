@@ -18,6 +18,9 @@ Each decision lists what we chose, why, what we rejected, and when to revisit. I
   on disk (fast and exact up to ~10^5 vectors); `QdrantVectorStore` (embedded or server) as the second
   implementation, which also proves the interface.
 - **Why:** no extra service for the default path; the sibling project already uses Qdrant, so the second adapter is familiar.
+- **Built 2026-12-25:** `qdrant_store.py`, chosen by `GRAPHRAG_VECTOR_BACKEND=qdrant`. Run in embedded mode only, where it
+  returned the same top five as numpy on all 35 sample questions. Embedded Qdrant searches by brute force, so it is no
+  scale-up by itself: that needs a server, and server mode has not been run.
 - **Rejected:** FAISS (extra binary dependency, no payload filtering), a Postgres vector extension (no Postgres here).
 - **Revisit:** exact search latency above ~100 ms at the corpus size in use.
 

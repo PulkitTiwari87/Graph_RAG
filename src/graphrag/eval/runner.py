@@ -41,7 +41,7 @@ from graphrag.llm.factory import build_extraction_client
 from graphrag.resolution import normalise
 from graphrag.retrieval import Index, retrieve
 from graphrag.storage.db import connect, migrate
-from graphrag.vector import NumpyVectorStore
+from graphrag.vector import VectorStore, build_store
 
 log = logging.getLogger("graphrag.eval")
 
@@ -144,7 +144,7 @@ def _evaluate(
                     " JOIN documents d ON d.id = c.document_id"
                 )
             }
-            store, embedder = NumpyVectorStore(settings.vector_path), build_embedder(settings)
+            store, embedder = build_store(settings), build_embedder(settings)
             systems: dict[str, Any] = {}
             for label, strategy in SYSTEMS.items():
                 scored: list[tuple[str, dict[str, float]]] = []
@@ -192,7 +192,7 @@ def _evaluate(
 
 def _answers(
     conn: sqlite3.Connection,
-    store: NumpyVectorStore,
+    store: VectorStore,
     embedder: Embedder,
     client: LLMClient,
     questions: list[dict[str, Any]],

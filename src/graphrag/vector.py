@@ -1,5 +1,6 @@
 """Vector store interface, the numpy store, and keeping vectors in step with the database.
 
+``build_store`` picks the backend: numpy files by default, or Qdrant (``qdrant_store``).
 One collection per kind (chunk, entity, relationship, community). ``sync`` is the whole embedding
 pipeline: it embeds what is new or changed, drops what no longer exists, and leaves a failed batch
 un-embedded so the next run retries it. A change of embedding model rebuilds the collection.
@@ -19,6 +20,7 @@ from typing import Protocol
 
 import numpy as np
 
+from graphrag.config import Settings
 from graphrag.embeddings import Embedder, EmbeddingError
 
 log = logging.getLogger("graphrag.vector")
@@ -33,6 +35,10 @@ SOURCES = {
     " JOIN entities s ON s.id = r.source_id JOIN entities t ON t.id = r.target_id",
     "community": "SELECT id, title || '. ' || summary AS text FROM communities",
 }
+
+
+class VectorStoreError(Exception):
+    """The vector store could not be read or written."""
 
 
 class VectorStore(Protocol):
@@ -58,7 +64,7 @@ class NumpyVectorStore:
     """Exact cosine search over arrays saved as ``<kind>.npz``.
 
     ponytail: reads the file on every search. Fine to about 10^5 vectors (D2); cache it, or move to
-    the Qdrant adapter, when search latency says so.
+    a Qdrant server, when search latency says so.
     """
 
     def __init__(self, folder: Path) -> None:
@@ -97,6 +103,14 @@ class NumpyVectorStore:
         scores = matrix @ query
         best = np.argsort(-scores, kind="stable")[:k]
         return [(ids[i], float(scores[i])) for i in best if scores[i] > 0]
+
+
+def build_store(settings: Settings) -> VectorStore:
+    if settings.vector_backend == "qdrant":
+        from graphrag.qdrant_store import QdrantVectorStore  # it imports this module
+
+        return QdrantVectorStore(settings.vector_path / "qdrant", url=settings.qdrant_url)
+    return NumpyVectorStore(settings.vector_path)
 
 
 def _embed_with_retry(embedder: Embedder, texts: Sequence[str]) -> np.ndarray | None:

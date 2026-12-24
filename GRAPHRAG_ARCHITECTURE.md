@@ -1,8 +1,8 @@
 # GraphRAG architecture
 
-Status: **Implemented** except the Qdrant adapter; no language model or semantic embedding model has
-ever been run (see `IMPLEMENTATION_PLAN.md`). Built as fewer modules than section 3 lists:
-`embeddings.py`, `vector.py`, `resolution.py`, `graph.py`, `retrieval.py`, `generation.py`,
+Status: **Implemented**, with the gaps listed in `IMPLEMENTATION_PLAN.md`. Gemini has been run on the sample
+documents; Qdrant only in embedded mode. Built as fewer modules than section 3 lists:
+`embeddings.py`, `vector.py`, `qdrant_store.py`, `resolution.py`, `graph.py`, `retrieval.py`, `generation.py`,
 `api/routes_knowledge.py`, `eval/runner.py`, `web/` (our own canvas graph view, not Cytoscape).
 Why these choices: `TECHNICAL_DECISIONS.md`. Background: `docs/RESEARCH.md`.
 

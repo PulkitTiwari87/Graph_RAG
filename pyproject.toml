@@ -27,7 +27,7 @@ anthropic = ["anthropic>=1"]
 # Embeddings: local sentence-transformers pulls torch (multi-GB), so it is opt-in
 local-embeddings = ["sentence-transformers>=3"]
 # Optional vector store with an embedded mode and a server mode (same client API)
-qdrant = ["qdrant-client>=1.9"]
+qdrant = ["qdrant-client>=1.10"]
 # Document loaders beyond TXT / MD / CSV / JSON
 docs = ["pypdf>=4", "python-docx>=1.1"]
 # Entity resolution helpers
@@ -58,5 +58,5 @@ strict = true
 mypy_path = "src"
 
 [[tool.mypy.overrides]]
-module = ["anthropic", "sentence_transformers", "networkx"]  # optional extras, or no stubs
+module = ["anthropic", "sentence_transformers", "networkx", "qdrant_client"]  # extras, or no stubs
 ignore_missing_imports = true

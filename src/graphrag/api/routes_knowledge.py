@@ -25,7 +25,7 @@ from graphrag.embeddings import Embedder, EmbeddingError, build_embedder
 from graphrag.generation import answer, as_dicts, collect_evidence
 from graphrag.llm.base import LLMClient, LLMError, LLMUnavailableError
 from graphrag.llm.factory import build_client
-from graphrag.vector import NumpyVectorStore, sync
+from graphrag.vector import VectorStoreError, build_store, sync
 
 log = logging.getLogger("graphrag.api")
 
@@ -200,7 +200,10 @@ def summarise(request: Request, settings: SettingsDep, community_id: str) -> dic
         conn.commit()
         embedder = _embedder(settings)
         if embedder:
-            sync(conn, NumpyVectorStore(settings.vector_path), embedder)
+            try:
+                sync(conn, build_store(settings), embedder)
+            except VectorStoreError as exc:
+                log.warning("summary saved; vectors not updated: %s", exc)
     return {"id": community_id, "title": title, "summary": summary}
 
 
@@ -269,8 +272,8 @@ def query(request: Request, settings: SettingsDep, body: QueryRequest) -> dict[s
         )
     client = _client(settings)
     with request_connection(settings) as conn:
-        index = retrieval.Index(conn, NumpyVectorStore(settings.vector_path), _embedder(settings))
         try:
+            index = retrieval.Index(conn, build_store(settings), _embedder(settings))
             found = retrieval.retrieve(
                 index,
                 body.question,
@@ -285,6 +288,8 @@ def query(request: Request, settings: SettingsDep, body: QueryRequest) -> dict[s
             raise HTTPException(
                 status_code=503, detail=f"{exc}. Wait a minute and ask again."
             ) from exc
+        except VectorStoreError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
         evidence = collect_evidence(conn, found.fused)
         named = graph.list_entities(conn, ids=found.entities[:25], limit=25)
         related = graph.list_relationships(conn, ids=found.relationships[:25], limit=25)
