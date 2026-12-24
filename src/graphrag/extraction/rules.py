@@ -18,17 +18,18 @@ from graphrag.llm.base import LLMUnavailableError
 _TITLE = re.compile(r"\b(?:Dr|Mr|Mrs|Ms|Prof)\.\s+")
 _NAME = re.compile(r"\b[A-Z][A-Za-z0-9'-]*(?:\s+(?:of\s+(?:the\s+)?)?[A-Z][A-Za-z0-9'-]*)*")
 _SENTENCE = re.compile(r"(?<=[.!?])\s+|\n+")
-_SKIP_TEXT = (
-    "A An And Are As At But By Each For From He Her His How I If In Into It Its Of On Or Our "
-    "She So That The Their Then There These They This Those To Was We What When Where Which Who Why With "
-    "You January February March April May June July August September October November December "
-    "Monday Tuesday Wednesday Thursday Friday Saturday Sunday"
-)
+_SKIP_TEXT = """
+    A An And Are As At But By Each For From He Her His How I If In Into It Its Of On Or Our She So
+    That The Their Then There These They This Those To Was We What When Where Which Who Why With
+    You January February March April May June July August September October November December
+    Monday Tuesday Wednesday Thursday Friday Saturday Sunday
+"""
+_ORGANISATION_TEXT = """
+    Institute University Group Fund Robotics Optics Systems Cooperative Ventures Labs Inc Ltd
+    Company Corporation Foundation Agency Laboratory
+"""
 _NOT_NAMES = frozenset(_SKIP_TEXT.split())
-_ORGANISATION = frozenset(
-    "Institute University Group Fund Robotics Optics Systems Cooperative Ventures Labs Inc Ltd "
-    "Company Corporation Foundation Agency Laboratory".split()
-)
+_ORGANISATION = frozenset(_ORGANISATION_TEXT.split())
 #: Names per sentence that get linked to each other; a long list sentence would otherwise explode.
 _MAX_LINKED = 6
 

@@ -3,15 +3,20 @@
 from __future__ import annotations
 
 import sqlite3
+import time
 from pathlib import Path
 
 import networkx as nx
 import numpy as np
+from fastapi.testclient import TestClient
+from tests.fake_llm import FakeLLM
 
+from graphrag.api.app import create_app
 from graphrag.config import Settings
 from graphrag.embeddings import HashingEmbedder
 from graphrag.extraction.extractor import extract_document, extract_text
 from graphrag.extraction.rules import RuleExtractor
+from graphrag.generation import answer, collect_evidence
 from graphrag.graph import (
     build_graph,
     detect_communities,
@@ -23,6 +28,7 @@ from graphrag.graph import (
 from graphrag.ingestion.pipeline import run_ingest
 from graphrag.llm.factory import build_extraction_client
 from graphrag.resolution import Mention, resolve
+from graphrag.retrieval import Index, Result, fuse, retrieve, route
 from graphrag.vector import NumpyVectorStore, sync
 
 COMPANY = (
@@ -150,6 +156,141 @@ def test_communities_are_connected_repeatable_and_skipped_for_tiny_graphs() -> N
     assert all(nx.is_connected(graph.subgraph(members)) for _, _, members in first)
     assert len([c for c in first if c[0] == 0]) >= 2
     assert detect_communities(nx.path_graph(5)) == []
+
+
+# --- retrieval and answers -------------------------------------------------------------------
+
+WORLD = {
+    "maker.txt": "Lumen Robotics makes the Porter arm. Teodor Kask leads Lumen Robotics.",
+    "advisor.txt": "Ines Halloran advised Teodor Kask at Northgate Institute.",
+    "wind.txt": "Skerry Cooperative runs turbines near Saaremaa.",
+}
+
+
+def _index(conn: sqlite3.Connection, settings: Settings) -> Index:
+    _corpus(conn, settings, WORLD)
+    store, embedder = NumpyVectorStore(settings.vector_path), HashingEmbedder()
+    sync(conn, store, embedder)
+    return Index(conn, store, embedder)
+
+
+def _sources(index: Index, ranked: list[tuple[str, float]]) -> list[str]:
+    return [e.source_name for e in collect_evidence(index.conn, ranked)]
+
+
+def test_traversal_reaches_a_document_that_shares_no_words_with_the_question(
+    conn: sqlite3.Connection, settings: Settings
+) -> None:
+    index = _index(conn, settings)
+
+    words_only = retrieve(index, "Lumen Robotics", strategy="vector")
+    walked = retrieve(index, "Lumen Robotics", strategy="traversal", depth=2)
+
+    assert _sources(index, words_only.fused) == ["maker.txt"]
+    assert "advisor.txt" in _sources(index, walked.fused)
+    assert "wind.txt" not in _sources(index, walked.fused)
+
+
+def test_a_question_that_names_nothing_gets_nothing_from_the_graph(
+    conn: sqlite3.Connection, settings: Settings
+) -> None:
+    index = _index(conn, settings)
+
+    for strategy in ("entity", "relationship", "traversal", "ppr", "community"):
+        assert retrieve(index, "football championship", strategy=strategy).fused == []
+
+
+def test_simple_questions_use_vector_search_only(
+    conn: sqlite3.Connection, settings: Settings
+) -> None:
+    index = _index(conn, settings)
+
+    found = retrieve(index, "Where do the turbines run?")
+
+    assert found.plan.question_type == "factual"
+    assert list(found.results) == ["vector"]
+
+
+def test_the_rules_route_by_the_wording() -> None:
+    assert route("Compare Ada and Grace", 2).question_type == "comparative"
+    assert route("Summarise the main themes", 0).question_type == "global"
+    assert route("How is Ada related to Grace?", 2).question_type == "relationship"
+    assert route("Who advised the engineer of the Porter arm?", 1).question_type == "multi-hop"
+    unsure = route("Ada Grace payroll", 2, FakeLLM([{"question_type": "entity"}]))
+    assert (unsure.question_type, unsure.routed_by) == ("entity", "model")
+
+
+def test_fusion_rewards_what_two_retrievers_agree_on() -> None:
+    results = {
+        "a": Result([("x", 0.9), ("y", 0.8)]),
+        "b": Result([("z", 5.0), ("y", 4.0)]),
+    }
+
+    for method in ("rrf", "weighted"):
+        assert {c for c, _ in fuse(results, {}, method=method)} == {"x", "y", "z"}
+    assert fuse(results, {})[0][0] == "y"
+
+
+def test_citations_that_were_not_supplied_are_removed(
+    conn: sqlite3.Connection, settings: Settings
+) -> None:
+    index = _index(conn, settings)
+    evidence = collect_evidence(conn, retrieve(index, "turbines", strategy="vector").fused)
+    reply = {
+        "answer": "Skerry runs them.",
+        "claims": [
+            {"text": "Skerry runs turbines", "evidence_ids": ["E1", "E9"], "kind": "retrieved"},
+            {"text": "made up", "evidence_ids": ["E9"], "kind": "retrieved"},
+        ],
+        "reasoning_summary": "stated",
+        "insufficient_evidence": False,
+    }
+
+    checked = answer(FakeLLM([reply]), "Who runs turbines?", evidence, [])
+
+    assert [c["evidence_ids"] for c in checked["claims"]] == [["E1"]]
+    assert checked["dropped_claims"] == 1 and 0 < checked["confidence"] <= 1
+    assert answer(FakeLLM(), "?", [], [])["insufficient_evidence"] is True
+
+
+def test_the_api_serves_the_graph_and_answers_without_a_model(client: TestClient) -> None:
+    upload = client.post("/api/documents/upload", files={"file": ("a.txt", COMPANY.encode())})
+    assert upload.status_code == 200
+
+    asked = {"question": "Where was Lumen Robotics founded?", "answer": False}
+    found = client.post("/api/graphrag/query", json=asked).json()
+    stored = client.get(f"/api/graphrag/retrieval/{found['query_id']}")
+    refused = client.post("/api/graphrag/query", json={"question": "Where?"})
+
+    assert stored.status_code == 200 and stored.json()["question"] == found["question"]
+    assert refused.status_code == 503 and "query" in refused.json()["error"]["message"]
+    assert client.get("/api/graph").json() == {"nodes": [], "edges": [], "total_entities": 0}
+    unknown = client.post("/api/graphrag/query", json={"question": "x", "strategy": "?"})
+    assert unknown.status_code == 422
+
+
+def test_an_extraction_job_leaves_the_graph_built(settings: Settings) -> None:
+    rules = settings.model_copy(update={"extractor": "rules", "embedding_provider": "hashing"})
+    with TestClient(create_app(rules)) as client:
+        document = client.post(
+            "/api/documents/upload", files={"file": ("a.txt", COMPANY.encode())}
+        ).json()["document"]
+        job = client.post(f"/api/documents/{document['id']}/extract").json()
+        deadline = time.monotonic() + 10
+        while job["status"] in ("queued", "running") and time.monotonic() < deadline:
+            time.sleep(0.05)
+            job = client.get(f"/api/jobs/{job['id']}").json()
+
+        view = client.get("/api/graph").json()
+        found = client.post(
+            "/api/graphrag/query",
+            json={"question": "Who is Mara Velling?", "answer": False},
+        ).json()
+
+    assert job["status"] == "done", job
+    assert "Mara Velling" in [n["canonical_name"] for n in view["nodes"]] and view["edges"]
+    assert "Mara Velling" in [e["name"] for e in found["entities"]]
+    assert found["sources"][0]["source_name"] == "uploads/a.txt"
 
 
 # --- rule extraction -------------------------------------------------------------------------

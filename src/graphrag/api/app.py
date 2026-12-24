@@ -24,6 +24,7 @@ from graphrag import __version__
 from graphrag.api.routes_documents import INGESTION_STATUS
 from graphrag.api.routes_documents import router as documents_router
 from graphrag.api.routes_jobs import router as jobs_router
+from graphrag.api.routes_knowledge import router as knowledge_router
 from graphrag.config import Settings, get_settings
 from graphrag.extraction.worker import ClientFactory, Worker
 from graphrag.ingestion.errors import IngestionError
@@ -179,4 +180,5 @@ def create_app(
     # Everything the API serves sits under /api (GRAPHRAG_ARCHITECTURE.md), health included.
     app.include_router(documents_router, prefix="/api")
     app.include_router(jobs_router, prefix="/api")
+    app.include_router(knowledge_router, prefix="/api")
     return app

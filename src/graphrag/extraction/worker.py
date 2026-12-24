@@ -79,7 +79,12 @@ def run_job(
         return
     if summary.stopped:
         return
-    note = f"{summary.failed} of {summary.total} chunks failed" if summary.failed else None
+    try:
+        refresh_index(conn, settings)
+    except Exception:  # the extraction is stored; a rebuild can be asked for again
+        conn.rollback()
+        log.exception("job %s: the graph could not be rebuilt", job.id)
+    note =f"{summary.failed} of {summary.total} chunks failed" if summary.failed else None
     all_failed = summary.failed > 0 and summary.failed == summary.total
     finish(failed=all_failed, error=note, progress=1.0)
 
