@@ -35,7 +35,7 @@
           "global": 0.556
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 1.1,
+        "median_ms": 1.0,
         "rankings": [
           [
             "01_company.txt",
@@ -206,7 +206,7 @@
           "global": 0.25
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 1.3,
+        "median_ms": 1.2,
         "rankings": [
           [
             "01_company.txt",
@@ -534,7 +534,7 @@
           "global": 0.167
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 1.3,
+        "median_ms": 0.8,
         "rankings": [
           [
             "01_company.txt",
@@ -696,7 +696,7 @@
           "global": 0.556
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 3.8,
+        "median_ms": 3.3,
         "rankings": [
           [
             "01_company.txt",
@@ -1036,7 +1036,7 @@
       "merges": 5,
       "communities": 7
     },
-    "build_seconds": 0.16,
+    "build_seconds": 0.19,
     "build_peak_mb": 1.6,
     "drawing": {
       "nodes": [
@@ -1450,7 +1450,7 @@
           "global": 0.556
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 0.8,
+        "median_ms": 1.0,
         "rankings": [
           [
             "01_company.txt",
@@ -1621,7 +1621,7 @@
           "global": 0.25
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 1.3,
+        "median_ms": 1.2,
         "rankings": [
           [
             "01_company.txt",
@@ -2125,7 +2125,7 @@
           "global": 0.556
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 4.0,
+        "median_ms": 4.6,
         "rankings": [
           [
             "01_company.txt",
@@ -2302,7 +2302,7 @@
           "global": 0.556
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 1.9,
+        "median_ms": 2.4,
         "rankings": [
           [
             "01_company.txt",
