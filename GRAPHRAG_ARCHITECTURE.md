@@ -1,7 +1,9 @@
 # GraphRAG architecture
 
-Status: **Partly implemented**: the skeleton, document ingestion, the documents API, the LLM layer and
-per-chunk extraction exist (extraction never run against a real model). Everything else here is planned (see `IMPLEMENTATION_PLAN.md`).
+Status: **Implemented** except the Qdrant adapter; no language model or semantic embedding model has
+ever been run (see `IMPLEMENTATION_PLAN.md`). Built as fewer modules than section 3 lists:
+`embeddings.py`, `vector.py`, `resolution.py`, `graph.py`, `retrieval.py`, `generation.py`,
+`api/routes_knowledge.py`, `eval/runner.py`, `web/` (our own canvas graph view, not Cytoscape).
 Why these choices: `TECHNICAL_DECISIONS.md`. Background: `docs/RESEARCH.md`.
 
 ## 1. Goal

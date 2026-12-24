@@ -87,6 +87,15 @@ Each decision lists what we chose, why, what we rejected, and when to revisit. I
 - There is no existing frontend to extend, so no separate app: a single HTML page and JS file served by FastAPI, no build step, loading
   Cytoscape.js from a pinned CDN URL with an integrity hash. **Needs human OK** if a vendored copy is preferred (that is a file download).
 
+**Revised 2026-12-25:** Cytoscape.js was not used. The graph view is about 150 lines of our own canvas
+code in `web/app.js`: no third-party script, no CDN, nothing to download, and it runs offline. Revisit
+when graphs exceed a few hundred nodes on screen.
+
+## D15. A model-free path (added 2026-12-25)
+The owner chose to build without any model for now. `GRAPHRAG_EXTRACTOR=rules` (capitalised names,
+sentence co-occurrence) and `GRAPHRAG_EMBEDDING_PROVIDER=hashing` (hashed words) make the whole system
+run and be measured. Both are opt-in: the defaults above are unchanged, and nothing falls back to them.
+
 ## D12. Evaluation: small hand-written corpus with gold labels
 - Exact gold makes precision/recall/F1 and Recall@K computable and the benchmark reproducible and free to re-run offline for retrieval.
   Generation metrics use programmatic checks where possible (citation ids exist, cited text supports the claim by overlap) and an

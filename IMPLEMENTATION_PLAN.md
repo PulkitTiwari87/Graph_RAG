@@ -122,6 +122,13 @@ Validation met: 21 tests; ruff clean; secret never appears in repr/health; Netwo
 - **Build:** the bottleneck fixes the benchmark justifies, rate limiting, caching, indexes, Dockerfile and compose, final docs, security pass (secrets, upload handling, path traversal).
 - **Validate:** Docker image builds and passes `/api/health`; full suite green; no secret in the repo history; docs match the code.
 
+## Status 2026-12-25 (supersedes the table above and the task list below)
+
+M3 to M10 are built. None has been reviewed by anyone but the author, and nothing that needs a model
+has run, so these criteria are **unverified**: M2 extraction accuracy, M4 semantic retrieval, M7 answer
+quality and routing by model, M9 answer metrics. Not done: the Qdrant adapter (M4), the Docker image
+build (M10), a browser check of a 500-node graph (M8). Measured results: `docs/eval/report.md`.
+
 ## Task list (reviewed 2026-12-24)
 
 Everything still to do, in order. The milestone definitions above stay the source for scope and validation.

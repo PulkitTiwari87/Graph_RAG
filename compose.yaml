@@ -1,0 +1,12 @@
+# The API and app. It has no login, so the port is published on this machine only.
+services:
+  graphrag:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["graphrag-data:/data"]
+    environment:
+      GRAPHRAG_EXTRACTOR: ${GRAPHRAG_EXTRACTOR:-rules}
+      GRAPHRAG_EMBEDDING_PROVIDER: ${GRAPHRAG_EMBEDDING_PROVIDER:-hashing}
+      GRAPHRAG_LLM_PROVIDER: ${GRAPHRAG_LLM_PROVIDER:-none}
+volumes:
+  graphrag-data:
