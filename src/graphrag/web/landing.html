@@ -278,18 +278,18 @@ footer .name { font-size:clamp(60px,19vw,250px); font-weight:850; letter-spacing
     <div class="reveal">
       <h2>How useful is <span class="grad">GraphRAG</span>?</h2>
       <p class="verdict">Sometimes.<br><span class="grad">At a price.</span></p>
-      <p class="lead">Both answered the same 35 questions from 3 passages each. Claude wrote each answer from only what that search had found, and the answers were graded without knowing which search produced them.</p>
+      <p class="lead">Both answered the same 35 questions from 3 passages each. Claude wrote each answer from only what that search had found, and the answers were graded without knowing which search produced them. Here “normal RAG” matches words, not meaning.</p>
     </div>
     <div class="card reveal"><div class="scroll"><table class="nums">
       <tr><th></th><th>Normal RAG</th><th>GraphRAG</th></tr>
       <tr><td>Correct answers, of 35</td><td data-review="plain.correct">26</td><td data-review="graph.correct">29</td></tr>
       <tr><td>Correct and backed by the cited passages</td><td data-review="plain.correct_and_supported">26</td><td data-review="graph.correct_and_supported">28</td></tr>
       <tr><td>All needed documents found, of 30</td><td data-review="plain.had_all_passages">21</td><td data-review="graph.had_all_passages">22</td></tr>
-      <tr><td>Multi-step and overview questions, of 11</td><td data-review="plain.spread_correct">2</td><td data-review="graph.spread_correct">5</td></tr>
-      <tr><td>All other questions, of 24</td><td data-review="plain.other_correct">24</td><td data-review="graph.other_correct">24</td></tr>
+      <tr><td>Multi-step and overview questions, of 11 (split after the run)</td><td data-review="plain.spread_correct">2</td><td data-review="graph.spread_correct">5</td></tr>
+      <tr><td>All other questions, of 24 (split after the run)</td><td data-review="plain.other_correct">24</td><td data-review="graph.other_correct">24</td></tr>
     </table></div></div>
     <div class="two">
-      <article class="card reveal"><h3>Where the graph helped</h3><p>Questions that ask for an overview or join several documents. It sometimes picked better passages, and sometimes its links supplied a fact from a passage it had not returned. On single facts, relationships, comparisons and unanswerable questions there was no difference.</p></article>
+      <article class="card reveal"><h3>Where the graph helped</h3><p>Two overview questions and two multi-step ones. It sometimes picked better passages, and sometimes its links supplied a fact from a passage it had not returned. On single facts, relationships, comparisons and unanswerable questions there was no difference.</p></article>
       <article class="card reveal"><h3>Where it did not</h3><p>It found hardly more of the right passages, lost one question plain search answered, and still missed most multi-step ones. An answer built on a graph fact cannot cite the passage behind it.</p></article>
     </div>
     <div class="card reveal">
@@ -302,7 +302,7 @@ footer .name { font-size:clamp(60px,19vw,250px); font-weight:850; letter-spacing
         <tr><td>Correct answers</td><td class="stars"><span data-review="ratings.correct_answers">4</span> / 5</td><td>Three more, just enough to count as a difference</td></tr>
         <tr><td>Showing why</td><td class="stars"><span data-review="judgement.showing_why.score">4</span> / 5</td><td>It can show how two things are connected, each link tied to a sentence</td></tr>
         <tr><td>Cost to build</td><td class="stars"><span data-review="judgement.cost_to_build.score">1</span> / 5</td><td>A model call for every passage, repeated when a document changes</td></tr>
-        <tr><td>Overall</td><td class="stars"><span data-review="judgement.overall.score">3</span> / 5</td><td>Worth it for overview and connection questions, not for looking facts up</td></tr>
+        <tr><td>Overall</td><td class="stars"><span data-review="judgement.overall.score">3</span> / 5</td><td>It may help with overview questions; no gain on looking facts up, and it costs more to build</td></tr>
       </table></div>
     </div>
     <p class="lead reveal" style="margin-top:22px">Read these as a first sign, not proof: 12 short invented documents, one run, and Claude wrote the documents and questions, built the graph, answered and graded. “Normal RAG” here searches by matching words, not meaning; an earlier run with a semantic embedding model found no measurable advantage for the graph in finding passages. <a href="https://github.com/PulkitTiwari87/Graph_RAG/blob/main/docs/eval/review/report.md">Full results</a>.</p>

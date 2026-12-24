@@ -20,8 +20,8 @@ Rules, written before the run: [plan.md](plan.md). No provider was called. Claud
 | Wrong | 1 of 35 | 0 of 35 |
 | Declined though the documents answer it | 6 of 35 | 5 of 35 |
 | Multi-step questions correct | 2 of 8 | 3 of 8 |
-| Multi-step and overview questions correct | 2 of 11 | 5 of 11 |
-| All other questions correct | 24 of 24 | 24 of 24 |
+| Multi-step and overview questions correct (split after the run) | 2 of 11 | 5 of 11 |
+| All other questions correct (split after the run) | 24 of 24 | 24 of 24 |
 | Answers with a claim its passage does not support | 1 of 35 | 1 of 35 |
 | Correct with every claim backed (added after the run) | 26 of 35 | 28 of 35 |
 
@@ -34,7 +34,7 @@ Rules, written before the run: [plan.md](plan.md). No provider was called. Claud
 | Correct answers | 4 | measured, by the rule |
 | Showing why | 4 | judgement: It can show how two things are connected, each link tied to a sentence. Held back because a model cannot cite a graph fact, so an answer built on one can point at passages that do not state it. |
 | Cost to build | 1 | judgement: It needs a model call for every passage, repeated when a document changes. Plain word search needs none. |
-| Overall | 3 | judgement: A small gain in correct answers, at the edge of what counts as a difference, no gain in finding passages, and a much higher cost. Worth it for overview and connection questions, not for looking facts up. |
+| Overall | 3 | judgement: A small gain in correct answers, at the edge of what counts as a difference, no gain in finding passages, and a much higher cost. It may help with overview questions. No gain on looking facts up. |
 
 ## Every retrieval strategy on the same graph (top 5, by document)
 

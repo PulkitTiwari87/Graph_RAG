@@ -4,7 +4,8 @@ The model sees numbered evidence and must cite it. Every citation is then verifi
 was not supplied is removed, and a claim left with none is dropped. ``confidence`` is a heuristic
 (how much evidence, how much of the answer is retrieved rather than inferred), not a probability.
 
-Never run against a real model in this project so far: tests use a fake.
+Run with Gemini on the sample documents; whether Gemini's answers are correct has not been checked.
+Tests use a fake.
 """
 
 from __future__ import annotations
