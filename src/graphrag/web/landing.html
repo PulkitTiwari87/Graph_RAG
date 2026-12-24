@@ -205,12 +205,12 @@ footer .name { font-size:clamp(60px,19vw,250px); font-weight:850; letter-spacing
     </div>
     <div class="bento">
       <article class="card wide reveal"><h3>Read</h3><p>Text, markdown, CSV, JSON, Word and PDF files are cleaned and cut into chunks along sentences, keeping character offsets so a citation points at the exact text. A changed file becomes a new version and retires the old one.</p></article>
-      <article class="card wide reveal"><h3>Extract</h3><p>Each chunk yields entities and relationships with the sentence that supports them. A language model does this through a JSON schema (Claude or Ollama). With no model, a rule extractor finds proper names and links those sharing a sentence.</p></article>
+      <article class="card wide reveal"><h3>Extract</h3><p>Each chunk yields entities and relationships with the sentence that supports them. A language model does this through a JSON schema (Gemini, Claude or Ollama). With no model, a rule extractor finds proper names and links those sharing a sentence.</p></article>
       <article class="card reveal"><h3>Resolve</h3><p>“Kask” and “Teodor Kask” become one entity. A wrong merge does more harm than a duplicate, so the rules are cautious and a person can undo any merge.</p></article>
       <article class="card reveal"><h3>Connect</h3><p>Every entity and relationship is tied to the chunks that prove it. Re-ingest a changed document and its stale facts disappear.</p></article>
       <article class="card reveal"><h3>Group</h3><p>Leiden community detection finds clusters once a graph has thirty entities. Summaries are written only when a model is asked for them, then cached.</p></article>
       <article class="card wide reveal"><h3>Retrieve</h3><p>Six retrievers can each be called alone: similarity, entity, relationship, breadth-first traversal, Personalized PageRank and community. A router picks by the wording, and reciprocal rank fusion combines them.</p></article>
-      <article class="card wide reveal"><h3>Answer</h3><p>A model is given numbered evidence and must cite it. Every citation is checked, unsupported claims are removed, and “not enough evidence” is a valid answer. Only tested with a stand-in, never a real model.</p></article>
+      <article class="card wide reveal"><h3>Answer</h3><p>A model is given numbered evidence and must cite it. Every citation is checked, unsupported claims are removed, and “not enough evidence” is a valid answer. Run once with Gemini on the sample documents; whether its answers are correct has not been checked.</p></article>
     </div>
   </section>
 
@@ -250,7 +250,7 @@ footer .name { font-size:clamp(60px,19vw,250px); font-weight:850; letter-spacing
     <div class="reveal">
       <h2>Is GraphRAG better than other RAG?</h2>
       <p class="verdict">Sometimes.<br><span class="grad">Not here.</span></p>
-      <p class="lead">“Not here” has a limit: we compared against word matching. RAG with a real embedding model was not tested.</p>
+      <p class="lead">The figures on this page compare against word matching. One later run with Gemini’s embedding model showed no measurable advantage for the graph either.</p>
       <p class="lead">Ordinary RAG asks “which text is like this question?”. A graph asks “what is connected to this, and how?”. On short documents whose words match the questions, the first is enough, on a rule-built graph and on a graph of hand-labelled names and links. Combining both matched word search on every kind of question except multi-step ones, where it did worse.</p>
     </div>
     <div class="two">
@@ -268,7 +268,7 @@ footer .name { font-size:clamp(60px,19vw,250px); font-weight:850; letter-spacing
   <section id="built">
     <div class="card reveal">
       <h2>How it was built</h2>
-      <p>Written by AI agents (Claude), directed by the project's owner in December 2026. The first milestone was checked by a separate reviewer and tester agent; the later ones had no separate review. There are over 200 tests. Still missing: a run with any real model, a Qdrant adapter and a built container image.</p>
+      <p>Written by AI agents (Claude), directed by the project's owner in December 2026. The first milestone was checked by a separate reviewer and tester agent; the later ones had no separate review. There are over 200 tests. Still missing: a check that model-written answers are correct, a Qdrant adapter and a built container image.</p>
       <div class="buttons" style="margin-top:22px"><a class="btn primary" href="https://github.com/PulkitTiwari87/Graph_RAG">Read the code</a></div>
     </div>
   </section>
