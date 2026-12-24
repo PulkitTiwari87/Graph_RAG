@@ -279,7 +279,7 @@ function draw() {
     context.beginPath(); context.moveTo(e.a.x, e.a.y); context.lineTo(e.b.x, e.b.y); context.stroke();
     if (lit) {
       context.fillStyle = ink;
-      context.font = "10px system-ui";
+      context.font = `${10 / view.k}px system-ui`;
       context.fillText(e.type.replaceAll("_", " ").toLowerCase(), (e.a.x + e.b.x) / 2, (e.a.y + e.b.y) / 2);
     }
   }
