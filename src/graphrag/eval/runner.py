@@ -14,6 +14,8 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
+import sqlite3
 import statistics
 import tempfile
 import time
@@ -22,13 +24,15 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
+import networkx as nx
+
 from graphrag.config import Settings
 from graphrag.embeddings import HashingEmbedder
 from graphrag.eval.metrics import Score, score_entities, score_relationships
 from graphrag.extraction import extractor
 from graphrag.extraction.rules import RuleExtractor
 from graphrag.extraction.schema import EntityCandidate, Extraction, RelationshipCandidate
-from graphrag.graph import refresh_index
+from graphrag.graph import list_entities, projection, refresh_index
 from graphrag.ingestion.pipeline import run_ingest
 from graphrag.retrieval import Index, retrieve
 from graphrag.storage.db import connect, migrate
@@ -122,12 +126,13 @@ def _evaluate(
             systems: dict[str, Any] = {}
             for label, strategy in SYSTEMS.items():
                 scored: list[tuple[str, dict[str, float]]] = []
-                silent, latencies = [], []
+                silent, latencies, rankings = [], [], []
                 for item in questions:
                     index = Index(conn, store, embedder)
                     found = retrieve(index, item["q"], strategy=strategy, top_k=5)
                     latencies.append(found.timings_ms["total"])
                     ranked = list(dict.fromkeys(names[c] for c, _ in found.fused))
+                    rankings.append(ranked[:3])
                     if item["docs"]:
                         scored.append((item["type"], metrics(ranked, item["docs"])))
                     else:
@@ -143,7 +148,9 @@ def _evaluate(
                     },
                     "unanswerable_returned_nothing": _mean(float(s) for s in silent),
                     "median_ms": round(statistics.median(latencies), 1),
+                    "rankings": rankings,
                 }
+            drawing = _drawing(conn)
         finally:
             conn.close()
     return {
@@ -151,6 +158,31 @@ def _evaluate(
         "graph": stats,
         "build_seconds": round(build_seconds, 2),
         "build_peak_mb": round(peak / 1_000_000, 1),
+        "drawing": drawing,
+    }
+
+
+def _drawing(conn: sqlite3.Connection) -> dict[str, Any]:
+    """The graph laid out once, for the picture on the landing page."""
+    graph = projection(conn)
+    entities = {e["id"]: e for e in list_entities(conn, limit=1000, include_evidence=True)}
+    ids = sorted(entities, key=lambda i: entities[i]["canonical_name"])
+    ordered = nx.Graph()
+    ordered.add_nodes_from(ids)
+    ordered.add_edges_from(sorted(sorted(edge) for edge in graph.edges))
+    spots = nx.spring_layout(ordered, seed=7, k=0.55, iterations=200)
+    number = {entity_id: n for n, entity_id in enumerate(ids)}
+    return {
+        "nodes": [
+            {
+                "name": entities[i]["canonical_name"],
+                "x": round(float(spots[i][0]), 3),
+                "y": round(float(spots[i][1]), 3),
+                "documents": sorted({m["source_name"] for m in entities[i]["evidence"]}),
+            }
+            for i in ids
+        ],
+        "edges": sorted(sorted((number[a], number[b])) for a, b in ordered.edges),
     }
 
 
@@ -253,11 +285,46 @@ def report(results: dict[str, Any]) -> str:
     )
 
 
+PAGE = HERE.parent / "web" / "landing.html"
+_DATA = re.compile(r'(<script type="application/json" id="evidence">)(.*?)(</script>)', re.S)
+
+
+def page_data(results: dict[str, Any]) -> dict[str, Any]:
+    """What the landing page shows. Latency is left out: it differs on every run."""
+    questions = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))
+    part = results["rule_graph"]
+    return {
+        "documents": results["documents"],
+        "extraction": results["extraction"],
+        "questions": questions,
+        "drawing": part["drawing"],
+        **{
+            name: {
+                label: {k: v for k, v in s.items() if k != "median_ms"}
+                for label, s in results[name]["systems"].items()
+            }
+            for name in ("rule_graph", "hand_graph")
+        },
+    }
+
+
+def write_page(results: dict[str, Any], page: Path = PAGE) -> None:
+    """Put the measured data inside the page, so it works as a single static file."""
+    # "<" is escaped so that no document text can close the script element.
+    data = json.dumps(page_data(results), separators=(",", ":")).replace("<", "\\u003c")
+    text = page.read_text(encoding="utf-8")
+    text, count = _DATA.subn(lambda m: m.group(1) + data + m.group(3), text)
+    if count != 1:
+        raise ValueError(f"{page} has no single evidence block")
+    page.write_text(text, encoding="utf-8", newline="\n")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Retrieval comparison on the sample corpus")
     parser.add_argument("--out", type=Path, default=Path("docs/eval"))
     args = parser.parse_args(argv)
     results = run()
+    write_page(results)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "results.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
     (args.out / "report.md").write_text(report(results), encoding="utf-8")

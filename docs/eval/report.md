@@ -17,11 +17,11 @@ One rule (splitting 'X of Y') was corrected after looking at this corpus, so the
 
 | Strategy | Recall@3 | Recall@5 | MRR | NDCG@5 | Nothing for unanswerable | Median ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Word matching only | 0.86 | 0.92 | 0.96 | 0.90 | 60% | 0.9 |
-| Graph: PageRank | 0.68 | 0.74 | 0.61 | 0.59 | 60% | 1.1 |
-| Graph: traversal | 0.64 | 0.76 | 0.59 | 0.59 | 60% | 0.3 |
-| Hybrid (words + graph) | 0.83 | 0.92 | 0.86 | 0.81 | 60% | 3.0 |
-| Router picks | 0.84 | 0.92 | 0.96 | 0.89 | 60% | 1.7 |
+| Word matching only | 0.86 | 0.92 | 0.96 | 0.90 | 60% | 1.1 |
+| Graph: PageRank | 0.68 | 0.74 | 0.61 | 0.59 | 60% | 1.6 |
+| Graph: traversal | 0.64 | 0.76 | 0.59 | 0.59 | 60% | 0.7 |
+| Hybrid (words + graph) | 0.83 | 0.92 | 0.86 | 0.81 | 60% | 4.8 |
+| Router picks | 0.84 | 0.92 | 0.96 | 0.89 | 60% | 2.2 |
 
 Recall@3 by question type:
 
@@ -39,11 +39,11 @@ What the same retrieval code does when extraction is perfect.
 
 | Strategy | Recall@3 | Recall@5 | MRR | NDCG@5 | Nothing for unanswerable | Median ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Word matching only | 0.86 | 0.92 | 0.96 | 0.90 | 60% | 0.8 |
-| Graph: PageRank | 0.70 | 0.76 | 0.68 | 0.66 | 60% | 1.0 |
-| Graph: traversal | 0.68 | 0.79 | 0.72 | 0.69 | 60% | 0.4 |
-| Hybrid (words + graph) | 0.84 | 0.92 | 0.91 | 0.85 | 60% | 3.4 |
-| Router picks | 0.86 | 0.92 | 0.96 | 0.89 | 60% | 1.7 |
+| Word matching only | 0.86 | 0.92 | 0.96 | 0.90 | 60% | 1.0 |
+| Graph: PageRank | 0.70 | 0.76 | 0.68 | 0.66 | 60% | 1.2 |
+| Graph: traversal | 0.68 | 0.79 | 0.72 | 0.69 | 60% | 0.5 |
+| Hybrid (words + graph) | 0.84 | 0.92 | 0.91 | 0.85 | 60% | 4.4 |
+| Router picks | 0.86 | 0.92 | 0.96 | 0.89 | 60% | 2.1 |
 
 Recall@3 by question type:
 

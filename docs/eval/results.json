@@ -35,7 +35,163 @@
           "global": 0.556
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 0.9
+        "median_ms": 1.1,
+        "rankings": [
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "07_fix.txt",
+            "10_inspection.txt"
+          ],
+          [
+            "06_incident.txt",
+            "04_engineering.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "08_funding.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "09_wind.txt"
+          ],
+          [
+            "03_research.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "12_policy.txt",
+            "11_repair.txt",
+            "03_research.txt"
+          ],
+          [
+            "11_repair.txt",
+            "08_funding.txt"
+          ],
+          [
+            "07_fix.txt",
+            "03_research.txt",
+            "12_policy.txt"
+          ],
+          [
+            "10_inspection.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "06_incident.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "01_company.txt",
+            "06_incident.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "01_company.txt",
+            "03_research.txt"
+          ],
+          [
+            "09_wind.txt",
+            "04_engineering.txt",
+            "07_fix.txt"
+          ],
+          [
+            "02_partnership.txt",
+            "06_incident.txt",
+            "05_supplier.txt"
+          ],
+          [
+            "11_repair.txt",
+            "09_wind.txt",
+            "03_research.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "07_fix.txt",
+            "06_incident.txt"
+          ],
+          [
+            "10_inspection.txt",
+            "05_supplier.txt",
+            "09_wind.txt"
+          ],
+          [
+            "06_incident.txt",
+            "04_engineering.txt",
+            "07_fix.txt"
+          ],
+          [
+            "07_fix.txt",
+            "04_engineering.txt",
+            "05_supplier.txt"
+          ],
+          [
+            "03_research.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "11_repair.txt",
+            "03_research.txt",
+            "12_policy.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "10_inspection.txt",
+            "06_incident.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "08_funding.txt",
+            "12_policy.txt",
+            "11_repair.txt"
+          ],
+          [
+            "07_fix.txt",
+            "03_research.txt"
+          ],
+          [
+            "12_policy.txt",
+            "02_partnership.txt",
+            "08_funding.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "10_inspection.txt",
+            "07_fix.txt"
+          ],
+          [
+            "12_policy.txt",
+            "03_research.txt"
+          ],
+          [
+            "08_funding.txt",
+            "03_research.txt"
+          ],
+          [],
+          [
+            "06_incident.txt",
+            "04_engineering.txt",
+            "02_partnership.txt"
+          ],
+          [],
+          []
+        ]
       },
       "Graph: PageRank": {
         "recall@3": 0.681,
@@ -50,7 +206,156 @@
           "global": 0.25
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 1.1
+        "median_ms": 1.6,
+        "rankings": [
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "08_funding.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "10_inspection.txt",
+            "05_supplier.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "01_company.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "08_funding.txt"
+          ],
+          [
+            "09_wind.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "03_research.txt",
+            "11_repair.txt",
+            "12_policy.txt"
+          ],
+          [
+            "11_repair.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "03_research.txt"
+          ],
+          [],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "01_company.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "01_company.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "01_company.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "09_wind.txt",
+            "06_incident.txt"
+          ],
+          [
+            "01_company.txt",
+            "02_partnership.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "03_research.txt",
+            "11_repair.txt",
+            "01_company.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "08_funding.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "07_fix.txt"
+          ],
+          [
+            "10_inspection.txt",
+            "04_engineering.txt",
+            "05_supplier.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "01_company.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "01_company.txt",
+            "07_fix.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "03_research.txt",
+            "01_company.txt",
+            "11_repair.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "03_research.txt"
+          ],
+          [
+            "10_inspection.txt",
+            "04_engineering.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "03_research.txt"
+          ],
+          [],
+          [
+            "04_engineering.txt",
+            "10_inspection.txt",
+            "05_supplier.txt"
+          ],
+          [],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "01_company.txt"
+          ],
+          [],
+          []
+        ]
       },
       "Graph: traversal": {
         "recall@3": 0.636,
@@ -65,7 +370,156 @@
           "global": 0.25
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 0.3
+        "median_ms": 0.7,
+        "rankings": [
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "08_funding.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "10_inspection.txt",
+            "05_supplier.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "08_funding.txt"
+          ],
+          [
+            "09_wind.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "03_research.txt",
+            "11_repair.txt",
+            "12_policy.txt"
+          ],
+          [
+            "11_repair.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "06_incident.txt"
+          ],
+          [],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "01_company.txt",
+            "02_partnership.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "11_repair.txt",
+            "03_research.txt",
+            "09_wind.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "08_funding.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "10_inspection.txt",
+            "04_engineering.txt",
+            "05_supplier.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "01_company.txt",
+            "07_fix.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "03_research.txt",
+            "11_repair.txt",
+            "12_policy.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "03_research.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "10_inspection.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "06_incident.txt"
+          ],
+          [],
+          [
+            "04_engineering.txt",
+            "10_inspection.txt",
+            "05_supplier.txt"
+          ],
+          [],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "02_partnership.txt"
+          ],
+          [],
+          []
+        ]
       },
       "Hybrid (words + graph)": {
         "recall@3": 0.828,
@@ -80,7 +534,166 @@
           "global": 0.556
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 3.0
+        "median_ms": 4.8,
+        "rankings": [
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "08_funding.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "05_supplier.txt",
+            "10_inspection.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "06_incident.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "08_funding.txt"
+          ],
+          [
+            "09_wind.txt"
+          ],
+          [
+            "03_research.txt",
+            "04_engineering.txt",
+            "07_fix.txt"
+          ],
+          [
+            "03_research.txt",
+            "11_repair.txt",
+            "12_policy.txt"
+          ],
+          [
+            "11_repair.txt",
+            "08_funding.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "07_fix.txt"
+          ],
+          [
+            "10_inspection.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "09_wind.txt",
+            "06_incident.txt"
+          ],
+          [
+            "02_partnership.txt",
+            "06_incident.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "11_repair.txt",
+            "09_wind.txt",
+            "03_research.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "07_fix.txt"
+          ],
+          [
+            "10_inspection.txt",
+            "05_supplier.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "06_incident.txt",
+            "04_engineering.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "07_fix.txt",
+            "05_supplier.txt"
+          ],
+          [
+            "03_research.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "03_research.txt",
+            "11_repair.txt",
+            "12_policy.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "10_inspection.txt",
+            "02_partnership.txt",
+            "06_incident.txt"
+          ],
+          [
+            "08_funding.txt",
+            "03_research.txt",
+            "11_repair.txt"
+          ],
+          [
+            "03_research.txt",
+            "07_fix.txt",
+            "01_company.txt"
+          ],
+          [
+            "12_policy.txt",
+            "02_partnership.txt",
+            "08_funding.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "05_supplier.txt",
+            "10_inspection.txt"
+          ],
+          [
+            "12_policy.txt",
+            "03_research.txt"
+          ],
+          [
+            "08_funding.txt",
+            "03_research.txt",
+            "01_company.txt"
+          ],
+          [],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "06_incident.txt"
+          ],
+          [],
+          []
+        ]
       },
       "Router picks": {
         "recall@3": 0.844,
@@ -95,7 +708,164 @@
           "global": 0.556
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 1.7
+        "median_ms": 2.2,
+        "rankings": [
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "04_engineering.txt",
+            "07_fix.txt"
+          ],
+          [
+            "06_incident.txt",
+            "04_engineering.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "08_funding.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "09_wind.txt"
+          ],
+          [
+            "03_research.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "12_policy.txt",
+            "11_repair.txt",
+            "03_research.txt"
+          ],
+          [
+            "11_repair.txt",
+            "08_funding.txt"
+          ],
+          [
+            "07_fix.txt",
+            "03_research.txt",
+            "12_policy.txt"
+          ],
+          [
+            "10_inspection.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "06_incident.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "01_company.txt",
+            "06_incident.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "01_company.txt",
+            "06_incident.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "09_wind.txt",
+            "06_incident.txt"
+          ],
+          [
+            "02_partnership.txt",
+            "06_incident.txt",
+            "01_company.txt"
+          ],
+          [
+            "11_repair.txt",
+            "09_wind.txt",
+            "03_research.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "07_fix.txt"
+          ],
+          [
+            "10_inspection.txt",
+            "05_supplier.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "06_incident.txt",
+            "04_engineering.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "07_fix.txt",
+            "10_inspection.txt"
+          ],
+          [
+            "03_research.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "03_research.txt",
+            "11_repair.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "10_inspection.txt",
+            "06_incident.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "08_funding.txt",
+            "03_research.txt",
+            "12_policy.txt"
+          ],
+          [
+            "03_research.txt",
+            "07_fix.txt",
+            "01_company.txt"
+          ],
+          [
+            "12_policy.txt",
+            "02_partnership.txt",
+            "08_funding.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "05_supplier.txt",
+            "07_fix.txt"
+          ],
+          [
+            "12_policy.txt",
+            "03_research.txt"
+          ],
+          [
+            "08_funding.txt",
+            "03_research.txt"
+          ],
+          [],
+          [
+            "06_incident.txt",
+            "04_engineering.txt",
+            "02_partnership.txt"
+          ],
+          [],
+          []
+        ]
       }
     },
     "graph": {
@@ -104,8 +874,399 @@
       "merges": 5,
       "communities": 7
     },
-    "build_seconds": 0.12,
-    "build_peak_mb": 1.6
+    "build_seconds": 0.17,
+    "build_peak_mb": 1.6,
+    "drawing": {
+      "nodes": [
+        {
+          "name": "Anna Kivi",
+          "x": -0.801,
+          "y": 0.411,
+          "documents": [
+            "12_policy.txt"
+          ]
+        },
+        {
+          "name": "Baltic Freight Group",
+          "x": -0.188,
+          "y": -0.169,
+          "documents": [
+            "02_partnership.txt",
+            "06_incident.txt"
+          ]
+        },
+        {
+          "name": "Baltic Science Fund",
+          "x": 1.0,
+          "y": 0.208,
+          "documents": [
+            "03_research.txt",
+            "11_repair.txt",
+            "12_policy.txt"
+          ]
+        },
+        {
+          "name": "DepthSense",
+          "x": -0.066,
+          "y": -0.004,
+          "documents": [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "07_fix.txt"
+          ]
+        },
+        {
+          "name": "Harbor Ventures",
+          "x": -0.341,
+          "y": -0.242,
+          "documents": [
+            "08_funding.txt"
+          ]
+        },
+        {
+          "name": "Henrik Oja",
+          "x": 0.113,
+          "y": 0.954,
+          "documents": [
+            "05_supplier.txt"
+          ]
+        },
+        {
+          "name": "Ines Halloran",
+          "x": -0.21,
+          "y": -0.525,
+          "documents": [
+            "03_research.txt"
+          ]
+        },
+        {
+          "name": "Jonas Petrauskas",
+          "x": -0.132,
+          "y": -0.077,
+          "documents": [
+            "02_partnership.txt",
+            "06_incident.txt"
+          ]
+        },
+        {
+          "name": "Klaipeda",
+          "x": -0.077,
+          "y": 0.208,
+          "documents": [
+            "02_partnership.txt",
+            "06_incident.txt"
+          ]
+        },
+        {
+          "name": "Liisa Tamm",
+          "x": -0.184,
+          "y": -0.706,
+          "documents": [
+            "09_wind.txt",
+            "11_repair.txt"
+          ]
+        },
+        {
+          "name": "Lumen Robotics",
+          "x": -0.225,
+          "y": -0.265,
+          "documents": [
+            "01_company.txt",
+            "02_partnership.txt",
+            "04_engineering.txt",
+            "08_funding.txt"
+          ]
+        },
+        {
+          "name": "Mara Velling",
+          "x": -0.238,
+          "y": -0.348,
+          "documents": [
+            "01_company.txt"
+          ]
+        },
+        {
+          "name": "Marek Soo",
+          "x": 0.855,
+          "y": -0.475,
+          "documents": [
+            "11_repair.txt"
+          ]
+        },
+        {
+          "name": "Marlin Offshore Systems",
+          "x": 0.286,
+          "y": 0.067,
+          "documents": [
+            "05_supplier.txt",
+            "09_wind.txt",
+            "10_inspection.txt"
+          ]
+        },
+        {
+          "name": "Northgate Institute",
+          "x": -0.2,
+          "y": -0.629,
+          "documents": [
+            "03_research.txt",
+            "11_repair.txt"
+          ]
+        },
+        {
+          "name": "OpenGrip",
+          "x": -0.151,
+          "y": 0.238,
+          "documents": [
+            "01_company.txt",
+            "03_research.txt",
+            "07_fix.txt"
+          ]
+        },
+        {
+          "name": "Oskar Berg",
+          "x": 0.365,
+          "y": 0.081,
+          "documents": [
+            "10_inspection.txt"
+          ]
+        },
+        {
+          "name": "Porter",
+          "x": -0.1,
+          "y": 0.135,
+          "documents": [
+            "01_company.txt",
+            "02_partnership.txt",
+            "04_engineering.txt",
+            "06_incident.txt"
+          ]
+        },
+        {
+          "name": "Priya Raman",
+          "x": -0.139,
+          "y": -0.137,
+          "documents": [
+            "04_engineering.txt",
+            "07_fix.txt"
+          ]
+        },
+        {
+          "name": "Ray",
+          "x": 0.183,
+          "y": 0.048,
+          "documents": [
+            "10_inspection.txt"
+          ]
+        },
+        {
+          "name": "Riga",
+          "x": -0.299,
+          "y": -0.299,
+          "documents": [
+            "01_company.txt",
+            "08_funding.txt",
+            "12_policy.txt"
+          ]
+        },
+        {
+          "name": "Saaremaa",
+          "x": 0.696,
+          "y": 0.592,
+          "documents": [
+            "09_wind.txt"
+          ]
+        },
+        {
+          "name": "Skerry Wind Cooperative",
+          "x": 0.732,
+          "y": 0.632,
+          "documents": [
+            "09_wind.txt"
+          ]
+        },
+        {
+          "name": "Sofia Lindqvist",
+          "x": -0.429,
+          "y": -0.229,
+          "documents": [
+            "08_funding.txt"
+          ]
+        },
+        {
+          "name": "SoftTouch",
+          "x": -0.186,
+          "y": 0.316,
+          "documents": [
+            "03_research.txt"
+          ]
+        },
+        {
+          "name": "Tallinn",
+          "x": -0.197,
+          "y": -0.343,
+          "documents": [
+            "01_company.txt",
+            "04_engineering.txt"
+          ]
+        },
+        {
+          "name": "Tartu",
+          "x": 0.006,
+          "y": 0.018,
+          "documents": [
+            "04_engineering.txt",
+            "05_supplier.txt"
+          ]
+        },
+        {
+          "name": "Teodor Kask",
+          "x": -0.216,
+          "y": -0.399,
+          "documents": [
+            "01_company.txt",
+            "03_research.txt",
+            "04_engineering.txt"
+          ]
+        },
+        {
+          "name": "University of Tartu",
+          "x": 0.078,
+          "y": 0.915,
+          "documents": [
+            "05_supplier.txt"
+          ]
+        },
+        {
+          "name": "Virtus Optics",
+          "x": 0.063,
+          "y": 0.024,
+          "documents": [
+            "04_engineering.txt",
+            "05_supplier.txt",
+            "07_fix.txt",
+            "10_inspection.txt"
+          ]
+        }
+      ],
+      "edges": [
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          17
+        ],
+        [
+          3,
+          18
+        ],
+        [
+          3,
+          26
+        ],
+        [
+          3,
+          29
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          23
+        ],
+        [
+          5,
+          28
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          27
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          18
+        ],
+        [
+          10,
+          20
+        ],
+        [
+          10,
+          25
+        ],
+        [
+          10,
+          27
+        ],
+        [
+          11,
+          25
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          15,
+          24
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          26,
+          29
+        ]
+      ]
+    }
   },
   "hand_graph": {
     "systems": {
@@ -122,7 +1283,163 @@
           "global": 0.556
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 0.8
+        "median_ms": 1.0,
+        "rankings": [
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "07_fix.txt",
+            "10_inspection.txt"
+          ],
+          [
+            "06_incident.txt",
+            "04_engineering.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "08_funding.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "09_wind.txt"
+          ],
+          [
+            "03_research.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "12_policy.txt",
+            "11_repair.txt",
+            "03_research.txt"
+          ],
+          [
+            "11_repair.txt",
+            "08_funding.txt"
+          ],
+          [
+            "07_fix.txt",
+            "03_research.txt",
+            "12_policy.txt"
+          ],
+          [
+            "10_inspection.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "06_incident.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "01_company.txt",
+            "06_incident.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "01_company.txt",
+            "03_research.txt"
+          ],
+          [
+            "09_wind.txt",
+            "04_engineering.txt",
+            "07_fix.txt"
+          ],
+          [
+            "02_partnership.txt",
+            "06_incident.txt",
+            "05_supplier.txt"
+          ],
+          [
+            "11_repair.txt",
+            "09_wind.txt",
+            "03_research.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "07_fix.txt",
+            "06_incident.txt"
+          ],
+          [
+            "10_inspection.txt",
+            "05_supplier.txt",
+            "09_wind.txt"
+          ],
+          [
+            "06_incident.txt",
+            "04_engineering.txt",
+            "07_fix.txt"
+          ],
+          [
+            "07_fix.txt",
+            "04_engineering.txt",
+            "05_supplier.txt"
+          ],
+          [
+            "03_research.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "11_repair.txt",
+            "03_research.txt",
+            "12_policy.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "10_inspection.txt",
+            "06_incident.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "08_funding.txt",
+            "12_policy.txt",
+            "11_repair.txt"
+          ],
+          [
+            "07_fix.txt",
+            "03_research.txt"
+          ],
+          [
+            "12_policy.txt",
+            "02_partnership.txt",
+            "08_funding.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "10_inspection.txt",
+            "07_fix.txt"
+          ],
+          [
+            "12_policy.txt",
+            "03_research.txt"
+          ],
+          [
+            "08_funding.txt",
+            "03_research.txt"
+          ],
+          [],
+          [
+            "06_incident.txt",
+            "04_engineering.txt",
+            "02_partnership.txt"
+          ],
+          [],
+          []
+        ]
       },
       "Graph: PageRank": {
         "recall@3": 0.697,
@@ -137,7 +1454,160 @@
           "global": 0.25
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 1.0
+        "median_ms": 1.2,
+        "rankings": [
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "04_engineering.txt",
+            "10_inspection.txt"
+          ],
+          [
+            "06_incident.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "09_wind.txt",
+            "10_inspection.txt",
+            "05_supplier.txt"
+          ],
+          [
+            "03_research.txt",
+            "01_company.txt",
+            "11_repair.txt"
+          ],
+          [
+            "11_repair.txt",
+            "03_research.txt",
+            "12_policy.txt"
+          ],
+          [
+            "11_repair.txt",
+            "03_research.txt",
+            "01_company.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "04_engineering.txt"
+          ],
+          [],
+          [
+            "06_incident.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "06_incident.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "06_incident.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "09_wind.txt",
+            "06_incident.txt"
+          ],
+          [
+            "02_partnership.txt",
+            "06_incident.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "11_repair.txt",
+            "09_wind.txt",
+            "03_research.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "07_fix.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "04_engineering.txt",
+            "10_inspection.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "05_supplier.txt",
+            "07_fix.txt"
+          ],
+          [
+            "03_research.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "11_repair.txt",
+            "03_research.txt",
+            "12_policy.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "08_funding.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "10_inspection.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "03_research.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "04_engineering.txt"
+          ],
+          [],
+          [
+            "05_supplier.txt",
+            "04_engineering.txt",
+            "10_inspection.txt"
+          ],
+          [],
+          [
+            "08_funding.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [],
+          [
+            "06_incident.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [],
+          []
+        ]
       },
       "Graph: traversal": {
         "recall@3": 0.681,
@@ -152,7 +1622,160 @@
           "global": 0.25
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 0.4
+        "median_ms": 0.5,
+        "rankings": [
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "04_engineering.txt",
+            "10_inspection.txt"
+          ],
+          [
+            "01_company.txt",
+            "06_incident.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "09_wind.txt",
+            "10_inspection.txt",
+            "05_supplier.txt"
+          ],
+          [
+            "03_research.txt",
+            "11_repair.txt",
+            "01_company.txt"
+          ],
+          [
+            "11_repair.txt",
+            "12_policy.txt",
+            "03_research.txt"
+          ],
+          [
+            "11_repair.txt",
+            "03_research.txt",
+            "09_wind.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "06_incident.txt"
+          ],
+          [],
+          [
+            "01_company.txt",
+            "06_incident.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "01_company.txt",
+            "06_incident.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "01_company.txt",
+            "06_incident.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "09_wind.txt"
+          ],
+          [
+            "02_partnership.txt",
+            "06_incident.txt",
+            "01_company.txt"
+          ],
+          [
+            "09_wind.txt",
+            "11_repair.txt",
+            "03_research.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "10_inspection.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "05_supplier.txt",
+            "01_company.txt"
+          ],
+          [
+            "03_research.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "03_research.txt",
+            "11_repair.txt",
+            "12_policy.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "06_incident.txt",
+            "02_partnership.txt",
+            "10_inspection.txt"
+          ],
+          [
+            "08_funding.txt",
+            "01_company.txt",
+            "11_repair.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "06_incident.txt"
+          ],
+          [],
+          [
+            "05_supplier.txt",
+            "04_engineering.txt",
+            "10_inspection.txt"
+          ],
+          [],
+          [
+            "08_funding.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [],
+          [
+            "01_company.txt",
+            "06_incident.txt",
+            "04_engineering.txt"
+          ],
+          [],
+          []
+        ]
       },
       "Hybrid (words + graph)": {
         "recall@3": 0.844,
@@ -167,7 +1790,169 @@
           "global": 0.556
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 3.4
+        "median_ms": 4.4,
+        "rankings": [
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "04_engineering.txt",
+            "07_fix.txt"
+          ],
+          [
+            "01_company.txt",
+            "06_incident.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "09_wind.txt",
+            "10_inspection.txt",
+            "05_supplier.txt"
+          ],
+          [
+            "03_research.txt",
+            "04_engineering.txt",
+            "01_company.txt"
+          ],
+          [
+            "12_policy.txt",
+            "03_research.txt",
+            "11_repair.txt"
+          ],
+          [
+            "11_repair.txt",
+            "08_funding.txt",
+            "03_research.txt"
+          ],
+          [
+            "03_research.txt",
+            "01_company.txt",
+            "07_fix.txt"
+          ],
+          [
+            "10_inspection.txt"
+          ],
+          [
+            "01_company.txt",
+            "06_incident.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "06_incident.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "06_incident.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "09_wind.txt",
+            "06_incident.txt"
+          ],
+          [
+            "02_partnership.txt",
+            "06_incident.txt",
+            "11_repair.txt"
+          ],
+          [
+            "11_repair.txt",
+            "09_wind.txt",
+            "03_research.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "07_fix.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "10_inspection.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "06_incident.txt",
+            "04_engineering.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "07_fix.txt",
+            "05_supplier.txt"
+          ],
+          [
+            "03_research.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "11_repair.txt",
+            "03_research.txt",
+            "12_policy.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "03_research.txt"
+          ],
+          [
+            "06_incident.txt",
+            "02_partnership.txt",
+            "10_inspection.txt"
+          ],
+          [
+            "08_funding.txt",
+            "03_research.txt",
+            "12_policy.txt"
+          ],
+          [
+            "03_research.txt",
+            "07_fix.txt",
+            "01_company.txt"
+          ],
+          [
+            "12_policy.txt",
+            "02_partnership.txt",
+            "08_funding.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "04_engineering.txt",
+            "10_inspection.txt"
+          ],
+          [
+            "12_policy.txt",
+            "03_research.txt"
+          ],
+          [
+            "08_funding.txt",
+            "03_research.txt",
+            "01_company.txt"
+          ],
+          [],
+          [
+            "01_company.txt",
+            "06_incident.txt",
+            "04_engineering.txt"
+          ],
+          [],
+          []
+        ]
       },
       "Router picks": {
         "recall@3": 0.861,
@@ -182,7 +1967,164 @@
           "global": 0.556
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 1.7
+        "median_ms": 2.1,
+        "rankings": [
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "04_engineering.txt",
+            "07_fix.txt"
+          ],
+          [
+            "06_incident.txt",
+            "04_engineering.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "08_funding.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "09_wind.txt"
+          ],
+          [
+            "03_research.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "12_policy.txt",
+            "11_repair.txt",
+            "03_research.txt"
+          ],
+          [
+            "11_repair.txt",
+            "08_funding.txt"
+          ],
+          [
+            "07_fix.txt",
+            "03_research.txt",
+            "12_policy.txt"
+          ],
+          [
+            "10_inspection.txt"
+          ],
+          [
+            "01_company.txt",
+            "06_incident.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "06_incident.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "06_incident.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "09_wind.txt",
+            "06_incident.txt"
+          ],
+          [
+            "02_partnership.txt",
+            "06_incident.txt",
+            "08_funding.txt"
+          ],
+          [
+            "11_repair.txt",
+            "09_wind.txt",
+            "03_research.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "07_fix.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "10_inspection.txt",
+            "09_wind.txt"
+          ],
+          [
+            "06_incident.txt",
+            "04_engineering.txt",
+            "07_fix.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "05_supplier.txt",
+            "07_fix.txt"
+          ],
+          [
+            "03_research.txt",
+            "01_company.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "11_repair.txt",
+            "03_research.txt",
+            "12_policy.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "06_incident.txt",
+            "02_partnership.txt",
+            "10_inspection.txt"
+          ],
+          [
+            "08_funding.txt",
+            "03_research.txt",
+            "12_policy.txt"
+          ],
+          [
+            "03_research.txt",
+            "07_fix.txt",
+            "01_company.txt"
+          ],
+          [
+            "12_policy.txt",
+            "02_partnership.txt",
+            "08_funding.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "10_inspection.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "12_policy.txt",
+            "03_research.txt"
+          ],
+          [
+            "08_funding.txt",
+            "03_research.txt"
+          ],
+          [],
+          [
+            "06_incident.txt",
+            "04_engineering.txt",
+            "02_partnership.txt"
+          ],
+          [],
+          []
+        ]
       }
     },
     "graph": {
@@ -191,7 +2133,442 @@
       "merges": 0,
       "communities": 5
     },
-    "build_seconds": 0.12,
-    "build_peak_mb": 2.1
+    "build_seconds": 0.14,
+    "build_peak_mb": 2.1,
+    "drawing": {
+      "nodes": [
+        {
+          "name": "Anna Kivi",
+          "x": -0.046,
+          "y": -0.894,
+          "documents": [
+            "12_policy.txt"
+          ]
+        },
+        {
+          "name": "Baltic Freight Group",
+          "x": -0.343,
+          "y": 0.25,
+          "documents": [
+            "02_partnership.txt",
+            "06_incident.txt"
+          ]
+        },
+        {
+          "name": "Baltic Science Fund",
+          "x": -0.048,
+          "y": -0.641,
+          "documents": [
+            "03_research.txt",
+            "11_repair.txt",
+            "12_policy.txt"
+          ]
+        },
+        {
+          "name": "DepthSense",
+          "x": -0.086,
+          "y": 0.327,
+          "documents": [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "07_fix.txt"
+          ]
+        },
+        {
+          "name": "Harbor Ventures",
+          "x": -0.76,
+          "y": -0.034,
+          "documents": [
+            "08_funding.txt"
+          ]
+        },
+        {
+          "name": "Henrik Oja",
+          "x": 0.515,
+          "y": 0.787,
+          "documents": [
+            "05_supplier.txt"
+          ]
+        },
+        {
+          "name": "Ines Halloran",
+          "x": -0.125,
+          "y": -0.494,
+          "documents": [
+            "03_research.txt"
+          ]
+        },
+        {
+          "name": "Jonas Petrauskas",
+          "x": -0.244,
+          "y": 0.444,
+          "documents": [
+            "02_partnership.txt",
+            "06_incident.txt"
+          ]
+        },
+        {
+          "name": "Klaipeda hub",
+          "x": -0.48,
+          "y": 0.323,
+          "documents": [
+            "02_partnership.txt",
+            "06_incident.txt"
+          ]
+        },
+        {
+          "name": "Liisa Tamm",
+          "x": 0.489,
+          "y": -0.348,
+          "documents": [
+            "09_wind.txt",
+            "11_repair.txt"
+          ]
+        },
+        {
+          "name": "Lumen Robotics",
+          "x": -0.488,
+          "y": -0.068,
+          "documents": [
+            "01_company.txt",
+            "02_partnership.txt",
+            "04_engineering.txt",
+            "08_funding.txt"
+          ]
+        },
+        {
+          "name": "Mara Velling",
+          "x": -0.746,
+          "y": -0.172,
+          "documents": [
+            "01_company.txt"
+          ]
+        },
+        {
+          "name": "Marek Soo",
+          "x": 0.339,
+          "y": -0.761,
+          "documents": [
+            "11_repair.txt"
+          ]
+        },
+        {
+          "name": "Marlin Offshore Systems",
+          "x": 0.63,
+          "y": 0.282,
+          "documents": [
+            "05_supplier.txt",
+            "09_wind.txt",
+            "10_inspection.txt"
+          ]
+        },
+        {
+          "name": "Northgate Institute",
+          "x": 0.198,
+          "y": -0.561,
+          "documents": [
+            "03_research.txt",
+            "11_repair.txt"
+          ]
+        },
+        {
+          "name": "OpenGrip",
+          "x": -0.308,
+          "y": -0.153,
+          "documents": [
+            "01_company.txt",
+            "03_research.txt",
+            "07_fix.txt"
+          ]
+        },
+        {
+          "name": "Oskar Berg",
+          "x": 0.864,
+          "y": 0.342,
+          "documents": [
+            "10_inspection.txt"
+          ]
+        },
+        {
+          "name": "Porter arm",
+          "x": -0.347,
+          "y": 0.132,
+          "documents": [
+            "01_company.txt",
+            "02_partnership.txt",
+            "04_engineering.txt",
+            "06_incident.txt"
+          ]
+        },
+        {
+          "name": "Priya Raman",
+          "x": -0.251,
+          "y": 0.126,
+          "documents": [
+            "04_engineering.txt",
+            "07_fix.txt"
+          ]
+        },
+        {
+          "name": "Ray",
+          "x": 0.562,
+          "y": 0.457,
+          "documents": [
+            "10_inspection.txt"
+          ]
+        },
+        {
+          "name": "Riga",
+          "x": -0.257,
+          "y": -0.358,
+          "documents": [
+            "01_company.txt",
+            "08_funding.txt",
+            "12_policy.txt"
+          ]
+        },
+        {
+          "name": "Saaremaa",
+          "x": 0.917,
+          "y": -0.129,
+          "documents": [
+            "09_wind.txt"
+          ]
+        },
+        {
+          "name": "Skerry Wind Cooperative",
+          "x": 0.688,
+          "y": -0.066,
+          "documents": [
+            "09_wind.txt"
+          ]
+        },
+        {
+          "name": "Sofia Lindqvist",
+          "x": -0.721,
+          "y": 0.055,
+          "documents": [
+            "08_funding.txt"
+          ]
+        },
+        {
+          "name": "SoftTouch",
+          "x": -0.285,
+          "y": -0.434,
+          "documents": [
+            "03_research.txt"
+          ]
+        },
+        {
+          "name": "Tallinn",
+          "x": -0.584,
+          "y": -0.279,
+          "documents": [
+            "01_company.txt",
+            "04_engineering.txt"
+          ]
+        },
+        {
+          "name": "Tartu",
+          "x": 0.348,
+          "y": 0.711,
+          "documents": [
+            "04_engineering.txt",
+            "05_supplier.txt"
+          ]
+        },
+        {
+          "name": "Teodor Kask",
+          "x": -0.411,
+          "y": -0.339,
+          "documents": [
+            "01_company.txt",
+            "03_research.txt",
+            "04_engineering.txt"
+          ]
+        },
+        {
+          "name": "University of Tartu",
+          "x": 0.629,
+          "y": 1.0,
+          "documents": [
+            "05_supplier.txt"
+          ]
+        },
+        {
+          "name": "Virtus Optics",
+          "x": 0.35,
+          "y": 0.496,
+          "documents": [
+            "04_engineering.txt",
+            "05_supplier.txt",
+            "07_fix.txt",
+            "10_inspection.txt"
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          17
+        ],
+        [
+          3,
+          18
+        ],
+        [
+          3,
+          29
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          23
+        ],
+        [
+          5,
+          28
+        ],
+        [
+          5,
+          29
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          24
+        ],
+        [
+          6,
+          27
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          9,
+          22
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          10,
+          18
+        ],
+        [
+          10,
+          20
+        ],
+        [
+          10,
+          23
+        ],
+        [
+          10,
+          25
+        ],
+        [
+          10,
+          27
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          13,
+          22
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          15,
+          24
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          26,
+          29
+        ]
+      ]
+    }
   }
 }

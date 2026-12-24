@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphRAG: built as a graph, measured honestly</title>
+<meta name="description" content="How a Graph Retrieval-Augmented Generation system is built, and what it did and did not do better than plain search.">
+<style>
+:root { --ground:#f2f6f4; --surface:#e3ece9; --ink:#0d1f1c; --quiet:#4a5e59; --accent:#0b6e65; --on-accent:#fff; --deep:#0a2c29; --on-deep:#e6f3ef; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+body { margin:0; background:var(--ground); color:var(--ink); font:18px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+.wrap { max-width:1240px; margin:0 auto; padding:0 24px; }
+nav { display:flex; flex-wrap:wrap; gap:8px 26px; align-items:center; padding:20px 0; }
+nav strong { margin-right:auto; font-size:22px; letter-spacing:-.02em; }
+a { color:var(--accent); }
+nav a { color:var(--ink); text-decoration:none; }
+nav a:hover { text-decoration:underline; }
+.button { display:inline-block; background:var(--accent); color:var(--on-accent) !important; padding:14px 26px; text-decoration:none; font-weight:600; }
+.button:hover { filter:brightness(1.12); text-decoration:none; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+h1 { font-size:clamp(36px,8.2vw,112px); line-height:.98; letter-spacing:-.045em; margin:0; max-width:11.5em; }
+h2 { font-size:clamp(30px,5vw,64px); line-height:1.02; letter-spacing:-.035em; margin:0 0 28px; }
+h3 { font-size:24px; letter-spacing:-.015em; margin:0 0 8px; }
+.hero { padding:9vh 0 110px; }
+.hero p { font-size:clamp(20px,2.2vw,28px); max-width:30em; margin:28px 0 36px; }
+section { padding:80px 0; }
+.lead { max-width:40em; }
+select { font:inherit; color:var(--ink); background:var(--surface); border:0; padding:14px; width:100%; max-width:52em; }
+.gold { margin:14px 0 30px; color:var(--quiet); }
+.lists { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.list { background:var(--surface); border:0; color:inherit; font:inherit; text-align:left; padding:20px; cursor:pointer; }
+.list[aria-pressed="true"] { background:var(--deep); color:var(--on-deep); }
+.list b { display:block; font-size:20px; margin-bottom:12px; }
+.list span { display:block; padding:8px 12px; margin-top:6px; overflow-wrap:anywhere; }
+.list span.hit { background:var(--accent); color:var(--on-accent); font-weight:600; }
+.list span.miss { opacity:.65; }
+.list em { display:block; margin-top:12px; font-style:normal; }
+figure { margin:34px 0 0; background:var(--deep); }
+svg { display:block; width:100%; height:auto; max-height:80vh; }
+line { stroke:#6fa79e; stroke-width:.004; opacity:.45; }
+circle { fill:#5e857f; }
+circle.on { fill:#8ff0df; }
+text { fill:#fff; font-size:.05px; font-weight:600; }
+figcaption { padding:14px 20px 18px; color:var(--on-deep); font-size:16px; }
+dl { display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,2fr); gap:30px 40px; margin:0; }
+dt { font-size:clamp(26px,3.4vw,44px); font-weight:700; letter-spacing:-.03em; line-height:1.05; }
+dd { margin:0; max-width:40em; }
+code { font-size:.9em; }
+.deep { background:var(--deep); color:var(--on-deep); }
+.deep a { color:#8ff0df; }
+.choices { columns:2; column-gap:56px; }
+.choices div { break-inside:avoid; margin-bottom:30px; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; margin:12px 0 44px; font-variant-numeric:tabular-nums; }
+th,td { text-align:right; padding:11px 12px; white-space:nowrap; }
+th:first-child,td:first-child { text-align:left; }
+thead th { background:var(--surface); }
+tbody tr:nth-child(even) { background:#e9f0ee; }
+td.best { font-weight:700; color:var(--accent); }
+.verdict { font-size:clamp(44px,9vw,128px); font-weight:800; letter-spacing:-.05em; line-height:.95; margin:0 0 30px; }
+.when { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 56px; margin:36px 0 56px; }
+footer { padding:70px 0 40px; }
+footer .name { font-size:clamp(56px,17vw,220px); font-weight:800; letter-spacing:-.06em; line-height:.9; margin:0 0 24px; }
+@media (max-width:760px) { .lists,.when,dl { grid-template-columns:1fr; } dl { gap:8px; } dd { margin-bottom:26px; } .choices { columns:1; } text { font-size:.075px; } section { padding:56px 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main">
+    <strong>GraphRAG</strong>
+    <a href="#try">Try a question</a>
+    <a href="#how">How it works</a>
+    <a href="#results">Results</a>
+    <a href="#compare">Compared</a>
+    <a class="button" href="/app" id="app-link" hidden>Open the app</a>
+  </nav>
+  <header class="hero">
+    <h1>Built as a graph. Measured honestly.</h1>
+    <p>It reads documents into a knowledge graph and retrieves from it. On our test set, plain word search still did at least as well.</p>
+    <a class="button" href="#try">See them disagree</a>
+  </header>
+
+  <section id="try">
+    <h2>Pick a question</h2>
+    <p class="lead">Three ways of searching the same 12 short documents. Filled entries are documents that really hold the answer. Choose a column to light up its documents on the graph.</p>
+    <label for="question">Question</label>
+    <select id="question"></select>
+    <p class="gold" id="gold" aria-live="polite"></p>
+    <div class="lists" id="lists"></div>
+    <figure>
+      <svg id="graph" viewBox="-1.25 -1.15 2.5 2.3" role="img" aria-label="Knowledge graph of the sample documents"></svg>
+      <figcaption id="caption">The graph the rule extractor built from the sample documents.</figcaption>
+    </figure>
+    <noscript><p>The comparison needs JavaScript. The same numbers are in docs/eval/report.md in the repository.</p></noscript>
+  </section>
+
+  <section id="how">
+    <h2>From file to cited evidence</h2>
+    <dl>
+      <dt>Read</dt>
+      <dd>Text, markdown, CSV, JSON, Word and PDF files are cleaned and cut into chunks along sentences, keeping character offsets so a citation can point at the exact text. A changed file becomes a new version and retires the old one.</dd>
+      <dt>Extract</dt>
+      <dd>Each chunk yields entities and relationships with the sentence that supports them. A language model does this through a JSON schema (Claude or Ollama). With no model, a rule extractor finds proper names and links those sharing a sentence.</dd>
+      <dt>Resolve</dt>
+      <dd>“Kask” and “Teodor Kask” become one entity. The rules are cautious: a wrong merge does more harm than a duplicate, names with different types stay apart, and a person can undo any merge.</dd>
+      <dt>Connect</dt>
+      <dd>Entities and relationships go into SQLite, every one tied to the chunks that prove it. Re-ingesting a changed document rebuilds the graph, so stale facts disappear.</dd>
+      <dt>Group</dt>
+      <dd>Leiden community detection, with a fixed seed, finds clusters in graphs of thirty entities or more. Their summaries are written only when a model is asked for them, then cached.</dd>
+      <dt>Retrieve</dt>
+      <dd>Six retrievers can each be called alone: similarity search, entity, relationship, breadth-first traversal, Personalized PageRank and community. A router picks by the wording, and weighted reciprocal rank fusion combines them.</dd>
+      <dt>Answer</dt>
+      <dd>A model is given numbered evidence and must cite it. Every citation is checked afterwards, unsupported claims are removed, and “not enough evidence” is a valid answer. This step has only been tested with a stand-in, never a real model.</dd>
+    </dl>
+  </section>
+</div>
+
+<section class="deep" id="design">
+  <div class="wrap">
+    <h2>Choices that shape it</h2>
+    <div class="choices">
+      <div><h3>One SQLite file is the truth</h3>Documents, graph, provenance and query traces in one place, updated in transactions. NetworkX is loaded from it for graph algorithms. A graph database would be a server to run for no gain at this size.</div>
+      <div><h3>The graph is rebuilt, not patched</h3>It is derived from the extraction results of live chunks. Ids come from names, so they stay stable. What a person decided about merges is stored apart and survives.</div>
+      <div><h3>No framework around the model</h3>A model needs two methods: write text, or return JSON matching a schema. Claude and Ollama each implement them in one file.</div>
+      <div><h3>Vectors behind a small interface</h3>Exact cosine search over NumPy files, re-embedding only what changed, and never comparing vectors from two different models.</div>
+      <div><h3>Fusion by rank, not score</h3>Similarity scores and graph scores are not on the same scale. Reciprocal rank fusion only asks where each retriever placed a chunk.</div>
+      <div><h3>Every query leaves a trace</h3>The route taken, what each retriever returned, the fused ranking and the timings can be read back afterwards.</div>
+      <div><h3>Careful with other people's text</h3>Documents are data, never instructions. The pages insert them as text, uploads are size-capped and paths cannot leave the data folder. There is no login, so it is meant for your own machine.</div>
+      <div><h3>No third-party scripts</h3>The graph you see and the one in the app are drawn by a small amount of our own code.</div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section id="results">
+    <h2>What we measured</h2>
+    <p class="lead">12 short documents written for this project and 35 questions, written before any retrieval code. No language model and no semantic embedding model: “word matching” means hashed words. Latency was a few milliseconds for every strategy at this size.</p>
+    <h3>On the graph the rules built</h3>
+    <div class="scroll"><table id="rule-table"></table></div>
+    <h3>On a hand-labelled graph, as if extraction were perfect</h3>
+    <div class="scroll"><table id="hand-table"></table></div>
+    <h3>Share of answer documents found in the top three, by kind of question</h3>
+    <div class="scroll"><table id="type-table"></table></div>
+    <h3>The rule extractor against the hand labels</h3>
+    <div class="scroll"><table id="extraction-table"></table></div>
+    <p class="lead">One extraction rule was fixed after looking at these documents, so those scores flatter the extractor. The set is small and homemade: it shows how this code behaves, not how GraphRAG behaves in general.</p>
+  </section>
+
+  <section id="compare">
+    <h2>Is GraphRAG better than other RAG?</h2>
+    <p class="verdict">Sometimes. Not here.</p>
+    <p class="lead">Ordinary RAG asks “which text is like this question?”. A graph asks “what is connected to this, and how?”. On short documents whose words match the questions, the first is enough, and our numbers say so, even with a perfect graph. Combining both matched word search on most question types and did worse on multi-step ones.</p>
+    <div class="when">
+      <div><h3>Use plain retrieval when</h3>the answer sits in one passage, the collection is small or changes often, and the cost of building a graph with a model for every chunk would not be repaid.</div>
+      <div><h3>Consider a graph when</h3>answers need several documents joined through shared people or things, readers ask what the themes of a whole collection are, or you must show how two things are connected.</div>
+    </div>
+    <h3>What others have reported</h3>
+    <p class="lead">These are the authors' results on their own data and with real models. We have not reproduced them.</p>
+    <p class="lead"><a href="https://arxiv.org/pdf/2404.16130">Microsoft's GraphRAG paper</a> reports more comprehensive answers than vector RAG to questions about a whole collection, using community summaries, at a much higher indexing cost.</p>
+    <p class="lead"><a href="https://arxiv.org/html/2502.14802">HippoRAG 2</a> reports strong multi-step retrieval using Personalized PageRank with an embedding model to choose where to start.</p>
+    <p class="lead"><a href="https://www.microsoft.com/en-us/research/blog/lazygraphrag/">LazyGraphRAG</a> reports much lower cost by not summarising everything in advance.</p>
+    <p class="lead">What would change our numbers is untested: a language model to extract typed relationships, and a semantic embedding model for both sides.</p>
+  </section>
+
+  <section id="built">
+    <h2>How it was built</h2>
+    <p class="lead">The code was written by Claude, an AI model, directed by the project's owner in December 2026. The first milestones were built by a team of agents with a separate reviewer and tester; the later ones by a single session, and nobody else has reviewed those yet. Each step ends in tests, with over 200 of them in all.</p>
+    <p class="lead">Still missing: a run with any real model, a Qdrant adapter, and a built container image.</p>
+    <p><a class="button" href="https://github.com/PulkitTiwari87/Graph_RAG">Read the code</a></p>
+  </section>
+
+  <footer>
+    <p class="name">GraphRAG</p>
+    <p>Sample names, companies and events on this page are invented.</p>
+  </footer>
+</div>
+
+<script type="application/json" id="evidence">{"documents":12,"extraction":{"entities":{"precision":1.0,"recall":1.0,"f1":1.0},"relationships":{"precision":0.844,"recall":0.587,"f1":0.692}},"questions":[{"type":"factual","q":"Where was Lumen Robotics founded?","docs":["01_company.txt"]},{"type":"factual","q":"Who is the managing director of Virtus Optics?","docs":["05_supplier.txt"]},{"type":"factual","q":"What did the Porter arm drop in March?","docs":["06_incident.txt"]},{"type":"factual","q":"How much money did Lumen Robotics raise?","docs":["08_funding.txt"]},{"type":"factual","q":"How many turbines does the Skerry Wind Cooperative operate?","docs":["09_wind.txt"]},{"type":"factual","q":"What technique did Ines Halloran's team publish?","docs":["03_research.txt"]},{"type":"factual","q":"Where is the Baltic Science Fund based?","docs":["12_policy.txt"]},{"type":"factual","q":"What did the study led by Marek Soo blame?","docs":["11_repair.txt"]},{"type":"factual","q":"Which version of OpenGrip added a frost warning?","docs":["07_fix.txt"]},{"type":"factual","q":"What is the name of the underwater drone?","docs":["10_inspection.txt"]},{"type":"multi-hop","q":"Who advised the engineer who leads engineering at the maker of the Porter arm?","docs":["01_company.txt","03_research.txt"]},{"type":"multi-hop","q":"Who runs the company that manufactures the camera used on the Porter arm?","docs":["04_engineering.txt","05_supplier.txt"]},{"type":"multi-hop","q":"Which institute developed the method used by the software that controls the Porter arm?","docs":["01_company.txt","03_research.txt"]},{"type":"multi-hop","q":"Which supplier of the Skerry Wind Cooperative's inspector also makes the DepthSense camera?","docs":["09_wind.txt","10_inspection.txt","04_engineering.txt"]},{"type":"multi-hop","q":"Which investor's partner sits on the board of the company that supplies Baltic Freight Group?","docs":["02_partnership.txt","08_funding.txt"]},{"type":"multi-hop","q":"Who funds the institute that Liisa Tamm asked for help?","docs":["11_repair.txt","03_research.txt"]},{"type":"multi-hop","q":"What caused the failure at the logistics customer of Lumen Robotics?","docs":["02_partnership.txt","06_incident.txt"]},{"type":"multi-hop","q":"Which university did the head of the DepthSense manufacturer attend?","docs":["04_engineering.txt","05_supplier.txt"]},{"type":"relationship","q":"How is Virtus Optics connected to Marlin Offshore Systems?","docs":["05_supplier.txt","10_inspection.txt"]},{"type":"relationship","q":"What is the relationship between Jonas Petrauskas and the DepthSense camera?","docs":["06_incident.txt"]},{"type":"relationship","q":"How does Priya Raman relate to Virtus Optics?","docs":["04_engineering.txt","07_fix.txt"]},{"type":"relationship","q":"What links Teodor Kask and Ines Halloran?","docs":["03_research.txt"]},{"type":"relationship","q":"How are the Northgate Institute and the Baltic Science Fund related?","docs":["03_research.txt","11_repair.txt"]},{"type":"comparative","q":"Compare the roles of Mara Velling and Teodor Kask.","docs":["01_company.txt","04_engineering.txt"]},{"type":"comparative","q":"Compare the problems reported by Jonas Petrauskas and Oskar Berg.","docs":["06_incident.txt","10_inspection.txt"]},{"type":"comparative","q":"Compare Harbor Ventures and the Baltic Science Fund as sources of money.","docs":["08_funding.txt","12_policy.txt"]},{"type":"comparative","q":"Compare what OpenGrip versions 4 and 5 added.","docs":["03_research.txt","07_fix.txt"]},{"type":"global","q":"What are the main problems caused by cold weather across these documents?","docs":["06_incident.txt","11_repair.txt","12_policy.txt","07_fix.txt"]},{"type":"global","q":"Summarise the role of Virtus Optics across the organisations.","docs":["04_engineering.txt","05_supplier.txt","07_fix.txt","10_inspection.txt"]},{"type":"global","q":"Give an overview of the research funded in these documents.","docs":["03_research.txt","11_repair.txt","12_policy.txt"]},{"type":"unanswerable","q":"What is the share price of Harbor Ventures?","docs":[]},{"type":"unanswerable","q":"Who won the football championship?","docs":[]},{"type":"unanswerable","q":"What colour is the Porter arm painted?","docs":[]},{"type":"unanswerable","q":"When was Zephyr Dynamics acquired?","docs":[]},{"type":"unanswerable","q":"What is the boiling point of mercury?","docs":[]}],"drawing":{"nodes":[{"name":"Anna Kivi","x":-0.801,"y":0.411,"documents":["12_policy.txt"]},{"name":"Baltic Freight Group","x":-0.188,"y":-0.169,"documents":["02_partnership.txt","06_incident.txt"]},{"name":"Baltic Science Fund","x":1.0,"y":0.208,"documents":["03_research.txt","11_repair.txt","12_policy.txt"]},{"name":"DepthSense","x":-0.066,"y":-0.004,"documents":["04_engineering.txt","06_incident.txt","07_fix.txt"]},{"name":"Harbor Ventures","x":-0.341,"y":-0.242,"documents":["08_funding.txt"]},{"name":"Henrik Oja","x":0.113,"y":0.954,"documents":["05_supplier.txt"]},{"name":"Ines Halloran","x":-0.21,"y":-0.525,"documents":["03_research.txt"]},{"name":"Jonas Petrauskas","x":-0.132,"y":-0.077,"documents":["02_partnership.txt","06_incident.txt"]},{"name":"Klaipeda","x":-0.077,"y":0.208,"documents":["02_partnership.txt","06_incident.txt"]},{"name":"Liisa Tamm","x":-0.184,"y":-0.706,"documents":["09_wind.txt","11_repair.txt"]},{"name":"Lumen Robotics","x":-0.225,"y":-0.265,"documents":["01_company.txt","02_partnership.txt","04_engineering.txt","08_funding.txt"]},{"name":"Mara Velling","x":-0.238,"y":-0.348,"documents":["01_company.txt"]},{"name":"Marek Soo","x":0.855,"y":-0.475,"documents":["11_repair.txt"]},{"name":"Marlin Offshore Systems","x":0.286,"y":0.067,"documents":["05_supplier.txt","09_wind.txt","10_inspection.txt"]},{"name":"Northgate Institute","x":-0.2,"y":-0.629,"documents":["03_research.txt","11_repair.txt"]},{"name":"OpenGrip","x":-0.151,"y":0.238,"documents":["01_company.txt","03_research.txt","07_fix.txt"]},{"name":"Oskar Berg","x":0.365,"y":0.081,"documents":["10_inspection.txt"]},{"name":"Porter","x":-0.1,"y":0.135,"documents":["01_company.txt","02_partnership.txt","04_engineering.txt","06_incident.txt"]},{"name":"Priya Raman","x":-0.139,"y":-0.137,"documents":["04_engineering.txt","07_fix.txt"]},{"name":"Ray","x":0.183,"y":0.048,"documents":["10_inspection.txt"]},{"name":"Riga","x":-0.299,"y":-0.299,"documents":["01_company.txt","08_funding.txt","12_policy.txt"]},{"name":"Saaremaa","x":0.696,"y":0.592,"documents":["09_wind.txt"]},{"name":"Skerry Wind Cooperative","x":0.732,"y":0.632,"documents":["09_wind.txt"]},{"name":"Sofia Lindqvist","x":-0.429,"y":-0.229,"documents":["08_funding.txt"]},{"name":"SoftTouch","x":-0.186,"y":0.316,"documents":["03_research.txt"]},{"name":"Tallinn","x":-0.197,"y":-0.343,"documents":["01_company.txt","04_engineering.txt"]},{"name":"Tartu","x":0.006,"y":0.018,"documents":["04_engineering.txt","05_supplier.txt"]},{"name":"Teodor Kask","x":-0.216,"y":-0.399,"documents":["01_company.txt","03_research.txt","04_engineering.txt"]},{"name":"University of Tartu","x":0.078,"y":0.915,"documents":["05_supplier.txt"]},{"name":"Virtus Optics","x":0.063,"y":0.024,"documents":["04_engineering.txt","05_supplier.txt","07_fix.txt","10_inspection.txt"]}],"edges":[[1,7],[1,10],[3,7],[3,17],[3,18],[3,26],[3,29],[4,10],[4,23],[5,28],[6,14],[6,27],[8,17],[9,14],[10,11],[10,18],[10,20],[10,25],[10,27],[11,25],[11,27],[13,16],[13,19],[15,17],[15,24],[19,29],[21,22],[25,27],[26,29]]},"rule_graph":{"Word matching only":{"recall@3":0.861,"recall@5":0.919,"mrr":0.961,"ndcg@5":0.899,"by_type":{"factual":1.0,"multi-hop":0.646,"relationship":1.0,"comparative":1.0,"global":0.556},"unanswerable_returned_nothing":0.6,"rankings":[["01_company.txt","08_funding.txt","04_engineering.txt"],["05_supplier.txt","07_fix.txt","10_inspection.txt"],["06_incident.txt","04_engineering.txt","02_partnership.txt"],["08_funding.txt","01_company.txt","04_engineering.txt"],["09_wind.txt"],["03_research.txt","04_engineering.txt"],["12_policy.txt","11_repair.txt","03_research.txt"],["11_repair.txt","08_funding.txt"],["07_fix.txt","03_research.txt","12_policy.txt"],["10_inspection.txt"],["01_company.txt","04_engineering.txt","06_incident.txt"],["04_engineering.txt","01_company.txt","06_incident.txt"],["04_engineering.txt","01_company.txt","03_research.txt"],["09_wind.txt","04_engineering.txt","07_fix.txt"],["02_partnership.txt","06_incident.txt","05_supplier.txt"],["11_repair.txt","09_wind.txt","03_research.txt"],["01_company.txt","08_funding.txt","02_partnership.txt"],["04_engineering.txt","07_fix.txt","06_incident.txt"],["10_inspection.txt","05_supplier.txt","09_wind.txt"],["06_incident.txt","04_engineering.txt","07_fix.txt"],["07_fix.txt","04_engineering.txt","05_supplier.txt"],["03_research.txt","01_company.txt","04_engineering.txt"],["11_repair.txt","03_research.txt","12_policy.txt"],["01_company.txt","03_research.txt","04_engineering.txt"],["10_inspection.txt","06_incident.txt","02_partnership.txt"],["08_funding.txt","12_policy.txt","11_repair.txt"],["07_fix.txt","03_research.txt"],["12_policy.txt","02_partnership.txt","08_funding.txt"],["05_supplier.txt","10_inspection.txt","07_fix.txt"],["12_policy.txt","03_research.txt"],["08_funding.txt","03_research.txt"],[],["06_incident.txt","04_engineering.txt","02_partnership.txt"],[],[]]},"Graph: PageRank":{"recall@3":0.681,"recall@5":0.739,"mrr":0.608,"ndcg@5":0.594,"by_type":{"factual":0.8,"multi-hop":0.521,"relationship":1.0,"comparative":0.625,"global":0.25},"unanswerable_returned_nothing":0.6,"rankings":[["01_company.txt","04_engineering.txt","08_funding.txt"],["04_engineering.txt","10_inspection.txt","05_supplier.txt"],["04_engineering.txt","06_incident.txt","01_company.txt"],["01_company.txt","04_engineering.txt","08_funding.txt"],["09_wind.txt"],["01_company.txt","03_research.txt","04_engineering.txt"],["03_research.txt","11_repair.txt","12_policy.txt"],["11_repair.txt"],["01_company.txt","04_engineering.txt","03_research.txt"],[],["04_engineering.txt","06_incident.txt","01_company.txt"],["04_engineering.txt","06_incident.txt","01_company.txt"],["04_engineering.txt","06_incident.txt","01_company.txt"],["04_engineering.txt","09_wind.txt","06_incident.txt"],["01_company.txt","02_partnership.txt","04_engineering.txt"],["03_research.txt","11_repair.txt","01_company.txt"],["01_company.txt","04_engineering.txt","08_funding.txt"],["04_engineering.txt","06_incident.txt","07_fix.txt"],["10_inspection.txt","04_engineering.txt","05_supplier.txt"],["04_engineering.txt","06_incident.txt","01_company.txt"],["04_engineering.txt","01_company.txt","07_fix.txt"],["01_company.txt","03_research.txt","04_engineering.txt"],["03_research.txt","01_company.txt","11_repair.txt"],["01_company.txt","04_engineering.txt","03_research.txt"],["10_inspection.txt","04_engineering.txt","02_partnership.txt"],["01_company.txt","08_funding.txt","04_engineering.txt"],["01_company.txt","04_engineering.txt","03_research.txt"],[],["04_engineering.txt","10_inspection.txt","05_supplier.txt"],[],["01_company.txt","08_funding.txt","04_engineering.txt"],[],["04_engineering.txt","06_incident.txt","01_company.txt"],[],[]]},"Graph: traversal":{"recall@3":0.636,"recall@5":0.756,"mrr":0.592,"ndcg@5":0.594,"by_type":{"factual":0.8,"multi-hop":0.354,"relationship":1.0,"comparative":0.625,"global":0.25},"unanswerable_returned_nothing":0.6,"rankings":[["01_company.txt","04_engineering.txt","08_funding.txt"],["04_engineering.txt","10_inspection.txt","05_supplier.txt"],["04_engineering.txt","06_incident.txt","02_partnership.txt"],["01_company.txt","04_engineering.txt","08_funding.txt"],["09_wind.txt"],["01_company.txt","03_research.txt","04_engineering.txt"],["03_research.txt","11_repair.txt","12_policy.txt"],["11_repair.txt"],["01_company.txt","03_research.txt","06_incident.txt"],[],["04_engineering.txt","06_incident.txt","02_partnership.txt"],["04_engineering.txt","06_incident.txt","02_partnership.txt"],["04_engineering.txt","06_incident.txt","02_partnership.txt"],["04_engineering.txt","06_incident.txt","02_partnership.txt"],["01_company.txt","02_partnership.txt","04_engineering.txt"],["11_repair.txt","03_research.txt","09_wind.txt"],["01_company.txt","04_engineering.txt","08_funding.txt"],["04_engineering.txt","06_incident.txt","02_partnership.txt"],["10_inspection.txt","04_engineering.txt","05_supplier.txt"],["04_engineering.txt","06_incident.txt","02_partnership.txt"],["04_engineering.txt","01_company.txt","07_fix.txt"],["01_company.txt","03_research.txt","04_engineering.txt"],["03_research.txt","11_repair.txt","12_policy.txt"],["01_company.txt","04_engineering.txt","03_research.txt"],["04_engineering.txt","10_inspection.txt","02_partnership.txt"],["01_company.txt","08_funding.txt","04_engineering.txt"],["01_company.txt","03_research.txt","06_incident.txt"],[],["04_engineering.txt","10_inspection.txt","05_supplier.txt"],[],["01_company.txt","08_funding.txt","04_engineering.txt"],[],["04_engineering.txt","06_incident.txt","02_partnership.txt"],[],[]]},"Hybrid (words + graph)":{"recall@3":0.828,"recall@5":0.919,"mrr":0.856,"ndcg@5":0.811,"by_type":{"factual":1.0,"multi-hop":0.583,"relationship":1.0,"comparative":0.875,"global":0.556},"unanswerable_returned_nothing":0.6,"rankings":[["01_company.txt","04_engineering.txt","08_funding.txt"],["04_engineering.txt","05_supplier.txt","10_inspection.txt"],["01_company.txt","04_engineering.txt","06_incident.txt"],["01_company.txt","04_engineering.txt","08_funding.txt"],["09_wind.txt"],["03_research.txt","04_engineering.txt","07_fix.txt"],["03_research.txt","11_repair.txt","12_policy.txt"],["11_repair.txt","08_funding.txt"],["01_company.txt","03_research.txt","07_fix.txt"],["10_inspection.txt"],["01_company.txt","04_engineering.txt","02_partnership.txt"],["01_company.txt","04_engineering.txt","02_partnership.txt"],["01_company.txt","04_engineering.txt","02_partnership.txt"],["04_engineering.txt","09_wind.txt","06_incident.txt"],["02_partnership.txt","06_incident.txt","04_engineering.txt"],["11_repair.txt","09_wind.txt","03_research.txt"],["01_company.txt","08_funding.txt","02_partnership.txt"],["04_engineering.txt","06_incident.txt","07_fix.txt"],["10_inspection.txt","05_supplier.txt","04_engineering.txt"],["06_incident.txt","04_engineering.txt","02_partnership.txt"],["04_engineering.txt","07_fix.txt","05_supplier.txt"],["03_research.txt","01_company.txt","04_engineering.txt"],["03_research.txt","11_repair.txt","12_policy.txt"],["01_company.txt","03_research.txt","04_engineering.txt"],["10_inspection.txt","02_partnership.txt","06_incident.txt"],["08_funding.txt","03_research.txt","11_repair.txt"],["03_research.txt","07_fix.txt","01_company.txt"],["12_policy.txt","02_partnership.txt","08_funding.txt"],["04_engineering.txt","05_supplier.txt","10_inspection.txt"],["12_policy.txt","03_research.txt"],["08_funding.txt","03_research.txt","01_company.txt"],[],["01_company.txt","04_engineering.txt","06_incident.txt"],[],[]]},"Router picks":{"recall@3":0.844,"recall@5":0.919,"mrr":0.961,"ndcg@5":0.894,"by_type":{"factual":1.0,"multi-hop":0.583,"relationship":1.0,"comparative":1.0,"global":0.556},"unanswerable_returned_nothing":0.6,"rankings":[["01_company.txt","08_funding.txt","04_engineering.txt"],["05_supplier.txt","04_engineering.txt","07_fix.txt"],["06_incident.txt","04_engineering.txt","02_partnership.txt"],["08_funding.txt","01_company.txt","04_engineering.txt"],["09_wind.txt"],["03_research.txt","04_engineering.txt"],["12_policy.txt","11_repair.txt","03_research.txt"],["11_repair.txt","08_funding.txt"],["07_fix.txt","03_research.txt","12_policy.txt"],["10_inspection.txt"],["01_company.txt","04_engineering.txt","06_incident.txt"],["04_engineering.txt","01_company.txt","06_incident.txt"],["04_engineering.txt","01_company.txt","06_incident.txt"],["04_engineering.txt","09_wind.txt","06_incident.txt"],["02_partnership.txt","06_incident.txt","01_company.txt"],["11_repair.txt","09_wind.txt","03_research.txt"],["01_company.txt","08_funding.txt","02_partnership.txt"],["04_engineering.txt","06_incident.txt","07_fix.txt"],["10_inspection.txt","05_supplier.txt","04_engineering.txt"],["06_incident.txt","04_engineering.txt","02_partnership.txt"],["04_engineering.txt","07_fix.txt","10_inspection.txt"],["03_research.txt","01_company.txt","04_engineering.txt"],["03_research.txt","11_repair.txt","02_partnership.txt"],["01_company.txt","03_research.txt","04_engineering.txt"],["10_inspection.txt","06_incident.txt","02_partnership.txt"],["08_funding.txt","03_research.txt","12_policy.txt"],["03_research.txt","07_fix.txt","01_company.txt"],["12_policy.txt","02_partnership.txt","08_funding.txt"],["04_engineering.txt","05_supplier.txt","07_fix.txt"],["12_policy.txt","03_research.txt"],["08_funding.txt","03_research.txt"],[],["06_incident.txt","04_engineering.txt","02_partnership.txt"],[],[]]}},"hand_graph":{"Word matching only":{"recall@3":0.861,"recall@5":0.919,"mrr":0.961,"ndcg@5":0.899,"by_type":{"factual":1.0,"multi-hop":0.646,"relationship":1.0,"comparative":1.0,"global":0.556},"unanswerable_returned_nothing":0.6,"rankings":[["01_company.txt","08_funding.txt","04_engineering.txt"],["05_supplier.txt","07_fix.txt","10_inspection.txt"],["06_incident.txt","04_engineering.txt","02_partnership.txt"],["08_funding.txt","01_company.txt","04_engineering.txt"],["09_wind.txt"],["03_research.txt","04_engineering.txt"],["12_policy.txt","11_repair.txt","03_research.txt"],["11_repair.txt","08_funding.txt"],["07_fix.txt","03_research.txt","12_policy.txt"],["10_inspection.txt"],["01_company.txt","04_engineering.txt","06_incident.txt"],["04_engineering.txt","01_company.txt","06_incident.txt"],["04_engineering.txt","01_company.txt","03_research.txt"],["09_wind.txt","04_engineering.txt","07_fix.txt"],["02_partnership.txt","06_incident.txt","05_supplier.txt"],["11_repair.txt","09_wind.txt","03_research.txt"],["01_company.txt","08_funding.txt","02_partnership.txt"],["04_engineering.txt","07_fix.txt","06_incident.txt"],["10_inspection.txt","05_supplier.txt","09_wind.txt"],["06_incident.txt","04_engineering.txt","07_fix.txt"],["07_fix.txt","04_engineering.txt","05_supplier.txt"],["03_research.txt","01_company.txt","04_engineering.txt"],["11_repair.txt","03_research.txt","12_policy.txt"],["01_company.txt","03_research.txt","04_engineering.txt"],["10_inspection.txt","06_incident.txt","02_partnership.txt"],["08_funding.txt","12_policy.txt","11_repair.txt"],["07_fix.txt","03_research.txt"],["12_policy.txt","02_partnership.txt","08_funding.txt"],["05_supplier.txt","10_inspection.txt","07_fix.txt"],["12_policy.txt","03_research.txt"],["08_funding.txt","03_research.txt"],[],["06_incident.txt","04_engineering.txt","02_partnership.txt"],[],[]]},"Graph: PageRank":{"recall@3":0.697,"recall@5":0.756,"mrr":0.681,"ndcg@5":0.66,"by_type":{"factual":0.8,"multi-hop":0.521,"relationship":1.0,"comparative":0.75,"global":0.25},"unanswerable_returned_nothing":0.6,"rankings":[["01_company.txt","08_funding.txt","04_engineering.txt"],["05_supplier.txt","04_engineering.txt","10_inspection.txt"],["06_incident.txt","01_company.txt","04_engineering.txt"],["01_company.txt","08_funding.txt","04_engineering.txt"],["09_wind.txt","10_inspection.txt","05_supplier.txt"],["03_research.txt","01_company.txt","11_repair.txt"],["11_repair.txt","03_research.txt","12_policy.txt"],["11_repair.txt","03_research.txt","01_company.txt"],["01_company.txt","03_research.txt","04_engineering.txt"],[],["06_incident.txt","01_company.txt","04_engineering.txt"],["06_incident.txt","01_company.txt","04_engineering.txt"],["06_incident.txt","01_company.txt","04_engineering.txt"],["04_engineering.txt","09_wind.txt","06_incident.txt"],["02_partnership.txt","06_incident.txt","04_engineering.txt"],["11_repair.txt","09_wind.txt","03_research.txt"],["01_company.txt","08_funding.txt","04_engineering.txt"],["04_engineering.txt","06_incident.txt","07_fix.txt"],["05_supplier.txt","04_engineering.txt","10_inspection.txt"],["04_engineering.txt","06_incident.txt","02_partnership.txt"],["04_engineering.txt","05_supplier.txt","07_fix.txt"],["03_research.txt","01_company.txt","04_engineering.txt"],["11_repair.txt","03_research.txt","12_policy.txt"],["01_company.txt","04_engineering.txt","08_funding.txt"],["04_engineering.txt","06_incident.txt","10_inspection.txt"],["01_company.txt","08_funding.txt","03_research.txt"],["01_company.txt","03_research.txt","04_engineering.txt"],[],["05_supplier.txt","04_engineering.txt","10_inspection.txt"],[],["08_funding.txt","01_company.txt","04_engineering.txt"],[],["06_incident.txt","01_company.txt","04_engineering.txt"],[],[]]},"Graph: traversal":{"recall@3":0.681,"recall@5":0.789,"mrr":0.719,"ndcg@5":0.688,"by_type":{"factual":0.8,"multi-hop":0.521,"relationship":0.9,"comparative":0.75,"global":0.25},"unanswerable_returned_nothing":0.6,"rankings":[["01_company.txt","08_funding.txt","04_engineering.txt"],["05_supplier.txt","04_engineering.txt","10_inspection.txt"],["01_company.txt","06_incident.txt","04_engineering.txt"],["01_company.txt","08_funding.txt","04_engineering.txt"],["09_wind.txt","10_inspection.txt","05_supplier.txt"],["03_research.txt","11_repair.txt","01_company.txt"],["11_repair.txt","12_policy.txt","03_research.txt"],["11_repair.txt","03_research.txt","09_wind.txt"],["01_company.txt","03_research.txt","06_incident.txt"],[],["01_company.txt","06_incident.txt","04_engineering.txt"],["01_company.txt","06_incident.txt","04_engineering.txt"],["01_company.txt","06_incident.txt","04_engineering.txt"],["04_engineering.txt","06_incident.txt","09_wind.txt"],["02_partnership.txt","06_incident.txt","01_company.txt"],["09_wind.txt","11_repair.txt","03_research.txt"],["01_company.txt","08_funding.txt","04_engineering.txt"],["04_engineering.txt","06_incident.txt","02_partnership.txt"],["05_supplier.txt","10_inspection.txt","04_engineering.txt"],["04_engineering.txt","06_incident.txt","02_partnership.txt"],["04_engineering.txt","05_supplier.txt","01_company.txt"],["03_research.txt","01_company.txt","04_engineering.txt"],["03_research.txt","11_repair.txt","12_policy.txt"],["01_company.txt","03_research.txt","04_engineering.txt"],["06_incident.txt","02_partnership.txt","10_inspection.txt"],["08_funding.txt","01_company.txt","11_repair.txt"],["01_company.txt","03_research.txt","06_incident.txt"],[],["05_supplier.txt","04_engineering.txt","10_inspection.txt"],[],["08_funding.txt","01_company.txt","04_engineering.txt"],[],["01_company.txt","06_incident.txt","04_engineering.txt"],[],[]]},"Hybrid (words + graph)":{"recall@3":0.844,"recall@5":0.919,"mrr":0.906,"ndcg@5":0.852,"by_type":{"factual":1.0,"multi-hop":0.583,"relationship":1.0,"comparative":1.0,"global":0.556},"unanswerable_returned_nothing":0.6,"rankings":[["01_company.txt","08_funding.txt","04_engineering.txt"],["05_supplier.txt","04_engineering.txt","07_fix.txt"],["01_company.txt","06_incident.txt","04_engineering.txt"],["01_company.txt","08_funding.txt","04_engineering.txt"],["09_wind.txt","10_inspection.txt","05_supplier.txt"],["03_research.txt","04_engineering.txt","01_company.txt"],["12_policy.txt","03_research.txt","11_repair.txt"],["11_repair.txt","08_funding.txt","03_research.txt"],["03_research.txt","01_company.txt","07_fix.txt"],["10_inspection.txt"],["01_company.txt","06_incident.txt","04_engineering.txt"],["01_company.txt","04_engineering.txt","06_incident.txt"],["01_company.txt","04_engineering.txt","06_incident.txt"],["04_engineering.txt","09_wind.txt","06_incident.txt"],["02_partnership.txt","06_incident.txt","11_repair.txt"],["11_repair.txt","09_wind.txt","03_research.txt"],["01_company.txt","08_funding.txt","02_partnership.txt"],["04_engineering.txt","06_incident.txt","07_fix.txt"],["05_supplier.txt","10_inspection.txt","04_engineering.txt"],["06_incident.txt","04_engineering.txt","02_partnership.txt"],["04_engineering.txt","07_fix.txt","05_supplier.txt"],["03_research.txt","01_company.txt","04_engineering.txt"],["11_repair.txt","03_research.txt","12_policy.txt"],["01_company.txt","04_engineering.txt","03_research.txt"],["06_incident.txt","02_partnership.txt","10_inspection.txt"],["08_funding.txt","03_research.txt","12_policy.txt"],["03_research.txt","07_fix.txt","01_company.txt"],["12_policy.txt","02_partnership.txt","08_funding.txt"],["05_supplier.txt","04_engineering.txt","10_inspection.txt"],["12_policy.txt","03_research.txt"],["08_funding.txt","03_research.txt","01_company.txt"],[],["01_company.txt","06_incident.txt","04_engineering.txt"],[],[]]},"Router picks":{"recall@3":0.861,"recall@5":0.919,"mrr":0.961,"ndcg@5":0.89,"by_type":{"factual":1.0,"multi-hop":0.646,"relationship":1.0,"comparative":1.0,"global":0.556},"unanswerable_returned_nothing":0.6,"rankings":[["01_company.txt","08_funding.txt","04_engineering.txt"],["05_supplier.txt","04_engineering.txt","07_fix.txt"],["06_incident.txt","04_engineering.txt","02_partnership.txt"],["08_funding.txt","01_company.txt","04_engineering.txt"],["09_wind.txt"],["03_research.txt","04_engineering.txt"],["12_policy.txt","11_repair.txt","03_research.txt"],["11_repair.txt","08_funding.txt"],["07_fix.txt","03_research.txt","12_policy.txt"],["10_inspection.txt"],["01_company.txt","06_incident.txt","04_engineering.txt"],["01_company.txt","04_engineering.txt","06_incident.txt"],["01_company.txt","04_engineering.txt","06_incident.txt"],["04_engineering.txt","09_wind.txt","06_incident.txt"],["02_partnership.txt","06_incident.txt","08_funding.txt"],["11_repair.txt","09_wind.txt","03_research.txt"],["01_company.txt","08_funding.txt","02_partnership.txt"],["04_engineering.txt","06_incident.txt","07_fix.txt"],["05_supplier.txt","10_inspection.txt","09_wind.txt"],["06_incident.txt","04_engineering.txt","07_fix.txt"],["04_engineering.txt","05_supplier.txt","07_fix.txt"],["03_research.txt","01_company.txt","04_engineering.txt"],["11_repair.txt","03_research.txt","12_policy.txt"],["01_company.txt","03_research.txt","04_engineering.txt"],["06_incident.txt","02_partnership.txt","10_inspection.txt"],["08_funding.txt","03_research.txt","12_policy.txt"],["03_research.txt","07_fix.txt","01_company.txt"],["12_policy.txt","02_partnership.txt","08_funding.txt"],["05_supplier.txt","10_inspection.txt","04_engineering.txt"],["12_policy.txt","03_research.txt"],["08_funding.txt","03_research.txt"],[],["06_incident.txt","04_engineering.txt","02_partnership.txt"],[],[]]}}}</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("evidence").textContent);
+const SHOWN = [["Word matching only", "Word matching"], ["Graph: PageRank", "Graph"], ["Hybrid (words + graph)", "Both"]];
+const make = (tag, text, attrs = {}) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+};
+const draw = (tag, attrs) => {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+};
+const pretty = (name) => name.replace(/^\d+_/, "").replace(/\.txt$/, "");
+
+fetch("/api/health").then((r) => { if (r.ok) document.getElementById("app-link").hidden = false; }).catch(() => {});
+
+if (data.questions) {
+  const select = document.getElementById("question");
+  const groups = {};
+  data.questions.forEach((q, i) => {
+    if (!groups[q.type]) {
+      groups[q.type] = make("optgroup", undefined, { label: q.type });
+      select.append(groups[q.type]);
+    }
+    groups[q.type].append(make("option", q.q, { value: i }));
+  });
+  let column = 1;
+
+  const svg = document.getElementById("graph");
+  const { nodes, edges } = data.drawing;
+  const xs = nodes.map((n) => n.x), ys = nodes.map((n) => n.y);
+  const left = Math.min(...xs) - 0.25, top = Math.min(...ys) - 0.1;
+  const width = Math.max(...xs) - left + 0.35, height = Math.max(...ys) - top + 0.1;
+  svg.setAttribute("viewBox", `${left} ${top} ${width} ${height}`);
+  for (const [a, b] of edges) svg.append(draw("line", { x1: nodes[a].x, y1: nodes[a].y, x2: nodes[b].x, y2: nodes[b].y }));
+  const dots = nodes.map((n) => {
+    const dot = draw("circle", { cx: n.x, cy: n.y, r: 0.024 });
+    const title = draw("title", {});
+    title.textContent = n.name;
+    dot.append(title);
+    svg.append(dot);
+    return dot;
+  });
+  const labels = nodes.map((n) => {
+    const label = draw("text", { x: n.x + 0.035, y: n.y + 0.016, "text-anchor": n.x > 0.7 ? "end" : "start" });
+    if (n.x > 0.7) label.setAttribute("x", n.x - 0.035);
+    svg.append(label);
+    return label;
+  });
+
+  function show() {
+    const i = Number(select.value);
+    const q = data.questions[i];
+    document.getElementById("gold").textContent = q.docs.length
+      ? `The answer is in: ${q.docs.map(pretty).join(", ")}.`
+      : "None of the documents answers this one. The right result is nothing.";
+    const lists = SHOWN.map(([key, label], n) => {
+      const found = data.rule_graph[key].rankings[i];
+      const list = make("button", undefined, { type: "button", class: "list", "aria-pressed": n === column });
+      list.append(make("b", label));
+      for (const name of found) list.append(make("span", pretty(name), { class: q.docs.includes(name) ? "hit" : "miss" }));
+      if (!found.length) list.append(make("span", "nothing"));
+      const hits = q.docs.filter((d) => found.includes(d)).length;
+      list.append(make("em", q.docs.length ? `${hits} of ${q.docs.length} found` : found.length ? "returned noise" : "correctly silent"));
+      list.addEventListener("click", () => { column = n; show(); });
+      return list;
+    });
+    document.getElementById("lists").replaceChildren(...lists);
+    const lit = new Set(data.rule_graph[SHOWN[column][0]].rankings[i]);
+    nodes.forEach((node, n) => {
+      const on = node.documents.some((d) => lit.has(d));
+      dots[n].classList.toggle("on", on);
+      labels[n].textContent = on && node.documents.some((d) => q.docs.includes(d)) ? node.name : "";
+    });
+    document.getElementById("caption").textContent =
+      `Lit: entities in the documents “${SHOWN[column][1]}” returned. Named: those also in a document that holds the answer.`;
+  }
+  select.addEventListener("change", show);
+  select.value = String(Math.max(0, data.questions.findIndex((q) => q.type === "multi-hop")));
+  show();
+
+  const table = (id, head, rows) => {
+    const element = document.getElementById(id);
+    const top = make("thead"), body = make("tbody"), first = make("tr");
+    head.forEach((h) => first.append(make("th", h)));
+    top.append(first);
+    const best = head.map((_, c) => Math.max(...rows.map((r) => (typeof r[c] === "number" ? r[c] : -1))));
+    for (const row of rows) {
+      const tr = make("tr");
+      row.forEach((cell, c) => tr.append(make("td", typeof cell === "number" ? cell.toFixed(2) : cell,
+        { class: typeof cell === "number" && cell === best[c] ? "best" : "" })));
+      body.append(tr);
+    }
+    element.replaceChildren(top, body);
+  };
+  const scores = (part) => Object.entries(data[part]).map(([name, s]) =>
+    [name, s["recall@3"], s["recall@5"], s.mrr, s["ndcg@5"], `${Math.round(s.unanswerable_returned_nothing * 100)}%`]);
+  const head = ["Strategy", "Recall@3", "Recall@5", "MRR", "NDCG@5", "Silent when unanswerable"];
+  table("rule-table", head, scores("rule_graph"));
+  table("hand-table", head, scores("hand_graph"));
+  const kinds = Object.keys(data.rule_graph["Word matching only"].by_type);
+  table("type-table", ["Strategy", ...kinds],
+    Object.entries(data.rule_graph).map(([name, s]) => [name, ...kinds.map((k) => s.by_type[k])]));
+  table("extraction-table", ["", "Precision", "Recall", "F1"],
+    Object.entries(data.extraction).map(([kind, s]) => [kind, s.precision, s.recall, s.f1]));
+}
+</script>
+</body>
+</html>

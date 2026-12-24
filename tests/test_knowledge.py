@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sqlite3
 import time
 from pathlib import Path
@@ -15,7 +16,7 @@ from graphrag.__main__ import demo_settings, load_demo
 from graphrag.api.app import create_app
 from graphrag.config import Settings
 from graphrag.embeddings import HashingEmbedder
-from graphrag.eval.runner import SYSTEMS, metrics, run
+from graphrag.eval.runner import SYSTEMS, metrics, page_data, run
 from graphrag.extraction.extractor import extract_document, extract_text
 from graphrag.extraction.rules import RuleExtractor
 from graphrag.generation import answer, collect_evidence
@@ -333,6 +334,13 @@ def test_the_evaluation_scores_every_strategy_and_repeats_exactly() -> None:
             assert 0 <= scores["recall@5"] <= 1, name
             assert scores["recall@5"] == second[part]["systems"][name]["recall@5"], name
     assert first["documents"] == 12 and sum(first["questions"].values()) == 35
+
+
+def test_the_landing_page_shows_exactly_what_the_evaluation_measures(client: TestClient) -> None:
+    page = client.get("/").text
+    block = page.split('<script type="application/json" id="evidence">')[1].split("</script>")[0]
+
+    assert json.loads(block) == json.loads(json.dumps(page_data(run())))
 
 
 # --- rule extraction -------------------------------------------------------------------------
