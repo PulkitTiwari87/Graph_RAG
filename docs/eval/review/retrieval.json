@@ -1,0 +1,3068 @@
+[
+ {
+  "question": "Which institute developed the method used by the software that controls the Porter arm?",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "be3dd7dd-80bc-4e49-80c6-04e39d75881b",
+    "document_id": "378a5273-e6bd-42c7-b8a7-2c65ba91b51c",
+    "source_name": "01_company.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask. The company builds warehouse robots. Its first product, the Porter arm, sorts parcels using the OpenGrip control software. In 2023 Lumen Robotics opened a second office in Riga. Velling serves as chief executive, while Kask leads engineering.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "01_company.txt",
+   "03_research.txt",
+   "04_engineering.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i01"
+ },
+ {
+  "question": "What colour is the Porter arm painted?",
+  "arms": [
+   "plain",
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "6d013d57-f3d6-4bec-8ae0-733a249d9d0e",
+    "document_id": "fba4eefa-4b7f-4060-b0ee-d0ec94e5f6b4",
+    "source_name": "06_incident.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "In March a Porter arm at the Klaipeda hub dropped a crate of vaccines. An investigation by Jonas Petrauskas found that frost on the DepthSense lens had distorted depth readings. Baltic Freight Group asked for a heated lens housing.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "8b50f9f4-b7ce-49b7-9466-c86831a741e6",
+    "document_id": "6448e716-a001-4839-84ea-5ef07463773d",
+    "source_name": "02_partnership.txt",
+    "char_start": 0,
+    "char_end": 297,
+    "text": "Baltic Freight Group signed a supply agreement with Lumen Robotics last spring. The logistics firm will install the Porter arm at its Klaipeda hub. Jonas Petrauskas, operations director at Baltic Freight Group, championed the deal. The hub handles cold-chain cargo, which the robots must tolerate.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "02_partnership.txt",
+   "04_engineering.txt",
+   "06_incident.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i02"
+ },
+ {
+  "question": "Compare the roles of Mara Velling and Teodor Kask.",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "be3dd7dd-80bc-4e49-80c6-04e39d75881b",
+    "document_id": "378a5273-e6bd-42c7-b8a7-2c65ba91b51c",
+    "source_name": "01_company.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask. The company builds warehouse robots. Its first product, the Porter arm, sorts parcels using the OpenGrip control software. In 2023 Lumen Robotics opened a second office in Riga. Velling serves as chief executive, while Kask leads engineering.",
+    "score": 0.04098
+   },
+   {
+    "id": "E2",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.04032
+   },
+   {
+    "id": "E3",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.03968
+   }
+  ],
+  "facts": [
+   "(Teodor Kask) -LEADS_TEAM_IN-> (Tallinn)",
+   "(Mara Velling) -CHIEF_EXECUTIVE_OF-> (Lumen Robotics)",
+   "(Teodor Kask) -LEADS_ENGINEERING_AT-> (Lumen Robotics)",
+   "(Teodor Kask) -FOUNDED-> (Lumen Robotics)",
+   "(Mara Velling) -FOUNDED-> (Lumen Robotics)",
+   "(Ines Halloran) -ADVISED-> (Teodor Kask)"
+  ],
+  "shown": [
+   "01_company.txt",
+   "03_research.txt",
+   "04_engineering.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0,
+   "entity": 1.0,
+   "relationship": 0.5
+  },
+  "item": "i03"
+ },
+ {
+  "question": "What links Teodor Kask and Ines Halloran?",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "be3dd7dd-80bc-4e49-80c6-04e39d75881b",
+    "document_id": "378a5273-e6bd-42c7-b8a7-2c65ba91b51c",
+    "source_name": "01_company.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask. The company builds warehouse robots. Its first product, the Porter arm, sorts parcels using the OpenGrip control software. In 2023 Lumen Robotics opened a second office in Riga. Velling serves as chief executive, while Kask leads engineering.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "01_company.txt",
+   "03_research.txt",
+   "04_engineering.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i04"
+ },
+ {
+  "question": "Compare Harbor Ventures and the Baltic Science Fund as sources of money.",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "7dc89dfe-b04e-4215-a70d-d4d27ba4b3bc",
+    "document_id": "6d7258f9-cd83-4cae-a3a7-40c3bb3dbead",
+    "source_name": "08_funding.txt",
+    "char_start": 0,
+    "char_end": 180,
+    "text": "Lumen Robotics raised nine million euros in a round led by Harbor Ventures. Sofia Lindqvist of Harbor Ventures joined the board. The money will pay for a new assembly line in Riga.",
+    "score": 0.04085
+   },
+   {
+    "id": "E2",
+    "chunk_id": "1141dee2-e90b-446e-9a03-3614c1b92426",
+    "document_id": "9c73c73a-0775-4265-a5d3-367e214482af",
+    "source_name": "12_policy.txt",
+    "char_start": 0,
+    "char_end": 211,
+    "text": "The Baltic Science Fund supports research on machines that work in cold conditions. Its director, Anna Kivi, named frost, ice loading and battery loss as the three priorities for 2025. The fund is based in Riga.",
+    "score": 0.04045
+   },
+   {
+    "id": "E3",
+    "chunk_id": "9db9b2e2-720e-46a9-a1c1-2c4104f65c4f",
+    "document_id": "f96cf9a5-7766-4a10-8a2e-b0a3dc6edaa2",
+    "source_name": "11_repair.txt",
+    "char_start": 0,
+    "char_end": 193,
+    "text": "Liisa Tamm asked the Northgate Institute to study the cracked foundations. The study, led by Marek Soo, blamed ice loading during the winter. The Baltic Science Fund paid for half of the study.",
+    "score": 0.03968
+   }
+  ],
+  "facts": [
+   "(Baltic Science Fund) -PARTLY_FUNDS-> (Northgate Institute)",
+   "(Baltic Science Fund) -PARTLY_FUNDED-> (study)",
+   "(Harbor Ventures) -LED_FUNDING_ROUND_OF-> (Lumen Robotics)",
+   "(Anna Kivi) -DIRECTOR_OF-> (Baltic Science Fund)",
+   "(Sofia Lindqvist) -AFFILIATED_WITH-> (Harbor Ventures)",
+   "(Baltic Science Fund) -SUPPORTS_RESEARCH_ON-> (machines that work in cold conditions)",
+   "(Baltic Science Fund) -BASED_IN-> (Riga)"
+  ],
+  "shown": [
+   "03_research.txt",
+   "08_funding.txt",
+   "11_repair.txt",
+   "12_policy.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0,
+   "entity": 1.0,
+   "relationship": 0.5
+  },
+  "item": "i05"
+ },
+ {
+  "question": "What did the study led by Marek Soo blame?",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "9db9b2e2-720e-46a9-a1c1-2c4104f65c4f",
+    "document_id": "f96cf9a5-7766-4a10-8a2e-b0a3dc6edaa2",
+    "source_name": "11_repair.txt",
+    "char_start": 0,
+    "char_end": 193,
+    "text": "Liisa Tamm asked the Northgate Institute to study the cracked foundations. The study, led by Marek Soo, blamed ice loading during the winter. The Baltic Science Fund paid for half of the study.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "7dc89dfe-b04e-4215-a70d-d4d27ba4b3bc",
+    "document_id": "6d7258f9-cd83-4cae-a3a7-40c3bb3dbead",
+    "source_name": "08_funding.txt",
+    "char_start": 0,
+    "char_end": 180,
+    "text": "Lumen Robotics raised nine million euros in a round led by Harbor Ventures. Sofia Lindqvist of Harbor Ventures joined the board. The money will pay for a new assembly line in Riga.",
+    "score": 0.01613
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "08_funding.txt",
+   "11_repair.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i06"
+ },
+ {
+  "question": "How much money did Lumen Robotics raise?",
+  "arms": [
+   "plain",
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "7dc89dfe-b04e-4215-a70d-d4d27ba4b3bc",
+    "document_id": "6d7258f9-cd83-4cae-a3a7-40c3bb3dbead",
+    "source_name": "08_funding.txt",
+    "char_start": 0,
+    "char_end": 180,
+    "text": "Lumen Robotics raised nine million euros in a round led by Harbor Ventures. Sofia Lindqvist of Harbor Ventures joined the board. The money will pay for a new assembly line in Riga.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "be3dd7dd-80bc-4e49-80c6-04e39d75881b",
+    "document_id": "378a5273-e6bd-42c7-b8a7-2c65ba91b51c",
+    "source_name": "01_company.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask. The company builds warehouse robots. Its first product, the Porter arm, sorts parcels using the OpenGrip control software. In 2023 Lumen Robotics opened a second office in Riga. Velling serves as chief executive, while Kask leads engineering.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "01_company.txt",
+   "04_engineering.txt",
+   "08_funding.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i07"
+ },
+ {
+  "question": "Who advised the engineer who leads engineering at the maker of the Porter arm?",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "be3dd7dd-80bc-4e49-80c6-04e39d75881b",
+    "document_id": "378a5273-e6bd-42c7-b8a7-2c65ba91b51c",
+    "source_name": "01_company.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask. The company builds warehouse robots. Its first product, the Porter arm, sorts parcels using the OpenGrip control software. In 2023 Lumen Robotics opened a second office in Riga. Velling serves as chief executive, while Kask leads engineering.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "6d013d57-f3d6-4bec-8ae0-733a249d9d0e",
+    "document_id": "fba4eefa-4b7f-4060-b0ee-d0ec94e5f6b4",
+    "source_name": "06_incident.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "In March a Porter arm at the Klaipeda hub dropped a crate of vaccines. An investigation by Jonas Petrauskas found that frost on the DepthSense lens had distorted depth readings. Baltic Freight Group asked for a heated lens housing.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "01_company.txt",
+   "04_engineering.txt",
+   "06_incident.txt"
+  ],
+  "missing": [
+   "03_research.txt"
+  ],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i08"
+ },
+ {
+  "question": "Summarise the role of Virtus Optics across the organisations.",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "890809b8-7ced-4fc6-bab4-cd249c73fb5c",
+    "document_id": "f1e2fb18-55e0-4a20-b744-f95c7692dedf",
+    "source_name": "05_supplier.txt",
+    "char_start": 0,
+    "char_end": 197,
+    "text": "Virtus Optics is a small lens maker based in Tartu. Its managing director is Henrik Oja. The company also supplies sensors to Marlin Offshore Systems. Oja studied optics at the University of Tartu.",
+    "score": 0.03227
+   },
+   {
+    "id": "E2",
+    "chunk_id": "32692688-e239-4a28-8b77-2911f922a404",
+    "document_id": "1a61a924-a2fa-466f-b51d-7633c93a1778",
+    "source_name": "07_fix.txt",
+    "char_start": 0,
+    "char_end": 179,
+    "text": "Priya Raman proposed a heated housing for the DepthSense camera. Virtus Optics shipped the first heated units in May. OpenGrip version 5 added a frost warning that pauses the arm.",
+    "score": 0.03227
+   },
+   {
+    "id": "E3",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.03175
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "04_engineering.txt",
+   "05_supplier.txt",
+   "07_fix.txt"
+  ],
+  "missing": [
+   "10_inspection.txt"
+  ],
+  "retrievers": {
+   "vector": 1.0,
+   "community": 1.0
+  },
+  "item": "i09"
+ },
+ {
+  "question": "What are the main problems caused by cold weather across these documents?",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "1141dee2-e90b-446e-9a03-3614c1b92426",
+    "document_id": "9c73c73a-0775-4265-a5d3-367e214482af",
+    "source_name": "12_policy.txt",
+    "char_start": 0,
+    "char_end": 211,
+    "text": "The Baltic Science Fund supports research on machines that work in cold conditions. Its director, Anna Kivi, named frost, ice loading and battery loss as the three priorities for 2025. The fund is based in Riga.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "8b50f9f4-b7ce-49b7-9466-c86831a741e6",
+    "document_id": "6448e716-a001-4839-84ea-5ef07463773d",
+    "source_name": "02_partnership.txt",
+    "char_start": 0,
+    "char_end": 297,
+    "text": "Baltic Freight Group signed a supply agreement with Lumen Robotics last spring. The logistics firm will install the Porter arm at its Klaipeda hub. Jonas Petrauskas, operations director at Baltic Freight Group, championed the deal. The hub handles cold-chain cargo, which the robots must tolerate.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "7dc89dfe-b04e-4215-a70d-d4d27ba4b3bc",
+    "document_id": "6d7258f9-cd83-4cae-a3a7-40c3bb3dbead",
+    "source_name": "08_funding.txt",
+    "char_start": 0,
+    "char_end": 180,
+    "text": "Lumen Robotics raised nine million euros in a round led by Harbor Ventures. Sofia Lindqvist of Harbor Ventures joined the board. The money will pay for a new assembly line in Riga.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "02_partnership.txt",
+   "08_funding.txt",
+   "12_policy.txt"
+  ],
+  "missing": [
+   "06_incident.txt",
+   "07_fix.txt",
+   "11_repair.txt"
+  ],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i10"
+ },
+ {
+  "question": "Who funds the institute that Liisa Tamm asked for help?",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "9db9b2e2-720e-46a9-a1c1-2c4104f65c4f",
+    "document_id": "f96cf9a5-7766-4a10-8a2e-b0a3dc6edaa2",
+    "source_name": "11_repair.txt",
+    "char_start": 0,
+    "char_end": 193,
+    "text": "Liisa Tamm asked the Northgate Institute to study the cracked foundations. The study, led by Marek Soo, blamed ice loading during the winter. The Baltic Science Fund paid for half of the study.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "01171cbb-5b38-46ec-acd9-c781824c152b",
+    "document_id": "6c59cce6-6770-404a-9c6f-866e41d80c73",
+    "source_name": "09_wind.txt",
+    "char_start": 0,
+    "char_end": 188,
+    "text": "The Skerry Wind Cooperative operates eighteen turbines off the coast of Saaremaa. Its chair is Liisa Tamm. The cooperative hired Marlin Offshore Systems to inspect the turbine foundations.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "03_research.txt",
+   "09_wind.txt",
+   "11_repair.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i11"
+ },
+ {
+  "question": "Which investor's partner sits on the board of the company that supplies Baltic Freight Group?",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "8b50f9f4-b7ce-49b7-9466-c86831a741e6",
+    "document_id": "6448e716-a001-4839-84ea-5ef07463773d",
+    "source_name": "02_partnership.txt",
+    "char_start": 0,
+    "char_end": 297,
+    "text": "Baltic Freight Group signed a supply agreement with Lumen Robotics last spring. The logistics firm will install the Porter arm at its Klaipeda hub. Jonas Petrauskas, operations director at Baltic Freight Group, championed the deal. The hub handles cold-chain cargo, which the robots must tolerate.",
+    "score": 0.04426
+   },
+   {
+    "id": "E2",
+    "chunk_id": "6d013d57-f3d6-4bec-8ae0-733a249d9d0e",
+    "document_id": "fba4eefa-4b7f-4060-b0ee-d0ec94e5f6b4",
+    "source_name": "06_incident.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "In March a Porter arm at the Klaipeda hub dropped a crate of vaccines. An investigation by Jonas Petrauskas found that frost on the DepthSense lens had distorted depth readings. Baltic Freight Group asked for a heated lens housing.",
+    "score": 0.04329
+   },
+   {
+    "id": "E3",
+    "chunk_id": "7dc89dfe-b04e-4215-a70d-d4d27ba4b3bc",
+    "document_id": "6d7258f9-cd83-4cae-a3a7-40c3bb3dbead",
+    "source_name": "08_funding.txt",
+    "char_start": 0,
+    "char_end": 180,
+    "text": "Lumen Robotics raised nine million euros in a round led by Harbor Ventures. Sofia Lindqvist of Harbor Ventures joined the board. The money will pay for a new assembly line in Riga.",
+    "score": 0.03101
+   }
+  ],
+  "facts": [
+   "(DepthSense camera) -USED_ON-> (Porter arm)",
+   "(Harbor Ventures) -LED_FUNDING_ROUND_OF-> (Lumen Robotics)",
+   "(Baltic Freight Group) -REQUESTED-> (heated lens housing)",
+   "(Porter arm) -TO_BE_INSTALLED_AT-> (Klaipeda hub)",
+   "(Jonas Petrauskas) -CONDUCTED-> (investigation)",
+   "(Mara Velling) -CHIEF_EXECUTIVE_OF-> (Lumen Robotics)",
+   "(Baltic Freight Group) -WILL_INSTALL-> (Porter arm)",
+   "(Lumen Robotics) -MAKES-> (Porter arm)",
+   "(Lumen Robotics) -FOUNDED_IN-> (Tallinn)",
+   "(Porter arm) -LOCATED_AT-> (Klaipeda hub)",
+   "(Baltic Freight Group) -OPERATES-> (Klaipeda hub)",
+   "(Baltic Freight Group) -SIGNED_SUPPLY_AGREEMENT_WITH-> (Lumen Robotics)",
+   "(Lumen Robotics) -HAS_OFFICE_IN-> (Riga)",
+   "(Porter arm) -DROPPED-> (crate of vaccines)",
+   "(frost warning) -PAUSES-> (Porter arm)",
+   "(Teodor Kask) -LEADS_ENGINEERING_AT-> (Lumen Robotics)",
+   "(Sofia Lindqvist) -JOINED_BOARD_OF-> (Lumen Robotics)",
+   "(Porter arm) -USES-> (OpenGrip control software)",
+   "(Klaipeda hub) -HANDLES-> (cold-chain cargo)",
+   "(Porter arm) -MUST_TOLERATE-> (cold-chain cargo)",
+   "(Jonas Petrauskas) -WORKS_FOR-> (Baltic Freight Group)",
+   "(Teodor Kask) -FOUNDED-> (Lumen Robotics)",
+   "(Priya Raman) -JOINED-> (Lumen Robotics)",
+   "(Lumen Robotics) -FUNDS-> (assembly line)",
+   "(Mara Velling) -FOUNDED-> (Lumen Robotics)"
+  ],
+  "shown": [
+   "01_company.txt",
+   "02_partnership.txt",
+   "04_engineering.txt",
+   "06_incident.txt",
+   "07_fix.txt",
+   "08_funding.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0,
+   "entity": 0.7,
+   "ppr": 1.0
+  },
+  "item": "i12"
+ },
+ {
+  "question": "Who runs the company that manufactures the camera used on the Porter arm?",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "be3dd7dd-80bc-4e49-80c6-04e39d75881b",
+    "document_id": "378a5273-e6bd-42c7-b8a7-2c65ba91b51c",
+    "source_name": "01_company.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask. The company builds warehouse robots. Its first product, the Porter arm, sorts parcels using the OpenGrip control software. In 2023 Lumen Robotics opened a second office in Riga. Velling serves as chief executive, while Kask leads engineering.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "6d013d57-f3d6-4bec-8ae0-733a249d9d0e",
+    "document_id": "fba4eefa-4b7f-4060-b0ee-d0ec94e5f6b4",
+    "source_name": "06_incident.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "In March a Porter arm at the Klaipeda hub dropped a crate of vaccines. An investigation by Jonas Petrauskas found that frost on the DepthSense lens had distorted depth readings. Baltic Freight Group asked for a heated lens housing.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "01_company.txt",
+   "04_engineering.txt",
+   "06_incident.txt"
+  ],
+  "missing": [
+   "05_supplier.txt"
+  ],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i13"
+ },
+ {
+  "question": "How many turbines does the Skerry Wind Cooperative operate?",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "01171cbb-5b38-46ec-acd9-c781824c152b",
+    "document_id": "6c59cce6-6770-404a-9c6f-866e41d80c73",
+    "source_name": "09_wind.txt",
+    "char_start": 0,
+    "char_end": 188,
+    "text": "The Skerry Wind Cooperative operates eighteen turbines off the coast of Saaremaa. Its chair is Liisa Tamm. The cooperative hired Marlin Offshore Systems to inspect the turbine foundations.",
+    "score": 0.01639
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "09_wind.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i14"
+ },
+ {
+  "question": "Which supplier of the Skerry Wind Cooperative's inspector also makes the DepthSense camera?",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "01171cbb-5b38-46ec-acd9-c781824c152b",
+    "document_id": "6c59cce6-6770-404a-9c6f-866e41d80c73",
+    "source_name": "09_wind.txt",
+    "char_start": 0,
+    "char_end": 188,
+    "text": "The Skerry Wind Cooperative operates eighteen turbines off the coast of Saaremaa. Its chair is Liisa Tamm. The cooperative hired Marlin Offshore Systems to inspect the turbine foundations.",
+    "score": 0.04426
+   },
+   {
+    "id": "E2",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.04355
+   },
+   {
+    "id": "E3",
+    "chunk_id": "32692688-e239-4a28-8b77-2911f922a404",
+    "document_id": "1a61a924-a2fa-466f-b51d-7633c93a1778",
+    "source_name": "07_fix.txt",
+    "char_start": 0,
+    "char_end": 179,
+    "text": "Priya Raman proposed a heated housing for the DepthSense camera. Virtus Optics shipped the first heated units in May. OpenGrip version 5 added a frost warning that pauses the arm.",
+    "score": 0.04237
+   }
+  ],
+  "facts": [
+   "(Priya Raman) -LEADS_GROUP_BUILDING-> (DepthSense camera)",
+   "(Marlin Offshore Systems) -INSPECTS-> (foundations)",
+   "(Skerry Wind Cooperative) -OPERATES-> (turbines)",
+   "(DepthSense camera) -USED_ON-> (Porter arm)",
+   "(turbines) -LOCATED_OFF-> (Saaremaa)",
+   "(Henrik Oja) -STUDIED-> (Virtus Optics)",
+   "(Marlin Offshore Systems) -HIRED_TO_INSPECT-> (turbine foundations)",
+   "(Porter arm) -TO_BE_INSTALLED_AT-> (Klaipeda hub)",
+   "(heated housing) -DESIGNED_FOR-> (DepthSense camera)",
+   "(Ray) -CARRIES_SENSORS_FROM-> (Virtus Optics)",
+   "(Liisa Tamm) -REQUESTED_STUDY_FROM-> (Northgate Institute)",
+   "(Virtus Optics) -MANUFACTURES-> (DepthSense camera)",
+   "(Baltic Freight Group) -WILL_INSTALL-> (Porter arm)",
+   "(Lumen Robotics) -MAKES-> (Porter arm)",
+   "(Liisa Tamm) -CHAIRS-> (Skerry Wind Cooperative)",
+   "(Henrik Oja) -MANAGING_DIRECTOR_OF-> (Virtus Optics)",
+   "(Oskar Berg) -WORKS_FOR-> (Marlin Offshore Systems)",
+   "(Porter arm) -LOCATED_AT-> (Klaipeda hub)",
+   "(Virtus Optics) -BASED_IN-> (Tartu)",
+   "(Virtus Optics) -SUPPLIES-> (Marlin Offshore Systems)",
+   "(Priya Raman) -PROPOSED-> (heated housing)",
+   "(Skerry Wind Cooperative) -HIRED-> (Marlin Offshore Systems)",
+   "(Virtus Optics) -LOCATED_IN-> (Tartu)",
+   "(Priya Raman) -JOINED-> (Lumen Robotics)",
+   "(Marlin Offshore Systems) -USES-> (Ray)"
+  ],
+  "shown": [
+   "01_company.txt",
+   "02_partnership.txt",
+   "04_engineering.txt",
+   "05_supplier.txt",
+   "06_incident.txt",
+   "07_fix.txt",
+   "09_wind.txt",
+   "10_inspection.txt",
+   "11_repair.txt"
+  ],
+  "missing": [
+   "10_inspection.txt"
+  ],
+  "retrievers": {
+   "vector": 1.0,
+   "entity": 0.7,
+   "ppr": 1.0
+  },
+  "item": "i15"
+ },
+ {
+  "question": "Who funds the institute that Liisa Tamm asked for help?",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "9db9b2e2-720e-46a9-a1c1-2c4104f65c4f",
+    "document_id": "f96cf9a5-7766-4a10-8a2e-b0a3dc6edaa2",
+    "source_name": "11_repair.txt",
+    "char_start": 0,
+    "char_end": 193,
+    "text": "Liisa Tamm asked the Northgate Institute to study the cracked foundations. The study, led by Marek Soo, blamed ice loading during the winter. The Baltic Science Fund paid for half of the study.",
+    "score": 0.044
+   },
+   {
+    "id": "E2",
+    "chunk_id": "01171cbb-5b38-46ec-acd9-c781824c152b",
+    "document_id": "6c59cce6-6770-404a-9c6f-866e41d80c73",
+    "source_name": "09_wind.txt",
+    "char_start": 0,
+    "char_end": 188,
+    "text": "The Skerry Wind Cooperative operates eighteen turbines off the coast of Saaremaa. Its chair is Liisa Tamm. The cooperative hired Marlin Offshore Systems to inspect the turbine foundations.",
+    "score": 0.04381
+   },
+   {
+    "id": "E3",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.03175
+   }
+  ],
+  "facts": [
+   "(Marlin Offshore Systems) -INSPECTS-> (foundations)",
+   "(Skerry Wind Cooperative) -OPERATES-> (turbines)",
+   "(Baltic Science Fund) -PARTLY_FUNDS-> (Northgate Institute)",
+   "(Baltic Science Fund) -PARTLY_FUNDED-> (study)",
+   "(turbines) -LOCATED_OFF-> (Saaremaa)",
+   "(Marlin Offshore Systems) -HIRED_TO_INSPECT-> (turbine foundations)",
+   "(Ray) -CARRIES_SENSORS_FROM-> (Virtus Optics)",
+   "(Anna Kivi) -DIRECTOR_OF-> (Baltic Science Fund)",
+   "(Liisa Tamm) -REQUESTED_STUDY_FROM-> (Northgate Institute)",
+   "(Liisa Tamm) -CHAIRS-> (Skerry Wind Cooperative)",
+   "(Oskar Berg) -WORKS_FOR-> (Marlin Offshore Systems)",
+   "(Virtus Optics) -SUPPLIES-> (Marlin Offshore Systems)",
+   "(Anna Kivi) -NAMED_PRIORITY-> (ice loading)",
+   "(Teodor Kask) -LEADS_ENGINEERING_AT-> (Lumen Robotics)",
+   "(Skerry Wind Cooperative) -HIRED-> (Marlin Offshore Systems)",
+   "(Ines Halloran) -STUDIES-> (grasp planning)",
+   "(Ines Halloran) -TEAM_PUBLISHED-> (SoftTouch method)",
+   "(Baltic Science Fund) -SUPPORTS_RESEARCH_ON-> (machines that work in cold conditions)",
+   "(ice loading) -BLAMED_FOR-> (cracked foundations)",
+   "(study) -BLAMED-> (ice loading)",
+   "(Marlin Offshore Systems) -USES-> (Ray)",
+   "(Baltic Science Fund) -BASED_IN-> (Riga)",
+   "(Ines Halloran) -AFFILIATED_WITH-> (Northgate Institute)",
+   "(Ines Halloran) -ADVISED-> (Teodor Kask)",
+   "(Northgate Institute) -ASKED_TO_STUDY-> (cracked foundations)"
+  ],
+  "shown": [
+   "01_company.txt",
+   "03_research.txt",
+   "05_supplier.txt",
+   "09_wind.txt",
+   "10_inspection.txt",
+   "11_repair.txt",
+   "12_policy.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0,
+   "entity": 0.7,
+   "ppr": 1.0
+  },
+  "item": "i16"
+ },
+ {
+  "question": "Who won the football championship?",
+  "arms": [
+   "plain",
+   "graph"
+  ],
+  "evidence": [],
+  "facts": [],
+  "shown": [],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i17"
+ },
+ {
+  "question": "How are the Northgate Institute and the Baltic Science Fund related?",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "9db9b2e2-720e-46a9-a1c1-2c4104f65c4f",
+    "document_id": "f96cf9a5-7766-4a10-8a2e-b0a3dc6edaa2",
+    "source_name": "11_repair.txt",
+    "char_start": 0,
+    "char_end": 193,
+    "text": "Liisa Tamm asked the Northgate Institute to study the cracked foundations. The study, led by Marek Soo, blamed ice loading during the winter. The Baltic Science Fund paid for half of the study.",
+    "score": 0.04374
+   },
+   {
+    "id": "E2",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.04363
+   },
+   {
+    "id": "E3",
+    "chunk_id": "1141dee2-e90b-446e-9a03-3614c1b92426",
+    "document_id": "9c73c73a-0775-4265-a5d3-367e214482af",
+    "source_name": "12_policy.txt",
+    "char_start": 0,
+    "char_end": 211,
+    "text": "The Baltic Science Fund supports research on machines that work in cold conditions. Its director, Anna Kivi, named frost, ice loading and battery loss as the three priorities for 2025. The fund is based in Riga.",
+    "score": 0.04329
+   }
+  ],
+  "facts": [
+   "(Baltic Science Fund) -PARTLY_FUNDS-> (Northgate Institute)",
+   "(Baltic Science Fund) -PARTLY_FUNDED-> (study)",
+   "(Marek Soo) -LED-> (study)",
+   "(assembly line) -LOCATED_IN-> (Riga)",
+   "(Anna Kivi) -DIRECTOR_OF-> (Baltic Science Fund)",
+   "(Liisa Tamm) -REQUESTED_STUDY_FROM-> (Northgate Institute)",
+   "(Liisa Tamm) -CHAIRS-> (Skerry Wind Cooperative)",
+   "(Lumen Robotics) -HAS_OFFICE_IN-> (Riga)",
+   "(Anna Kivi) -NAMED_PRIORITY-> (ice loading)",
+   "(Teodor Kask) -LEADS_ENGINEERING_AT-> (Lumen Robotics)",
+   "(Ines Halloran) -STUDIES-> (grasp planning)",
+   "(Ines Halloran) -TEAM_PUBLISHED-> (SoftTouch method)",
+   "(Anna Kivi) -NAMED_PRIORITY-> (battery loss)",
+   "(Baltic Science Fund) -SUPPORTS_RESEARCH_ON-> (machines that work in cold conditions)",
+   "(ice loading) -BLAMED_FOR-> (cracked foundations)",
+   "(Anna Kivi) -NAMED_PRIORITY-> (frost warning)",
+   "(study) -BLAMED-> (ice loading)",
+   "(Teodor Kask) -FOUNDED-> (Lumen Robotics)",
+   "(Lumen Robotics) -FUNDS-> (assembly line)",
+   "(Baltic Science Fund) -BASED_IN-> (Riga)",
+   "(Ines Halloran) -AFFILIATED_WITH-> (Northgate Institute)",
+   "(Ines Halloran) -ADVISED-> (Teodor Kask)",
+   "(Northgate Institute) -ASKED_TO_STUDY-> (cracked foundations)"
+  ],
+  "shown": [
+   "01_company.txt",
+   "03_research.txt",
+   "08_funding.txt",
+   "09_wind.txt",
+   "11_repair.txt",
+   "12_policy.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0,
+   "relationship": 1.0,
+   "traversal": 0.7
+  },
+  "item": "i18"
+ },
+ {
+  "question": "Which institute developed the method used by the software that controls the Porter arm?",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "be3dd7dd-80bc-4e49-80c6-04e39d75881b",
+    "document_id": "378a5273-e6bd-42c7-b8a7-2c65ba91b51c",
+    "source_name": "01_company.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask. The company builds warehouse robots. Its first product, the Porter arm, sorts parcels using the OpenGrip control software. In 2023 Lumen Robotics opened a second office in Riga. Velling serves as chief executive, while Kask leads engineering.",
+    "score": 0.04355
+   },
+   {
+    "id": "E2",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.04349
+   },
+   {
+    "id": "E3",
+    "chunk_id": "8b50f9f4-b7ce-49b7-9466-c86831a741e6",
+    "document_id": "6448e716-a001-4839-84ea-5ef07463773d",
+    "source_name": "02_partnership.txt",
+    "char_start": 0,
+    "char_end": 297,
+    "text": "Baltic Freight Group signed a supply agreement with Lumen Robotics last spring. The logistics firm will install the Porter arm at its Klaipeda hub. Jonas Petrauskas, operations director at Baltic Freight Group, championed the deal. The hub handles cold-chain cargo, which the robots must tolerate.",
+    "score": 0.04272
+   }
+  ],
+  "facts": [
+   "(investigation) -IDENTIFIED-> (frost warning)",
+   "(DepthSense camera) -USED_ON-> (Porter arm)",
+   "(Harbor Ventures) -LED_FUNDING_ROUND_OF-> (Lumen Robotics)",
+   "(Baltic Freight Group) -REQUESTED-> (heated lens housing)",
+   "(Porter arm) -TO_BE_INSTALLED_AT-> (Klaipeda hub)",
+   "(Mara Velling) -CHIEF_EXECUTIVE_OF-> (Lumen Robotics)",
+   "(Baltic Freight Group) -WILL_INSTALL-> (Porter arm)",
+   "(Lumen Robotics) -MAKES-> (Porter arm)",
+   "(Lumen Robotics) -FOUNDED_IN-> (Tallinn)",
+   "(Porter arm) -LOCATED_AT-> (Klaipeda hub)",
+   "(Baltic Freight Group) -OPERATES-> (Klaipeda hub)",
+   "(Baltic Freight Group) -SIGNED_SUPPLY_AGREEMENT_WITH-> (Lumen Robotics)",
+   "(Lumen Robotics) -HAS_OFFICE_IN-> (Riga)",
+   "(Porter arm) -DROPPED-> (crate of vaccines)",
+   "(frost warning) -PAUSES-> (Porter arm)",
+   "(Teodor Kask) -LEADS_ENGINEERING_AT-> (Lumen Robotics)",
+   "(Sofia Lindqvist) -JOINED_BOARD_OF-> (Lumen Robotics)",
+   "(Porter arm) -USES-> (OpenGrip control software)",
+   "(Klaipeda hub) -HANDLES-> (cold-chain cargo)",
+   "(Porter arm) -MUST_TOLERATE-> (cold-chain cargo)",
+   "(Jonas Petrauskas) -WORKS_FOR-> (Baltic Freight Group)",
+   "(Teodor Kask) -FOUNDED-> (Lumen Robotics)",
+   "(Priya Raman) -JOINED-> (Lumen Robotics)",
+   "(Lumen Robotics) -FUNDS-> (assembly line)",
+   "(Mara Velling) -FOUNDED-> (Lumen Robotics)"
+  ],
+  "shown": [
+   "01_company.txt",
+   "02_partnership.txt",
+   "04_engineering.txt",
+   "06_incident.txt",
+   "07_fix.txt",
+   "08_funding.txt"
+  ],
+  "missing": [
+   "03_research.txt"
+  ],
+  "retrievers": {
+   "vector": 1.0,
+   "entity": 0.7,
+   "ppr": 1.0
+  },
+  "item": "i19"
+ },
+ {
+  "question": "Which investor's partner sits on the board of the company that supplies Baltic Freight Group?",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "8b50f9f4-b7ce-49b7-9466-c86831a741e6",
+    "document_id": "6448e716-a001-4839-84ea-5ef07463773d",
+    "source_name": "02_partnership.txt",
+    "char_start": 0,
+    "char_end": 297,
+    "text": "Baltic Freight Group signed a supply agreement with Lumen Robotics last spring. The logistics firm will install the Porter arm at its Klaipeda hub. Jonas Petrauskas, operations director at Baltic Freight Group, championed the deal. The hub handles cold-chain cargo, which the robots must tolerate.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "6d013d57-f3d6-4bec-8ae0-733a249d9d0e",
+    "document_id": "fba4eefa-4b7f-4060-b0ee-d0ec94e5f6b4",
+    "source_name": "06_incident.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "In March a Porter arm at the Klaipeda hub dropped a crate of vaccines. An investigation by Jonas Petrauskas found that frost on the DepthSense lens had distorted depth readings. Baltic Freight Group asked for a heated lens housing.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "890809b8-7ced-4fc6-bab4-cd249c73fb5c",
+    "document_id": "f1e2fb18-55e0-4a20-b744-f95c7692dedf",
+    "source_name": "05_supplier.txt",
+    "char_start": 0,
+    "char_end": 197,
+    "text": "Virtus Optics is a small lens maker based in Tartu. Its managing director is Henrik Oja. The company also supplies sensors to Marlin Offshore Systems. Oja studied optics at the University of Tartu.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "02_partnership.txt",
+   "05_supplier.txt",
+   "06_incident.txt"
+  ],
+  "missing": [
+   "08_funding.txt"
+  ],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i20"
+ },
+ {
+  "question": "What are the main problems caused by cold weather across these documents?",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "1141dee2-e90b-446e-9a03-3614c1b92426",
+    "document_id": "9c73c73a-0775-4265-a5d3-367e214482af",
+    "source_name": "12_policy.txt",
+    "char_start": 0,
+    "char_end": 211,
+    "text": "The Baltic Science Fund supports research on machines that work in cold conditions. Its director, Anna Kivi, named frost, ice loading and battery loss as the three priorities for 2025. The fund is based in Riga.",
+    "score": 0.03202
+   },
+   {
+    "id": "E2",
+    "chunk_id": "8b50f9f4-b7ce-49b7-9466-c86831a741e6",
+    "document_id": "6448e716-a001-4839-84ea-5ef07463773d",
+    "source_name": "02_partnership.txt",
+    "char_start": 0,
+    "char_end": 297,
+    "text": "Baltic Freight Group signed a supply agreement with Lumen Robotics last spring. The logistics firm will install the Porter arm at its Klaipeda hub. Jonas Petrauskas, operations director at Baltic Freight Group, championed the deal. The hub handles cold-chain cargo, which the robots must tolerate.",
+    "score": 0.032
+   },
+   {
+    "id": "E3",
+    "chunk_id": "9db9b2e2-720e-46a9-a1c1-2c4104f65c4f",
+    "document_id": "f96cf9a5-7766-4a10-8a2e-b0a3dc6edaa2",
+    "source_name": "11_repair.txt",
+    "char_start": 0,
+    "char_end": 193,
+    "text": "Liisa Tamm asked the Northgate Institute to study the cracked foundations. The study, led by Marek Soo, blamed ice loading during the winter. The Baltic Science Fund paid for half of the study.",
+    "score": 0.01639
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "02_partnership.txt",
+   "11_repair.txt",
+   "12_policy.txt"
+  ],
+  "missing": [
+   "06_incident.txt",
+   "07_fix.txt"
+  ],
+  "retrievers": {
+   "vector": 1.0,
+   "community": 1.0
+  },
+  "item": "i21"
+ },
+ {
+  "question": "Who advised the engineer who leads engineering at the maker of the Porter arm?",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "be3dd7dd-80bc-4e49-80c6-04e39d75881b",
+    "document_id": "378a5273-e6bd-42c7-b8a7-2c65ba91b51c",
+    "source_name": "01_company.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask. The company builds warehouse robots. Its first product, the Porter arm, sorts parcels using the OpenGrip control software. In 2023 Lumen Robotics opened a second office in Riga. Velling serves as chief executive, while Kask leads engineering.",
+    "score": 0.044
+   },
+   {
+    "id": "E2",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.04304
+   },
+   {
+    "id": "E3",
+    "chunk_id": "8b50f9f4-b7ce-49b7-9466-c86831a741e6",
+    "document_id": "6448e716-a001-4839-84ea-5ef07463773d",
+    "source_name": "02_partnership.txt",
+    "char_start": 0,
+    "char_end": 297,
+    "text": "Baltic Freight Group signed a supply agreement with Lumen Robotics last spring. The logistics firm will install the Porter arm at its Klaipeda hub. Jonas Petrauskas, operations director at Baltic Freight Group, championed the deal. The hub handles cold-chain cargo, which the robots must tolerate.",
+    "score": 0.04296
+   }
+  ],
+  "facts": [
+   "(investigation) -IDENTIFIED-> (frost warning)",
+   "(DepthSense camera) -USED_ON-> (Porter arm)",
+   "(Harbor Ventures) -LED_FUNDING_ROUND_OF-> (Lumen Robotics)",
+   "(Baltic Freight Group) -REQUESTED-> (heated lens housing)",
+   "(Porter arm) -TO_BE_INSTALLED_AT-> (Klaipeda hub)",
+   "(Mara Velling) -CHIEF_EXECUTIVE_OF-> (Lumen Robotics)",
+   "(Baltic Freight Group) -WILL_INSTALL-> (Porter arm)",
+   "(Lumen Robotics) -MAKES-> (Porter arm)",
+   "(Lumen Robotics) -FOUNDED_IN-> (Tallinn)",
+   "(Porter arm) -LOCATED_AT-> (Klaipeda hub)",
+   "(Baltic Freight Group) -OPERATES-> (Klaipeda hub)",
+   "(Baltic Freight Group) -SIGNED_SUPPLY_AGREEMENT_WITH-> (Lumen Robotics)",
+   "(Lumen Robotics) -HAS_OFFICE_IN-> (Riga)",
+   "(Porter arm) -DROPPED-> (crate of vaccines)",
+   "(frost warning) -PAUSES-> (Porter arm)",
+   "(Teodor Kask) -LEADS_ENGINEERING_AT-> (Lumen Robotics)",
+   "(Sofia Lindqvist) -JOINED_BOARD_OF-> (Lumen Robotics)",
+   "(Porter arm) -USES-> (OpenGrip control software)",
+   "(Klaipeda hub) -HANDLES-> (cold-chain cargo)",
+   "(Porter arm) -MUST_TOLERATE-> (cold-chain cargo)",
+   "(Jonas Petrauskas) -WORKS_FOR-> (Baltic Freight Group)",
+   "(Teodor Kask) -FOUNDED-> (Lumen Robotics)",
+   "(Priya Raman) -JOINED-> (Lumen Robotics)",
+   "(Lumen Robotics) -FUNDS-> (assembly line)",
+   "(Mara Velling) -FOUNDED-> (Lumen Robotics)"
+  ],
+  "shown": [
+   "01_company.txt",
+   "02_partnership.txt",
+   "04_engineering.txt",
+   "06_incident.txt",
+   "07_fix.txt",
+   "08_funding.txt"
+  ],
+  "missing": [
+   "03_research.txt"
+  ],
+  "retrievers": {
+   "vector": 1.0,
+   "entity": 0.7,
+   "ppr": 1.0
+  },
+  "item": "i22"
+ },
+ {
+  "question": "How does Priya Raman relate to Virtus Optics?",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "32692688-e239-4a28-8b77-2911f922a404",
+    "document_id": "1a61a924-a2fa-466f-b51d-7633c93a1778",
+    "source_name": "07_fix.txt",
+    "char_start": 0,
+    "char_end": 179,
+    "text": "Priya Raman proposed a heated housing for the DepthSense camera. Virtus Optics shipped the first heated units in May. OpenGrip version 5 added a frost warning that pauses the arm.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "890809b8-7ced-4fc6-bab4-cd249c73fb5c",
+    "document_id": "f1e2fb18-55e0-4a20-b744-f95c7692dedf",
+    "source_name": "05_supplier.txt",
+    "char_start": 0,
+    "char_end": 197,
+    "text": "Virtus Optics is a small lens maker based in Tartu. Its managing director is Henrik Oja. The company also supplies sensors to Marlin Offshore Systems. Oja studied optics at the University of Tartu.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "04_engineering.txt",
+   "05_supplier.txt",
+   "07_fix.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i23"
+ },
+ {
+  "question": "Compare what OpenGrip versions 4 and 5 added.",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "32692688-e239-4a28-8b77-2911f922a404",
+    "document_id": "1a61a924-a2fa-466f-b51d-7633c93a1778",
+    "source_name": "07_fix.txt",
+    "char_start": 0,
+    "char_end": 179,
+    "text": "Priya Raman proposed a heated housing for the DepthSense camera. Virtus Optics shipped the first heated units in May. OpenGrip version 5 added a frost warning that pauses the arm.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.01613
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "03_research.txt",
+   "07_fix.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i24"
+ },
+ {
+  "question": "Where is the Baltic Science Fund based?",
+  "arms": [
+   "plain",
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "1141dee2-e90b-446e-9a03-3614c1b92426",
+    "document_id": "9c73c73a-0775-4265-a5d3-367e214482af",
+    "source_name": "12_policy.txt",
+    "char_start": 0,
+    "char_end": 211,
+    "text": "The Baltic Science Fund supports research on machines that work in cold conditions. Its director, Anna Kivi, named frost, ice loading and battery loss as the three priorities for 2025. The fund is based in Riga.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "9db9b2e2-720e-46a9-a1c1-2c4104f65c4f",
+    "document_id": "f96cf9a5-7766-4a10-8a2e-b0a3dc6edaa2",
+    "source_name": "11_repair.txt",
+    "char_start": 0,
+    "char_end": 193,
+    "text": "Liisa Tamm asked the Northgate Institute to study the cracked foundations. The study, led by Marek Soo, blamed ice loading during the winter. The Baltic Science Fund paid for half of the study.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "03_research.txt",
+   "11_repair.txt",
+   "12_policy.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i25"
+ },
+ {
+  "question": "Compare Harbor Ventures and the Baltic Science Fund as sources of money.",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "7dc89dfe-b04e-4215-a70d-d4d27ba4b3bc",
+    "document_id": "6d7258f9-cd83-4cae-a3a7-40c3bb3dbead",
+    "source_name": "08_funding.txt",
+    "char_start": 0,
+    "char_end": 180,
+    "text": "Lumen Robotics raised nine million euros in a round led by Harbor Ventures. Sofia Lindqvist of Harbor Ventures joined the board. The money will pay for a new assembly line in Riga.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "1141dee2-e90b-446e-9a03-3614c1b92426",
+    "document_id": "9c73c73a-0775-4265-a5d3-367e214482af",
+    "source_name": "12_policy.txt",
+    "char_start": 0,
+    "char_end": 211,
+    "text": "The Baltic Science Fund supports research on machines that work in cold conditions. Its director, Anna Kivi, named frost, ice loading and battery loss as the three priorities for 2025. The fund is based in Riga.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "9db9b2e2-720e-46a9-a1c1-2c4104f65c4f",
+    "document_id": "f96cf9a5-7766-4a10-8a2e-b0a3dc6edaa2",
+    "source_name": "11_repair.txt",
+    "char_start": 0,
+    "char_end": 193,
+    "text": "Liisa Tamm asked the Northgate Institute to study the cracked foundations. The study, led by Marek Soo, blamed ice loading during the winter. The Baltic Science Fund paid for half of the study.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "08_funding.txt",
+   "11_repair.txt",
+   "12_policy.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i26"
+ },
+ {
+  "question": "How is Virtus Optics connected to Marlin Offshore Systems?",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "fdb29d2c-7dbf-4fa7-8b3e-92a880ca2e8d",
+    "document_id": "9a377a14-4d84-481b-946b-d9f1b560eb93",
+    "source_name": "10_inspection.txt",
+    "char_start": 0,
+    "char_end": 195,
+    "text": "Marlin Offshore Systems inspects foundations with an underwater drone called Ray. Ray carries sensors from Virtus Optics. Oskar Berg, chief engineer at Marlin, reported cracks in two foundations.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "890809b8-7ced-4fc6-bab4-cd249c73fb5c",
+    "document_id": "f1e2fb18-55e0-4a20-b744-f95c7692dedf",
+    "source_name": "05_supplier.txt",
+    "char_start": 0,
+    "char_end": 197,
+    "text": "Virtus Optics is a small lens maker based in Tartu. Its managing director is Henrik Oja. The company also supplies sensors to Marlin Offshore Systems. Oja studied optics at the University of Tartu.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "01171cbb-5b38-46ec-acd9-c781824c152b",
+    "document_id": "6c59cce6-6770-404a-9c6f-866e41d80c73",
+    "source_name": "09_wind.txt",
+    "char_start": 0,
+    "char_end": 188,
+    "text": "The Skerry Wind Cooperative operates eighteen turbines off the coast of Saaremaa. Its chair is Liisa Tamm. The cooperative hired Marlin Offshore Systems to inspect the turbine foundations.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "05_supplier.txt",
+   "09_wind.txt",
+   "10_inspection.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i27"
+ },
+ {
+  "question": "Who is the managing director of Virtus Optics?",
+  "arms": [
+   "plain",
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "890809b8-7ced-4fc6-bab4-cd249c73fb5c",
+    "document_id": "f1e2fb18-55e0-4a20-b744-f95c7692dedf",
+    "source_name": "05_supplier.txt",
+    "char_start": 0,
+    "char_end": 197,
+    "text": "Virtus Optics is a small lens maker based in Tartu. Its managing director is Henrik Oja. The company also supplies sensors to Marlin Offshore Systems. Oja studied optics at the University of Tartu.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "32692688-e239-4a28-8b77-2911f922a404",
+    "document_id": "1a61a924-a2fa-466f-b51d-7633c93a1778",
+    "source_name": "07_fix.txt",
+    "char_start": 0,
+    "char_end": 179,
+    "text": "Priya Raman proposed a heated housing for the DepthSense camera. Virtus Optics shipped the first heated units in May. OpenGrip version 5 added a frost warning that pauses the arm.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "fdb29d2c-7dbf-4fa7-8b3e-92a880ca2e8d",
+    "document_id": "9a377a14-4d84-481b-946b-d9f1b560eb93",
+    "source_name": "10_inspection.txt",
+    "char_start": 0,
+    "char_end": 195,
+    "text": "Marlin Offshore Systems inspects foundations with an underwater drone called Ray. Ray carries sensors from Virtus Optics. Oskar Berg, chief engineer at Marlin, reported cracks in two foundations.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "05_supplier.txt",
+   "07_fix.txt",
+   "10_inspection.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i28"
+ },
+ {
+  "question": "When was Zephyr Dynamics acquired?",
+  "arms": [
+   "plain",
+   "graph"
+  ],
+  "evidence": [],
+  "facts": [],
+  "shown": [],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i29"
+ },
+ {
+  "question": "Who runs the company that manufactures the camera used on the Porter arm?",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "be3dd7dd-80bc-4e49-80c6-04e39d75881b",
+    "document_id": "378a5273-e6bd-42c7-b8a7-2c65ba91b51c",
+    "source_name": "01_company.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask. The company builds warehouse robots. Its first product, the Porter arm, sorts parcels using the OpenGrip control software. In 2023 Lumen Robotics opened a second office in Riga. Velling serves as chief executive, while Kask leads engineering.",
+    "score": 0.04355
+   },
+   {
+    "id": "E2",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.04349
+   },
+   {
+    "id": "E3",
+    "chunk_id": "6d013d57-f3d6-4bec-8ae0-733a249d9d0e",
+    "document_id": "fba4eefa-4b7f-4060-b0ee-d0ec94e5f6b4",
+    "source_name": "06_incident.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "In March a Porter arm at the Klaipeda hub dropped a crate of vaccines. An investigation by Jonas Petrauskas found that frost on the DepthSense lens had distorted depth readings. Baltic Freight Group asked for a heated lens housing.",
+    "score": 0.04286
+   }
+  ],
+  "facts": [
+   "(investigation) -IDENTIFIED-> (frost warning)",
+   "(DepthSense camera) -USED_ON-> (Porter arm)",
+   "(Harbor Ventures) -LED_FUNDING_ROUND_OF-> (Lumen Robotics)",
+   "(Baltic Freight Group) -REQUESTED-> (heated lens housing)",
+   "(Porter arm) -TO_BE_INSTALLED_AT-> (Klaipeda hub)",
+   "(Mara Velling) -CHIEF_EXECUTIVE_OF-> (Lumen Robotics)",
+   "(Baltic Freight Group) -WILL_INSTALL-> (Porter arm)",
+   "(Lumen Robotics) -MAKES-> (Porter arm)",
+   "(Lumen Robotics) -FOUNDED_IN-> (Tallinn)",
+   "(Porter arm) -LOCATED_AT-> (Klaipeda hub)",
+   "(Baltic Freight Group) -OPERATES-> (Klaipeda hub)",
+   "(Baltic Freight Group) -SIGNED_SUPPLY_AGREEMENT_WITH-> (Lumen Robotics)",
+   "(Lumen Robotics) -HAS_OFFICE_IN-> (Riga)",
+   "(Porter arm) -DROPPED-> (crate of vaccines)",
+   "(frost warning) -PAUSES-> (Porter arm)",
+   "(Teodor Kask) -LEADS_ENGINEERING_AT-> (Lumen Robotics)",
+   "(Sofia Lindqvist) -JOINED_BOARD_OF-> (Lumen Robotics)",
+   "(Porter arm) -USES-> (OpenGrip control software)",
+   "(Klaipeda hub) -HANDLES-> (cold-chain cargo)",
+   "(Porter arm) -MUST_TOLERATE-> (cold-chain cargo)",
+   "(Jonas Petrauskas) -WORKS_FOR-> (Baltic Freight Group)",
+   "(Teodor Kask) -FOUNDED-> (Lumen Robotics)",
+   "(Priya Raman) -JOINED-> (Lumen Robotics)",
+   "(Lumen Robotics) -FUNDS-> (assembly line)",
+   "(Mara Velling) -FOUNDED-> (Lumen Robotics)"
+  ],
+  "shown": [
+   "01_company.txt",
+   "02_partnership.txt",
+   "04_engineering.txt",
+   "06_incident.txt",
+   "07_fix.txt",
+   "08_funding.txt"
+  ],
+  "missing": [
+   "05_supplier.txt"
+  ],
+  "retrievers": {
+   "vector": 1.0,
+   "entity": 0.7,
+   "ppr": 1.0
+  },
+  "item": "i30"
+ },
+ {
+  "question": "Which university did the head of the DepthSense manufacturer attend?",
+  "arms": [
+   "plain",
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "32692688-e239-4a28-8b77-2911f922a404",
+    "document_id": "1a61a924-a2fa-466f-b51d-7633c93a1778",
+    "source_name": "07_fix.txt",
+    "char_start": 0,
+    "char_end": 179,
+    "text": "Priya Raman proposed a heated housing for the DepthSense camera. Virtus Optics shipped the first heated units in May. OpenGrip version 5 added a frost warning that pauses the arm.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "6d013d57-f3d6-4bec-8ae0-733a249d9d0e",
+    "document_id": "fba4eefa-4b7f-4060-b0ee-d0ec94e5f6b4",
+    "source_name": "06_incident.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "In March a Porter arm at the Klaipeda hub dropped a crate of vaccines. An investigation by Jonas Petrauskas found that frost on the DepthSense lens had distorted depth readings. Baltic Freight Group asked for a heated lens housing.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "04_engineering.txt",
+   "06_incident.txt",
+   "07_fix.txt"
+  ],
+  "missing": [
+   "05_supplier.txt"
+  ],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i31"
+ },
+ {
+  "question": "Where was Lumen Robotics founded?",
+  "arms": [
+   "plain",
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "be3dd7dd-80bc-4e49-80c6-04e39d75881b",
+    "document_id": "378a5273-e6bd-42c7-b8a7-2c65ba91b51c",
+    "source_name": "01_company.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask. The company builds warehouse robots. Its first product, the Porter arm, sorts parcels using the OpenGrip control software. In 2023 Lumen Robotics opened a second office in Riga. Velling serves as chief executive, while Kask leads engineering.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "7dc89dfe-b04e-4215-a70d-d4d27ba4b3bc",
+    "document_id": "6d7258f9-cd83-4cae-a3a7-40c3bb3dbead",
+    "source_name": "08_funding.txt",
+    "char_start": 0,
+    "char_end": 180,
+    "text": "Lumen Robotics raised nine million euros in a round led by Harbor Ventures. Sofia Lindqvist of Harbor Ventures joined the board. The money will pay for a new assembly line in Riga.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "01_company.txt",
+   "04_engineering.txt",
+   "08_funding.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i32"
+ },
+ {
+  "question": "Which version of OpenGrip added a frost warning?",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "32692688-e239-4a28-8b77-2911f922a404",
+    "document_id": "1a61a924-a2fa-466f-b51d-7633c93a1778",
+    "source_name": "07_fix.txt",
+    "char_start": 0,
+    "char_end": 179,
+    "text": "Priya Raman proposed a heated housing for the DepthSense camera. Virtus Optics shipped the first heated units in May. OpenGrip version 5 added a frost warning that pauses the arm.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "1141dee2-e90b-446e-9a03-3614c1b92426",
+    "document_id": "9c73c73a-0775-4265-a5d3-367e214482af",
+    "source_name": "12_policy.txt",
+    "char_start": 0,
+    "char_end": 211,
+    "text": "The Baltic Science Fund supports research on machines that work in cold conditions. Its director, Anna Kivi, named frost, ice loading and battery loss as the three priorities for 2025. The fund is based in Riga.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "03_research.txt",
+   "07_fix.txt",
+   "12_policy.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i33"
+ },
+ {
+  "question": "Compare what OpenGrip versions 4 and 5 added.",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.04072
+   },
+   {
+    "id": "E2",
+    "chunk_id": "32692688-e239-4a28-8b77-2911f922a404",
+    "document_id": "1a61a924-a2fa-466f-b51d-7633c93a1778",
+    "source_name": "07_fix.txt",
+    "char_start": 0,
+    "char_end": 179,
+    "text": "Priya Raman proposed a heated housing for the DepthSense camera. Virtus Optics shipped the first heated units in May. OpenGrip version 5 added a frost warning that pauses the arm.",
+    "score": 0.02446
+   },
+   {
+    "id": "E3",
+    "chunk_id": "be3dd7dd-80bc-4e49-80c6-04e39d75881b",
+    "document_id": "378a5273-e6bd-42c7-b8a7-2c65ba91b51c",
+    "source_name": "01_company.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask. The company builds warehouse robots. Its first product, the Porter arm, sorts parcels using the OpenGrip control software. In 2023 Lumen Robotics opened a second office in Riga. Velling serves as chief executive, while Kask leads engineering.",
+    "score": 0.00794
+   }
+  ],
+  "facts": [
+   "(OpenGrip version 5) -ADDED-> (frost warning)",
+   "(OpenGrip) -USES-> (SoftTouch method)",
+   "(Porter arm) -USES-> (OpenGrip control software)"
+  ],
+  "shown": [
+   "01_company.txt",
+   "03_research.txt",
+   "07_fix.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0,
+   "entity": 1.0,
+   "relationship": 0.5
+  },
+  "item": "i34"
+ },
+ {
+  "question": "What caused the failure at the logistics customer of Lumen Robotics?",
+  "arms": [
+   "plain",
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "be3dd7dd-80bc-4e49-80c6-04e39d75881b",
+    "document_id": "378a5273-e6bd-42c7-b8a7-2c65ba91b51c",
+    "source_name": "01_company.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask. The company builds warehouse robots. Its first product, the Porter arm, sorts parcels using the OpenGrip control software. In 2023 Lumen Robotics opened a second office in Riga. Velling serves as chief executive, while Kask leads engineering.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "7dc89dfe-b04e-4215-a70d-d4d27ba4b3bc",
+    "document_id": "6d7258f9-cd83-4cae-a3a7-40c3bb3dbead",
+    "source_name": "08_funding.txt",
+    "char_start": 0,
+    "char_end": 180,
+    "text": "Lumen Robotics raised nine million euros in a round led by Harbor Ventures. Sofia Lindqvist of Harbor Ventures joined the board. The money will pay for a new assembly line in Riga.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "8b50f9f4-b7ce-49b7-9466-c86831a741e6",
+    "document_id": "6448e716-a001-4839-84ea-5ef07463773d",
+    "source_name": "02_partnership.txt",
+    "char_start": 0,
+    "char_end": 297,
+    "text": "Baltic Freight Group signed a supply agreement with Lumen Robotics last spring. The logistics firm will install the Porter arm at its Klaipeda hub. Jonas Petrauskas, operations director at Baltic Freight Group, championed the deal. The hub handles cold-chain cargo, which the robots must tolerate.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "01_company.txt",
+   "02_partnership.txt",
+   "08_funding.txt"
+  ],
+  "missing": [
+   "06_incident.txt"
+  ],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i35"
+ },
+ {
+  "question": "What did the Porter arm drop in March?",
+  "arms": [
+   "plain",
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "6d013d57-f3d6-4bec-8ae0-733a249d9d0e",
+    "document_id": "fba4eefa-4b7f-4060-b0ee-d0ec94e5f6b4",
+    "source_name": "06_incident.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "In March a Porter arm at the Klaipeda hub dropped a crate of vaccines. An investigation by Jonas Petrauskas found that frost on the DepthSense lens had distorted depth readings. Baltic Freight Group asked for a heated lens housing.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "8b50f9f4-b7ce-49b7-9466-c86831a741e6",
+    "document_id": "6448e716-a001-4839-84ea-5ef07463773d",
+    "source_name": "02_partnership.txt",
+    "char_start": 0,
+    "char_end": 297,
+    "text": "Baltic Freight Group signed a supply agreement with Lumen Robotics last spring. The logistics firm will install the Porter arm at its Klaipeda hub. Jonas Petrauskas, operations director at Baltic Freight Group, championed the deal. The hub handles cold-chain cargo, which the robots must tolerate.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "02_partnership.txt",
+   "04_engineering.txt",
+   "06_incident.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i36"
+ },
+ {
+  "question": "What links Teodor Kask and Ines Halloran?",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.04426
+   },
+   {
+    "id": "E2",
+    "chunk_id": "be3dd7dd-80bc-4e49-80c6-04e39d75881b",
+    "document_id": "378a5273-e6bd-42c7-b8a7-2c65ba91b51c",
+    "source_name": "01_company.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask. The company builds warehouse robots. Its first product, the Porter arm, sorts parcels using the OpenGrip control software. In 2023 Lumen Robotics opened a second office in Riga. Velling serves as chief executive, while Kask leads engineering.",
+    "score": 0.04355
+   },
+   {
+    "id": "E3",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.04286
+   }
+  ],
+  "facts": [
+   "(Baltic Science Fund) -PARTLY_FUNDS-> (Northgate Institute)",
+   "(Teodor Kask) -LEADS_TEAM_IN-> (Tallinn)",
+   "(Harbor Ventures) -LED_FUNDING_ROUND_OF-> (Lumen Robotics)",
+   "(Liisa Tamm) -REQUESTED_STUDY_FROM-> (Northgate Institute)",
+   "(Mara Velling) -CHIEF_EXECUTIVE_OF-> (Lumen Robotics)",
+   "(Baltic Freight Group) -WILL_INSTALL-> (Porter arm)",
+   "(Lumen Robotics) -MAKES-> (Porter arm)",
+   "(Lumen Robotics) -FOUNDED_IN-> (Tallinn)",
+   "(SoftTouch method) -USED_FOR_HANDLING-> (fragile objects)",
+   "(Sofia Lindqvist) -AFFILIATED_WITH-> (Harbor Ventures)",
+   "(Baltic Freight Group) -SIGNED_SUPPLY_AGREEMENT_WITH-> (Lumen Robotics)",
+   "(Lumen Robotics) -HAS_OFFICE_IN-> (Riga)",
+   "(Teodor Kask) -LEADS_ENGINEERING_AT-> (Lumen Robotics)",
+   "(OpenGrip) -USES-> (SoftTouch method)",
+   "(Ines Halloran) -STUDIES-> (grasp planning)",
+   "(Sofia Lindqvist) -JOINED_BOARD_OF-> (Lumen Robotics)",
+   "(Ines Halloran) -TEAM_PUBLISHED-> (SoftTouch method)",
+   "(Lumen Robotics) -DEVELOPED-> (warehouse robots)",
+   "(Teodor Kask) -FOUNDED-> (Lumen Robotics)",
+   "(Priya Raman) -JOINED-> (Lumen Robotics)",
+   "(Baltic Science Fund) -BASED_IN-> (Riga)",
+   "(Ines Halloran) -AFFILIATED_WITH-> (Northgate Institute)",
+   "(Mara Velling) -FOUNDED-> (Lumen Robotics)",
+   "(Ines Halloran) -ADVISED-> (Teodor Kask)",
+   "(Northgate Institute) -ASKED_TO_STUDY-> (cracked foundations)"
+  ],
+  "shown": [
+   "01_company.txt",
+   "02_partnership.txt",
+   "03_research.txt",
+   "04_engineering.txt",
+   "08_funding.txt",
+   "11_repair.txt",
+   "12_policy.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0,
+   "relationship": 1.0,
+   "traversal": 0.7
+  },
+  "item": "i37"
+ },
+ {
+  "question": "How many turbines does the Skerry Wind Cooperative operate?",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "01171cbb-5b38-46ec-acd9-c781824c152b",
+    "document_id": "6c59cce6-6770-404a-9c6f-866e41d80c73",
+    "source_name": "09_wind.txt",
+    "char_start": 0,
+    "char_end": 188,
+    "text": "The Skerry Wind Cooperative operates eighteen turbines off the coast of Saaremaa. Its chair is Liisa Tamm. The cooperative hired Marlin Offshore Systems to inspect the turbine foundations.",
+    "score": 0.04262
+   },
+   {
+    "id": "E2",
+    "chunk_id": "fdb29d2c-7dbf-4fa7-8b3e-92a880ca2e8d",
+    "document_id": "9a377a14-4d84-481b-946b-d9f1b560eb93",
+    "source_name": "10_inspection.txt",
+    "char_start": 0,
+    "char_end": 195,
+    "text": "Marlin Offshore Systems inspects foundations with an underwater drone called Ray. Ray carries sensors from Virtus Optics. Oskar Berg, chief engineer at Marlin, reported cracks in two foundations.",
+    "score": 0.0129
+   },
+   {
+    "id": "E3",
+    "chunk_id": "890809b8-7ced-4fc6-bab4-cd249c73fb5c",
+    "document_id": "f1e2fb18-55e0-4a20-b744-f95c7692dedf",
+    "source_name": "05_supplier.txt",
+    "char_start": 0,
+    "char_end": 197,
+    "text": "Virtus Optics is a small lens maker based in Tartu. Its managing director is Henrik Oja. The company also supplies sensors to Marlin Offshore Systems. Oja studied optics at the University of Tartu.",
+    "score": 0.0127
+   }
+  ],
+  "facts": [
+   "(Marlin Offshore Systems) -INSPECTS-> (foundations)",
+   "(Skerry Wind Cooperative) -OPERATES-> (turbines)",
+   "(Baltic Science Fund) -PARTLY_FUNDS-> (Northgate Institute)",
+   "(Baltic Science Fund) -PARTLY_FUNDED-> (study)",
+   "(turbines) -LOCATED_OFF-> (Saaremaa)",
+   "(Henrik Oja) -STUDIED-> (Virtus Optics)",
+   "(Marlin Offshore Systems) -HIRED_TO_INSPECT-> (turbine foundations)",
+   "(Ray) -CARRIES_SENSORS_FROM-> (Virtus Optics)",
+   "(Anna Kivi) -DIRECTOR_OF-> (Baltic Science Fund)",
+   "(Liisa Tamm) -REQUESTED_STUDY_FROM-> (Northgate Institute)",
+   "(Virtus Optics) -MANUFACTURES-> (DepthSense camera)",
+   "(Liisa Tamm) -CHAIRS-> (Skerry Wind Cooperative)",
+   "(Henrik Oja) -MANAGING_DIRECTOR_OF-> (Virtus Optics)",
+   "(Oskar Berg) -REPORTED-> (cracks)",
+   "(cracks) -FOUND_IN-> (foundations)",
+   "(Oskar Berg) -WORKS_FOR-> (Marlin Offshore Systems)",
+   "(Virtus Optics) -SHIPPED-> (heated units)",
+   "(Virtus Optics) -BASED_IN-> (Tartu)",
+   "(Virtus Optics) -SUPPLIES-> (Marlin Offshore Systems)",
+   "(Skerry Wind Cooperative) -HIRED-> (Marlin Offshore Systems)",
+   "(Ines Halloran) -TEAM_PUBLISHED-> (SoftTouch method)",
+   "(Virtus Optics) -LOCATED_IN-> (Tartu)",
+   "(Marlin Offshore Systems) -USES-> (Ray)",
+   "(Ines Halloran) -AFFILIATED_WITH-> (Northgate Institute)",
+   "(Northgate Institute) -ASKED_TO_STUDY-> (cracked foundations)"
+  ],
+  "shown": [
+   "03_research.txt",
+   "04_engineering.txt",
+   "05_supplier.txt",
+   "07_fix.txt",
+   "09_wind.txt",
+   "10_inspection.txt",
+   "11_repair.txt",
+   "12_policy.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0,
+   "entity": 0.8,
+   "ppr": 0.8
+  },
+  "item": "i38"
+ },
+ {
+  "question": "What did the study led by Marek Soo blame?",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "9db9b2e2-720e-46a9-a1c1-2c4104f65c4f",
+    "document_id": "f96cf9a5-7766-4a10-8a2e-b0a3dc6edaa2",
+    "source_name": "11_repair.txt",
+    "char_start": 0,
+    "char_end": 193,
+    "text": "Liisa Tamm asked the Northgate Institute to study the cracked foundations. The study, led by Marek Soo, blamed ice loading during the winter. The Baltic Science Fund paid for half of the study.",
+    "score": 0.04262
+   },
+   {
+    "id": "E2",
+    "chunk_id": "7dc89dfe-b04e-4215-a70d-d4d27ba4b3bc",
+    "document_id": "6d7258f9-cd83-4cae-a3a7-40c3bb3dbead",
+    "source_name": "08_funding.txt",
+    "char_start": 0,
+    "char_end": 180,
+    "text": "Lumen Robotics raised nine million euros in a round led by Harbor Ventures. Sofia Lindqvist of Harbor Ventures joined the board. The money will pay for a new assembly line in Riga.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "1141dee2-e90b-446e-9a03-3614c1b92426",
+    "document_id": "9c73c73a-0775-4265-a5d3-367e214482af",
+    "source_name": "12_policy.txt",
+    "char_start": 0,
+    "char_end": 211,
+    "text": "The Baltic Science Fund supports research on machines that work in cold conditions. Its director, Anna Kivi, named frost, ice loading and battery loss as the three priorities for 2025. The fund is based in Riga.",
+    "score": 0.0129
+   }
+  ],
+  "facts": [
+   "(Baltic Science Fund) -PARTLY_FUNDS-> (Northgate Institute)",
+   "(investigation) -IDENTIFIED-> (frost warning)",
+   "(Baltic Science Fund) -PARTLY_FUNDED-> (study)",
+   "(OpenGrip version 5) -ADDED-> (frost warning)",
+   "(frost warning) -DISTORTED-> (depth readings)",
+   "(Marek Soo) -LED-> (study)",
+   "(assembly line) -LOCATED_IN-> (Riga)",
+   "(Anna Kivi) -DIRECTOR_OF-> (Baltic Science Fund)",
+   "(Liisa Tamm) -REQUESTED_STUDY_FROM-> (Northgate Institute)",
+   "(Lumen Robotics) -MAKES-> (Porter arm)",
+   "(Baltic Freight Group) -SIGNED_SUPPLY_AGREEMENT_WITH-> (Lumen Robotics)",
+   "(Lumen Robotics) -HAS_OFFICE_IN-> (Riga)",
+   "(Anna Kivi) -NAMED_PRIORITY-> (ice loading)",
+   "(frost warning) -PAUSES-> (Porter arm)",
+   "(Teodor Kask) -LEADS_ENGINEERING_AT-> (Lumen Robotics)",
+   "(Anna Kivi) -NAMED_PRIORITY-> (battery loss)",
+   "(Baltic Science Fund) -SUPPORTS_RESEARCH_ON-> (machines that work in cold conditions)",
+   "(ice loading) -BLAMED_FOR-> (cracked foundations)",
+   "(Anna Kivi) -NAMED_PRIORITY-> (frost warning)",
+   "(study) -BLAMED-> (ice loading)",
+   "(Teodor Kask) -FOUNDED-> (Lumen Robotics)",
+   "(Lumen Robotics) -FUNDS-> (assembly line)",
+   "(Baltic Science Fund) -BASED_IN-> (Riga)",
+   "(Ines Halloran) -AFFILIATED_WITH-> (Northgate Institute)",
+   "(Northgate Institute) -ASKED_TO_STUDY-> (cracked foundations)"
+  ],
+  "shown": [
+   "01_company.txt",
+   "02_partnership.txt",
+   "03_research.txt",
+   "06_incident.txt",
+   "07_fix.txt",
+   "08_funding.txt",
+   "11_repair.txt",
+   "12_policy.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0,
+   "entity": 0.8,
+   "ppr": 0.8
+  },
+  "item": "i39"
+ },
+ {
+  "question": "Which supplier of the Skerry Wind Cooperative's inspector also makes the DepthSense camera?",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "01171cbb-5b38-46ec-acd9-c781824c152b",
+    "document_id": "6c59cce6-6770-404a-9c6f-866e41d80c73",
+    "source_name": "09_wind.txt",
+    "char_start": 0,
+    "char_end": 188,
+    "text": "The Skerry Wind Cooperative operates eighteen turbines off the coast of Saaremaa. Its chair is Liisa Tamm. The cooperative hired Marlin Offshore Systems to inspect the turbine foundations.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "32692688-e239-4a28-8b77-2911f922a404",
+    "document_id": "1a61a924-a2fa-466f-b51d-7633c93a1778",
+    "source_name": "07_fix.txt",
+    "char_start": 0,
+    "char_end": 179,
+    "text": "Priya Raman proposed a heated housing for the DepthSense camera. Virtus Optics shipped the first heated units in May. OpenGrip version 5 added a frost warning that pauses the arm.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "04_engineering.txt",
+   "07_fix.txt",
+   "09_wind.txt"
+  ],
+  "missing": [
+   "10_inspection.txt"
+  ],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i40"
+ },
+ {
+  "question": "What is the share price of Harbor Ventures?",
+  "arms": [
+   "plain",
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "7dc89dfe-b04e-4215-a70d-d4d27ba4b3bc",
+    "document_id": "6d7258f9-cd83-4cae-a3a7-40c3bb3dbead",
+    "source_name": "08_funding.txt",
+    "char_start": 0,
+    "char_end": 180,
+    "text": "Lumen Robotics raised nine million euros in a round led by Harbor Ventures. Sofia Lindqvist of Harbor Ventures joined the board. The money will pay for a new assembly line in Riga.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.01613
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "03_research.txt",
+   "08_funding.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i41"
+ },
+ {
+  "question": "What technique did Ines Halloran's team publish?",
+  "arms": [
+   "plain",
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.01613
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "03_research.txt",
+   "04_engineering.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i42"
+ },
+ {
+  "question": "Summarise the role of Virtus Optics across the organisations.",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "890809b8-7ced-4fc6-bab4-cd249c73fb5c",
+    "document_id": "f1e2fb18-55e0-4a20-b744-f95c7692dedf",
+    "source_name": "05_supplier.txt",
+    "char_start": 0,
+    "char_end": 197,
+    "text": "Virtus Optics is a small lens maker based in Tartu. Its managing director is Henrik Oja. The company also supplies sensors to Marlin Offshore Systems. Oja studied optics at the University of Tartu.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "fdb29d2c-7dbf-4fa7-8b3e-92a880ca2e8d",
+    "document_id": "9a377a14-4d84-481b-946b-d9f1b560eb93",
+    "source_name": "10_inspection.txt",
+    "char_start": 0,
+    "char_end": 195,
+    "text": "Marlin Offshore Systems inspects foundations with an underwater drone called Ray. Ray carries sensors from Virtus Optics. Oskar Berg, chief engineer at Marlin, reported cracks in two foundations.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "32692688-e239-4a28-8b77-2911f922a404",
+    "document_id": "1a61a924-a2fa-466f-b51d-7633c93a1778",
+    "source_name": "07_fix.txt",
+    "char_start": 0,
+    "char_end": 179,
+    "text": "Priya Raman proposed a heated housing for the DepthSense camera. Virtus Optics shipped the first heated units in May. OpenGrip version 5 added a frost warning that pauses the arm.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "05_supplier.txt",
+   "07_fix.txt",
+   "10_inspection.txt"
+  ],
+  "missing": [
+   "04_engineering.txt"
+  ],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i43"
+ },
+ {
+  "question": "Compare the problems reported by Jonas Petrauskas and Oskar Berg.",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "fdb29d2c-7dbf-4fa7-8b3e-92a880ca2e8d",
+    "document_id": "9a377a14-4d84-481b-946b-d9f1b560eb93",
+    "source_name": "10_inspection.txt",
+    "char_start": 0,
+    "char_end": 195,
+    "text": "Marlin Offshore Systems inspects foundations with an underwater drone called Ray. Ray carries sensors from Virtus Optics. Oskar Berg, chief engineer at Marlin, reported cracks in two foundations.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "6d013d57-f3d6-4bec-8ae0-733a249d9d0e",
+    "document_id": "fba4eefa-4b7f-4060-b0ee-d0ec94e5f6b4",
+    "source_name": "06_incident.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "In March a Porter arm at the Klaipeda hub dropped a crate of vaccines. An investigation by Jonas Petrauskas found that frost on the DepthSense lens had distorted depth readings. Baltic Freight Group asked for a heated lens housing.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "8b50f9f4-b7ce-49b7-9466-c86831a741e6",
+    "document_id": "6448e716-a001-4839-84ea-5ef07463773d",
+    "source_name": "02_partnership.txt",
+    "char_start": 0,
+    "char_end": 297,
+    "text": "Baltic Freight Group signed a supply agreement with Lumen Robotics last spring. The logistics firm will install the Porter arm at its Klaipeda hub. Jonas Petrauskas, operations director at Baltic Freight Group, championed the deal. The hub handles cold-chain cargo, which the robots must tolerate.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "02_partnership.txt",
+   "06_incident.txt",
+   "10_inspection.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i44"
+ },
+ {
+  "question": "Compare the problems reported by Jonas Petrauskas and Oskar Berg.",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "fdb29d2c-7dbf-4fa7-8b3e-92a880ca2e8d",
+    "document_id": "9a377a14-4d84-481b-946b-d9f1b560eb93",
+    "source_name": "10_inspection.txt",
+    "char_start": 0,
+    "char_end": 195,
+    "text": "Marlin Offshore Systems inspects foundations with an underwater drone called Ray. Ray carries sensors from Virtus Optics. Oskar Berg, chief engineer at Marlin, reported cracks in two foundations.",
+    "score": 0.04098
+   },
+   {
+    "id": "E2",
+    "chunk_id": "6d013d57-f3d6-4bec-8ae0-733a249d9d0e",
+    "document_id": "fba4eefa-4b7f-4060-b0ee-d0ec94e5f6b4",
+    "source_name": "06_incident.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "In March a Porter arm at the Klaipeda hub dropped a crate of vaccines. An investigation by Jonas Petrauskas found that frost on the DepthSense lens had distorted depth readings. Baltic Freight Group asked for a heated lens housing.",
+    "score": 0.04019
+   },
+   {
+    "id": "E3",
+    "chunk_id": "8b50f9f4-b7ce-49b7-9466-c86831a741e6",
+    "document_id": "6448e716-a001-4839-84ea-5ef07463773d",
+    "source_name": "02_partnership.txt",
+    "char_start": 0,
+    "char_end": 297,
+    "text": "Baltic Freight Group signed a supply agreement with Lumen Robotics last spring. The logistics firm will install the Porter arm at its Klaipeda hub. Jonas Petrauskas, operations director at Baltic Freight Group, championed the deal. The hub handles cold-chain cargo, which the robots must tolerate.",
+    "score": 0.03981
+   }
+  ],
+  "facts": [
+   "(Jonas Petrauskas) -CONDUCTED-> (investigation)",
+   "(Oskar Berg) -REPORTED-> (cracks)",
+   "(cracks) -FOUND_IN-> (foundations)",
+   "(Oskar Berg) -WORKS_FOR-> (Marlin Offshore Systems)",
+   "(Jonas Petrauskas) -CHAMPIONED-> (supply agreement)",
+   "(Jonas Petrauskas) -WORKS_FOR-> (Baltic Freight Group)"
+  ],
+  "shown": [
+   "02_partnership.txt",
+   "06_incident.txt",
+   "10_inspection.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0,
+   "entity": 1.0,
+   "relationship": 0.5
+  },
+  "item": "i45"
+ },
+ {
+  "question": "What is the relationship between Jonas Petrauskas and the DepthSense camera?",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.04381
+   },
+   {
+    "id": "E2",
+    "chunk_id": "6d013d57-f3d6-4bec-8ae0-733a249d9d0e",
+    "document_id": "fba4eefa-4b7f-4060-b0ee-d0ec94e5f6b4",
+    "source_name": "06_incident.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "In March a Porter arm at the Klaipeda hub dropped a crate of vaccines. An investigation by Jonas Petrauskas found that frost on the DepthSense lens had distorted depth readings. Baltic Freight Group asked for a heated lens housing.",
+    "score": 0.04338
+   },
+   {
+    "id": "E3",
+    "chunk_id": "8b50f9f4-b7ce-49b7-9466-c86831a741e6",
+    "document_id": "6448e716-a001-4839-84ea-5ef07463773d",
+    "source_name": "02_partnership.txt",
+    "char_start": 0,
+    "char_end": 297,
+    "text": "Baltic Freight Group signed a supply agreement with Lumen Robotics last spring. The logistics firm will install the Porter arm at its Klaipeda hub. Jonas Petrauskas, operations director at Baltic Freight Group, championed the deal. The hub handles cold-chain cargo, which the robots must tolerate.",
+    "score": 0.04323
+   }
+  ],
+  "facts": [
+   "(Priya Raman) -LEADS_GROUP_BUILDING-> (DepthSense camera)",
+   "(investigation) -IDENTIFIED-> (frost warning)",
+   "(DepthSense camera) -USED_ON-> (Porter arm)",
+   "(Henrik Oja) -STUDIED-> (Virtus Optics)",
+   "(Baltic Freight Group) -REQUESTED-> (heated lens housing)",
+   "(Porter arm) -TO_BE_INSTALLED_AT-> (Klaipeda hub)",
+   "(heated housing) -DESIGNED_FOR-> (DepthSense camera)",
+   "(Ray) -CARRIES_SENSORS_FROM-> (Virtus Optics)",
+   "(Jonas Petrauskas) -CONDUCTED-> (investigation)",
+   "(Virtus Optics) -MANUFACTURES-> (DepthSense camera)",
+   "(Baltic Freight Group) -WILL_INSTALL-> (Porter arm)",
+   "(Lumen Robotics) -MAKES-> (Porter arm)",
+   "(Henrik Oja) -MANAGING_DIRECTOR_OF-> (Virtus Optics)",
+   "(Porter arm) -LOCATED_AT-> (Klaipeda hub)",
+   "(Baltic Freight Group) -OPERATES-> (Klaipeda hub)",
+   "(Virtus Optics) -SHIPPED-> (heated units)",
+   "(Virtus Optics) -BASED_IN-> (Tartu)",
+   "(Baltic Freight Group) -SIGNED_SUPPLY_AGREEMENT_WITH-> (Lumen Robotics)",
+   "(Virtus Optics) -SUPPLIES-> (Marlin Offshore Systems)",
+   "(Porter arm) -DROPPED-> (crate of vaccines)",
+   "(frost warning) -PAUSES-> (Porter arm)",
+   "(Priya Raman) -PROPOSED-> (heated housing)",
+   "(Jonas Petrauskas) -CHAMPIONED-> (supply agreement)",
+   "(Porter arm) -USES-> (OpenGrip control software)",
+   "(Jonas Petrauskas) -WORKS_FOR-> (Baltic Freight Group)"
+  ],
+  "shown": [
+   "01_company.txt",
+   "02_partnership.txt",
+   "04_engineering.txt",
+   "05_supplier.txt",
+   "06_incident.txt",
+   "07_fix.txt",
+   "10_inspection.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0,
+   "relationship": 1.0,
+   "traversal": 0.7
+  },
+  "item": "i46"
+ },
+ {
+  "question": "Give an overview of the research funded in these documents.",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "1141dee2-e90b-446e-9a03-3614c1b92426",
+    "document_id": "9c73c73a-0775-4265-a5d3-367e214482af",
+    "source_name": "12_policy.txt",
+    "char_start": 0,
+    "char_end": 211,
+    "text": "The Baltic Science Fund supports research on machines that work in cold conditions. Its director, Anna Kivi, named frost, ice loading and battery loss as the three priorities for 2025. The fund is based in Riga.",
+    "score": 0.03252
+   },
+   {
+    "id": "E2",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.032
+   },
+   {
+    "id": "E3",
+    "chunk_id": "9db9b2e2-720e-46a9-a1c1-2c4104f65c4f",
+    "document_id": "f96cf9a5-7766-4a10-8a2e-b0a3dc6edaa2",
+    "source_name": "11_repair.txt",
+    "char_start": 0,
+    "char_end": 193,
+    "text": "Liisa Tamm asked the Northgate Institute to study the cracked foundations. The study, led by Marek Soo, blamed ice loading during the winter. The Baltic Science Fund paid for half of the study.",
+    "score": 0.01639
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "03_research.txt",
+   "11_repair.txt",
+   "12_policy.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0,
+   "community": 1.0
+  },
+  "item": "i47"
+ },
+ {
+  "question": "Which version of OpenGrip added a frost warning?",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.04215
+   },
+   {
+    "id": "E2",
+    "chunk_id": "32692688-e239-4a28-8b77-2911f922a404",
+    "document_id": "1a61a924-a2fa-466f-b51d-7633c93a1778",
+    "source_name": "07_fix.txt",
+    "char_start": 0,
+    "char_end": 179,
+    "text": "Priya Raman proposed a heated housing for the DepthSense camera. Virtus Optics shipped the first heated units in May. OpenGrip version 5 added a frost warning that pauses the arm.",
+    "score": 0.04201
+   },
+   {
+    "id": "E3",
+    "chunk_id": "1141dee2-e90b-446e-9a03-3614c1b92426",
+    "document_id": "9c73c73a-0775-4265-a5d3-367e214482af",
+    "source_name": "12_policy.txt",
+    "char_start": 0,
+    "char_end": 211,
+    "text": "The Baltic Science Fund supports research on machines that work in cold conditions. Its director, Anna Kivi, named frost, ice loading and battery loss as the three priorities for 2025. The fund is based in Riga.",
+    "score": 0.04127
+   }
+  ],
+  "facts": [
+   "(Baltic Science Fund) -PARTLY_FUNDS-> (Northgate Institute)",
+   "(investigation) -IDENTIFIED-> (frost warning)",
+   "(DepthSense camera) -USED_ON-> (Porter arm)",
+   "(OpenGrip version 5) -ADDED-> (frost warning)",
+   "(frost warning) -DISTORTED-> (depth readings)",
+   "(Porter arm) -TO_BE_INSTALLED_AT-> (Klaipeda hub)",
+   "(Jonas Petrauskas) -CONDUCTED-> (investigation)",
+   "(Anna Kivi) -DIRECTOR_OF-> (Baltic Science Fund)",
+   "(Baltic Freight Group) -WILL_INSTALL-> (Porter arm)",
+   "(Lumen Robotics) -MAKES-> (Porter arm)",
+   "(SoftTouch method) -USED_FOR_HANDLING-> (fragile objects)",
+   "(Porter arm) -LOCATED_AT-> (Klaipeda hub)",
+   "(Baltic Freight Group) -SIGNED_SUPPLY_AGREEMENT_WITH-> (Lumen Robotics)",
+   "(Anna Kivi) -NAMED_PRIORITY-> (ice loading)",
+   "(frost warning) -PAUSES-> (Porter arm)",
+   "(Teodor Kask) -LEADS_ENGINEERING_AT-> (Lumen Robotics)",
+   "(OpenGrip) -USES-> (SoftTouch method)",
+   "(Ines Halloran) -STUDIES-> (grasp planning)",
+   "(Ines Halloran) -TEAM_PUBLISHED-> (SoftTouch method)",
+   "(Anna Kivi) -NAMED_PRIORITY-> (battery loss)",
+   "(Anna Kivi) -NAMED_PRIORITY-> (frost warning)",
+   "(frost warning) -FORMED_ON-> (DepthSense lens)",
+   "(Teodor Kask) -FOUNDED-> (Lumen Robotics)",
+   "(Ines Halloran) -AFFILIATED_WITH-> (Northgate Institute)",
+   "(Ines Halloran) -ADVISED-> (Teodor Kask)"
+  ],
+  "shown": [
+   "01_company.txt",
+   "02_partnership.txt",
+   "03_research.txt",
+   "04_engineering.txt",
+   "06_incident.txt",
+   "07_fix.txt",
+   "12_policy.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0,
+   "entity": 0.8,
+   "ppr": 0.8
+  },
+  "item": "i48"
+ },
+ {
+  "question": "What is the name of the underwater drone?",
+  "arms": [
+   "plain",
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "fdb29d2c-7dbf-4fa7-8b3e-92a880ca2e8d",
+    "document_id": "9a377a14-4d84-481b-946b-d9f1b560eb93",
+    "source_name": "10_inspection.txt",
+    "char_start": 0,
+    "char_end": 195,
+    "text": "Marlin Offshore Systems inspects foundations with an underwater drone called Ray. Ray carries sensors from Virtus Optics. Oskar Berg, chief engineer at Marlin, reported cracks in two foundations.",
+    "score": 0.01639
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "10_inspection.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i49"
+ },
+ {
+  "question": "Compare the roles of Mara Velling and Teodor Kask.",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "be3dd7dd-80bc-4e49-80c6-04e39d75881b",
+    "document_id": "378a5273-e6bd-42c7-b8a7-2c65ba91b51c",
+    "source_name": "01_company.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask. The company builds warehouse robots. Its first product, the Porter arm, sorts parcels using the OpenGrip control software. In 2023 Lumen Robotics opened a second office in Riga. Velling serves as chief executive, while Kask leads engineering.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "01_company.txt",
+   "03_research.txt",
+   "04_engineering.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i50"
+ },
+ {
+  "question": "How does Priya Raman relate to Virtus Optics?",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.04373
+   },
+   {
+    "id": "E2",
+    "chunk_id": "890809b8-7ced-4fc6-bab4-cd249c73fb5c",
+    "document_id": "f1e2fb18-55e0-4a20-b744-f95c7692dedf",
+    "source_name": "05_supplier.txt",
+    "char_start": 0,
+    "char_end": 197,
+    "text": "Virtus Optics is a small lens maker based in Tartu. Its managing director is Henrik Oja. The company also supplies sensors to Marlin Offshore Systems. Oja studied optics at the University of Tartu.",
+    "score": 0.04356
+   },
+   {
+    "id": "E3",
+    "chunk_id": "32692688-e239-4a28-8b77-2911f922a404",
+    "document_id": "1a61a924-a2fa-466f-b51d-7633c93a1778",
+    "source_name": "07_fix.txt",
+    "char_start": 0,
+    "char_end": 179,
+    "text": "Priya Raman proposed a heated housing for the DepthSense camera. Virtus Optics shipped the first heated units in May. OpenGrip version 5 added a frost warning that pauses the arm.",
+    "score": 0.0432
+   }
+  ],
+  "facts": [
+   "(Priya Raman) -LEADS_GROUP_BUILDING-> (DepthSense camera)",
+   "(Marlin Offshore Systems) -INSPECTS-> (foundations)",
+   "(DepthSense camera) -USED_ON-> (Porter arm)",
+   "(Henrik Oja) -STUDIED-> (Virtus Optics)",
+   "(Harbor Ventures) -LED_FUNDING_ROUND_OF-> (Lumen Robotics)",
+   "(Marlin Offshore Systems) -HIRED_TO_INSPECT-> (turbine foundations)",
+   "(heated housing) -DESIGNED_FOR-> (DepthSense camera)",
+   "(Ray) -CARRIES_SENSORS_FROM-> (Virtus Optics)",
+   "(Mara Velling) -CHIEF_EXECUTIVE_OF-> (Lumen Robotics)",
+   "(Virtus Optics) -MANUFACTURES-> (DepthSense camera)",
+   "(Lumen Robotics) -MAKES-> (Porter arm)",
+   "(Lumen Robotics) -FOUNDED_IN-> (Tallinn)",
+   "(Henrik Oja) -MANAGING_DIRECTOR_OF-> (Virtus Optics)",
+   "(Oskar Berg) -WORKS_FOR-> (Marlin Offshore Systems)",
+   "(Virtus Optics) -SHIPPED-> (heated units)",
+   "(Virtus Optics) -BASED_IN-> (Tartu)",
+   "(Henrik Oja) -STUDIED_AT-> (University of Tartu)",
+   "(Baltic Freight Group) -SIGNED_SUPPLY_AGREEMENT_WITH-> (Lumen Robotics)",
+   "(Lumen Robotics) -HAS_OFFICE_IN-> (Riga)",
+   "(Virtus Optics) -SUPPLIES-> (Marlin Offshore Systems)",
+   "(Teodor Kask) -LEADS_ENGINEERING_AT-> (Lumen Robotics)",
+   "(Priya Raman) -PROPOSED-> (heated housing)",
+   "(Virtus Optics) -LOCATED_IN-> (Tartu)",
+   "(Priya Raman) -JOINED-> (Lumen Robotics)",
+   "(Marlin Offshore Systems) -USES-> (Ray)"
+  ],
+  "shown": [
+   "01_company.txt",
+   "02_partnership.txt",
+   "04_engineering.txt",
+   "05_supplier.txt",
+   "07_fix.txt",
+   "08_funding.txt",
+   "09_wind.txt",
+   "10_inspection.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0,
+   "relationship": 1.0,
+   "traversal": 0.7
+  },
+  "item": "i51"
+ },
+ {
+  "question": "What is the boiling point of mercury?",
+  "arms": [
+   "plain",
+   "graph"
+  ],
+  "evidence": [],
+  "facts": [],
+  "shown": [],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i52"
+ },
+ {
+  "question": "What is the relationship between Jonas Petrauskas and the DepthSense camera?",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "6d013d57-f3d6-4bec-8ae0-733a249d9d0e",
+    "document_id": "fba4eefa-4b7f-4060-b0ee-d0ec94e5f6b4",
+    "source_name": "06_incident.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "In March a Porter arm at the Klaipeda hub dropped a crate of vaccines. An investigation by Jonas Petrauskas found that frost on the DepthSense lens had distorted depth readings. Baltic Freight Group asked for a heated lens housing.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "a04495a2-2360-4a65-a865-56eb920fd475",
+    "document_id": "34d37d32-790b-4e7d-ba24-3b0caa517140",
+    "source_name": "04_engineering.txt",
+    "char_start": 0,
+    "char_end": 231,
+    "text": "Kask leads a team of twelve engineers in Tallinn. Priya Raman joined Lumen Robotics as head of perception in 2024. Her group builds the DepthSense camera used on the Porter arm. DepthSense is manufactured by Virtus Optics in Tartu.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "32692688-e239-4a28-8b77-2911f922a404",
+    "document_id": "1a61a924-a2fa-466f-b51d-7633c93a1778",
+    "source_name": "07_fix.txt",
+    "char_start": 0,
+    "char_end": 179,
+    "text": "Priya Raman proposed a heated housing for the DepthSense camera. Virtus Optics shipped the first heated units in May. OpenGrip version 5 added a frost warning that pauses the arm.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "04_engineering.txt",
+   "06_incident.txt",
+   "07_fix.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i53"
+ },
+ {
+  "question": "Give an overview of the research funded in these documents.",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "1141dee2-e90b-446e-9a03-3614c1b92426",
+    "document_id": "9c73c73a-0775-4265-a5d3-367e214482af",
+    "source_name": "12_policy.txt",
+    "char_start": 0,
+    "char_end": 211,
+    "text": "The Baltic Science Fund supports research on machines that work in cold conditions. Its director, Anna Kivi, named frost, ice loading and battery loss as the three priorities for 2025. The fund is based in Riga.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.01613
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "03_research.txt",
+   "12_policy.txt"
+  ],
+  "missing": [
+   "11_repair.txt"
+  ],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i54"
+ },
+ {
+  "question": "How are the Northgate Institute and the Baltic Science Fund related?",
+  "arms": [
+   "plain"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "9db9b2e2-720e-46a9-a1c1-2c4104f65c4f",
+    "document_id": "f96cf9a5-7766-4a10-8a2e-b0a3dc6edaa2",
+    "source_name": "11_repair.txt",
+    "char_start": 0,
+    "char_end": 193,
+    "text": "Liisa Tamm asked the Northgate Institute to study the cracked foundations. The study, led by Marek Soo, blamed ice loading during the winter. The Baltic Science Fund paid for half of the study.",
+    "score": 0.01639
+   },
+   {
+    "id": "E2",
+    "chunk_id": "13962965-be50-43d6-a3fe-d972c0ebb746",
+    "document_id": "15029c5a-d0b5-434a-9276-d2f803678213",
+    "source_name": "03_research.txt",
+    "char_start": 0,
+    "char_end": 313,
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning. Her team published the SoftTouch method, a technique for handling fragile objects. OpenGrip adopted SoftTouch in version 4. The institute is funded partly by the Baltic Science Fund. Halloran previously advised Teodor Kask during his doctorate.",
+    "score": 0.01613
+   },
+   {
+    "id": "E3",
+    "chunk_id": "1141dee2-e90b-446e-9a03-3614c1b92426",
+    "document_id": "9c73c73a-0775-4265-a5d3-367e214482af",
+    "source_name": "12_policy.txt",
+    "char_start": 0,
+    "char_end": 211,
+    "text": "The Baltic Science Fund supports research on machines that work in cold conditions. Its director, Anna Kivi, named frost, ice loading and battery loss as the three priorities for 2025. The fund is based in Riga.",
+    "score": 0.01587
+   }
+  ],
+  "facts": [],
+  "shown": [
+   "03_research.txt",
+   "11_repair.txt",
+   "12_policy.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0
+  },
+  "item": "i55"
+ },
+ {
+  "question": "How is Virtus Optics connected to Marlin Offshore Systems?",
+  "arms": [
+   "graph"
+  ],
+  "evidence": [
+   {
+    "id": "E1",
+    "chunk_id": "fdb29d2c-7dbf-4fa7-8b3e-92a880ca2e8d",
+    "document_id": "9a377a14-4d84-481b-946b-d9f1b560eb93",
+    "source_name": "10_inspection.txt",
+    "char_start": 0,
+    "char_end": 195,
+    "text": "Marlin Offshore Systems inspects foundations with an underwater drone called Ray. Ray carries sensors from Virtus Optics. Oskar Berg, chief engineer at Marlin, reported cracks in two foundations.",
+    "score": 0.044
+   },
+   {
+    "id": "E2",
+    "chunk_id": "890809b8-7ced-4fc6-bab4-cd249c73fb5c",
+    "document_id": "f1e2fb18-55e0-4a20-b744-f95c7692dedf",
+    "source_name": "05_supplier.txt",
+    "char_start": 0,
+    "char_end": 197,
+    "text": "Virtus Optics is a small lens maker based in Tartu. Its managing director is Henrik Oja. The company also supplies sensors to Marlin Offshore Systems. Oja studied optics at the University of Tartu.",
+    "score": 0.04381
+   },
+   {
+    "id": "E3",
+    "chunk_id": "01171cbb-5b38-46ec-acd9-c781824c152b",
+    "document_id": "6c59cce6-6770-404a-9c6f-866e41d80c73",
+    "source_name": "09_wind.txt",
+    "char_start": 0,
+    "char_end": 188,
+    "text": "The Skerry Wind Cooperative operates eighteen turbines off the coast of Saaremaa. Its chair is Liisa Tamm. The cooperative hired Marlin Offshore Systems to inspect the turbine foundations.",
+    "score": 0.04268
+   }
+  ],
+  "facts": [
+   "(Priya Raman) -LEADS_GROUP_BUILDING-> (DepthSense camera)",
+   "(Marlin Offshore Systems) -INSPECTS-> (foundations)",
+   "(Skerry Wind Cooperative) -OPERATES-> (turbines)",
+   "(DepthSense camera) -USED_ON-> (Porter arm)",
+   "(Henrik Oja) -STUDIED-> (Virtus Optics)",
+   "(Marlin Offshore Systems) -HIRED_TO_INSPECT-> (turbine foundations)",
+   "(heated housing) -DESIGNED_FOR-> (DepthSense camera)",
+   "(Ray) -CARRIES_SENSORS_FROM-> (Virtus Optics)",
+   "(Virtus Optics) -MANUFACTURES-> (DepthSense camera)",
+   "(Liisa Tamm) -CHAIRS-> (Skerry Wind Cooperative)",
+   "(Henrik Oja) -MANAGING_DIRECTOR_OF-> (Virtus Optics)",
+   "(Oskar Berg) -REPORTED-> (cracks)",
+   "(cracks) -FOUND_IN-> (foundations)",
+   "(Oskar Berg) -WORKS_FOR-> (Marlin Offshore Systems)",
+   "(Virtus Optics) -SHIPPED-> (heated units)",
+   "(Virtus Optics) -BASED_IN-> (Tartu)",
+   "(Henrik Oja) -STUDIED_AT-> (University of Tartu)",
+   "(Virtus Optics) -SUPPLIES-> (Marlin Offshore Systems)",
+   "(Priya Raman) -PROPOSED-> (heated housing)",
+   "(Skerry Wind Cooperative) -HIRED-> (Marlin Offshore Systems)",
+   "(Virtus Optics) -LOCATED_IN-> (Tartu)",
+   "(Marlin Offshore Systems) -USES-> (Ray)"
+  ],
+  "shown": [
+   "04_engineering.txt",
+   "05_supplier.txt",
+   "07_fix.txt",
+   "09_wind.txt",
+   "10_inspection.txt"
+  ],
+  "missing": [],
+  "retrievers": {
+   "vector": 1.0,
+   "relationship": 1.0,
+   "traversal": 0.7
+  },
+  "item": "i56"
+ }
+]

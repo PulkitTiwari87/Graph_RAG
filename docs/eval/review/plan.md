@@ -36,8 +36,9 @@ the project and is not called.
 | graph −3 to −5 | 2 |
 | graph −6 or worse | 1 |
 
-This rule covers finding passages (30 answerable questions), multi-step questions (9) and correct answers
-(35). Traceability and cost to build are judgements, and so is any overall rating.
+This rule covers finding passages (30 answerable questions), multi-step questions (correct answers among
+the 9) and correct answers (35). Only **correct** counts, not partly correct. Traceability and cost to
+build are judgements, and so is any overall rating.
 
 ## Known bias
 

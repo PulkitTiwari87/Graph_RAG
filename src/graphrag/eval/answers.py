@@ -4,8 +4,9 @@ Indexes the sample documents with the configured models, then asks every questio
 ``POST /api/graphrag/query``, as the web app does. Each reply is saved as it arrives, so a run
 stopped by a usage limit carries on where it left off.
 
-The keyword check here is only a first pass. An answer is judged by reading it against the
-documents: ``docs/eval/answers-review.md``.
+The keyword check here is only a first pass: an answer is judged by reading it against the
+documents. This has not been run against a provider. The comparison that has been run is the
+provider-free one in ``review.py``.
 
     python -m graphrag.eval.answers     # uses .env: sends the sample documents; may be billed
 """
@@ -123,7 +124,8 @@ def build(settings: Settings) -> None:
     done.write_text("ok\n", encoding="utf-8")
 
 
-async def _post(app: FastAPI, body: dict[str, Any]) -> httpx.Response:
+async def post(app: FastAPI, body: dict[str, Any]) -> httpx.Response:
+    """One question to the query endpoint, in this process."""
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://eval") as client:
         return await client.post("/api/graphrag/query", json=body, timeout=None)
@@ -132,7 +134,7 @@ async def _post(app: FastAPI, body: dict[str, Any]) -> httpx.Response:
 def _ask(app: FastAPI, question: str, wait: float) -> tuple[dict[str, Any], int]:
     """The reply, and how many times the provider was too busy to give one."""
     for failures in range(6):
-        reply = asyncio.run(_post(app, {"question": question}))
+        reply = asyncio.run(post(app, {"question": question}))
         if reply.status_code == 200:
             return reply.json(), failures
         if reply.status_code not in (502, 503):

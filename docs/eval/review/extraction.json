@@ -1,0 +1,1190 @@
+{
+ "08_funding.txt": {
+  "entities": [
+   {
+    "name": "Lumen Robotics",
+    "type": "organization",
+    "description": "Company that raised nine million euros in a funding round.",
+    "confidence": 0.99
+   },
+   {
+    "name": "Harbor Ventures",
+    "type": "organization",
+    "description": "Investor that led the funding round.",
+    "confidence": 0.99
+   },
+   {
+    "name": "Sofia Lindqvist",
+    "type": "person",
+    "description": "Member of Harbor Ventures who joined the board.",
+    "confidence": 0.99
+   },
+   {
+    "name": "assembly line",
+    "type": "process",
+    "description": "New assembly line that the raised money will pay for.",
+    "confidence": 0.8
+   },
+   {
+    "name": "Riga",
+    "type": "location",
+    "description": "Location of the new assembly line.",
+    "confidence": 0.99
+   }
+  ],
+  "relationships": [
+   {
+    "source": "Harbor Ventures",
+    "target": "Lumen Robotics",
+    "type": "LED_FUNDING_ROUND_OF",
+    "description": "Harbor Ventures led the round in which Lumen Robotics raised nine million euros.",
+    "supporting_text": "Lumen Robotics raised nine million euros in a round led by Harbor Ventures.",
+    "confidence": 0.98
+   },
+   {
+    "source": "Sofia Lindqvist",
+    "target": "Harbor Ventures",
+    "type": "AFFILIATED_WITH",
+    "description": "Sofia Lindqvist is of Harbor Ventures.",
+    "supporting_text": "Sofia Lindqvist of Harbor Ventures",
+    "confidence": 0.97
+   },
+   {
+    "source": "Sofia Lindqvist",
+    "target": "Lumen Robotics",
+    "type": "JOINED_BOARD_OF",
+    "description": "Sofia Lindqvist joined the board of Lumen Robotics.",
+    "supporting_text": "Sofia Lindqvist of Harbor Ventures joined the board.",
+    "confidence": 0.9
+   },
+   {
+    "source": "Lumen Robotics",
+    "target": "assembly line",
+    "type": "FUNDS",
+    "description": "The money Lumen Robotics raised will pay for a new assembly line.",
+    "supporting_text": "The money will pay for a new assembly line in Riga.",
+    "confidence": 0.9
+   },
+   {
+    "source": "assembly line",
+    "target": "Riga",
+    "type": "LOCATED_IN",
+    "description": "The new assembly line is in Riga.",
+    "supporting_text": "a new assembly line in Riga",
+    "confidence": 0.95
+   }
+  ]
+ },
+ "12_policy.txt": {
+  "entities": [
+   {
+    "name": "Baltic Science Fund",
+    "type": "organization",
+    "description": "Fund based in Riga that supports research on machines that work in cold conditions.",
+    "confidence": 0.99
+   },
+   {
+    "name": "Anna Kivi",
+    "type": "person",
+    "description": "Director of the Baltic Science Fund.",
+    "confidence": 0.99
+   },
+   {
+    "name": "machines that work in cold conditions",
+    "type": "concept",
+    "description": "Subject of the research the fund supports.",
+    "confidence": 0.8
+   },
+   {
+    "name": "frost",
+    "type": "concept",
+    "description": "One of the three priorities for 2025.",
+    "confidence": 0.9
+   },
+   {
+    "name": "ice loading",
+    "type": "concept",
+    "description": "One of the three priorities for 2025.",
+    "confidence": 0.9
+   },
+   {
+    "name": "battery loss",
+    "type": "concept",
+    "description": "One of the three priorities for 2025.",
+    "confidence": 0.9
+   },
+   {
+    "name": "Riga",
+    "type": "location",
+    "description": "City where the fund is based.",
+    "confidence": 0.99
+   }
+  ],
+  "relationships": [
+   {
+    "source": "Baltic Science Fund",
+    "target": "machines that work in cold conditions",
+    "type": "SUPPORTS_RESEARCH_ON",
+    "description": "The fund supports research on machines that work in cold conditions.",
+    "supporting_text": "The Baltic Science Fund supports research on machines that work in cold conditions.",
+    "confidence": 0.98
+   },
+   {
+    "source": "Anna Kivi",
+    "target": "Baltic Science Fund",
+    "type": "DIRECTOR_OF",
+    "description": "Anna Kivi is the director of the fund.",
+    "supporting_text": "Its director, Anna Kivi,",
+    "confidence": 0.99
+   },
+   {
+    "source": "Anna Kivi",
+    "target": "frost",
+    "type": "NAMED_PRIORITY",
+    "description": "Anna Kivi named frost as a priority for 2025.",
+    "supporting_text": "Anna Kivi, named frost, ice loading and battery loss as the three priorities for 2025.",
+    "confidence": 0.95
+   },
+   {
+    "source": "Anna Kivi",
+    "target": "ice loading",
+    "type": "NAMED_PRIORITY",
+    "description": "Anna Kivi named ice loading as a priority for 2025.",
+    "supporting_text": "Anna Kivi, named frost, ice loading and battery loss as the three priorities for 2025.",
+    "confidence": 0.95
+   },
+   {
+    "source": "Anna Kivi",
+    "target": "battery loss",
+    "type": "NAMED_PRIORITY",
+    "description": "Anna Kivi named battery loss as a priority for 2025.",
+    "supporting_text": "Anna Kivi, named frost, ice loading and battery loss as the three priorities for 2025.",
+    "confidence": 0.95
+   },
+   {
+    "source": "Baltic Science Fund",
+    "target": "Riga",
+    "type": "BASED_IN",
+    "description": "The fund is based in Riga.",
+    "supporting_text": "The fund is based in Riga.",
+    "confidence": 0.99
+   }
+  ]
+ },
+ "04_engineering.txt": {
+  "entities": [
+   {
+    "name": "Kask",
+    "type": "person",
+    "description": "Leads a team of twelve engineers in Tallinn.",
+    "confidence": 0.95
+   },
+   {
+    "name": "Tallinn",
+    "type": "location",
+    "description": "Location of the team of engineers Kask leads.",
+    "confidence": 0.98
+   },
+   {
+    "name": "Priya Raman",
+    "type": "person",
+    "description": "Head of perception who joined Lumen Robotics in 2024.",
+    "confidence": 0.99
+   },
+   {
+    "name": "Lumen Robotics",
+    "type": "organization",
+    "description": "Company that Priya Raman joined in 2024.",
+    "confidence": 0.99
+   },
+   {
+    "name": "DepthSense camera",
+    "type": "product",
+    "description": "Camera built by Priya Raman's group and used on the Porter arm.",
+    "confidence": 0.98
+   },
+   {
+    "name": "Porter arm",
+    "type": "product",
+    "description": "Arm on which the DepthSense camera is used.",
+    "confidence": 0.97
+   },
+   {
+    "name": "Virtus Optics",
+    "type": "organization",
+    "description": "Manufacturer of DepthSense.",
+    "confidence": 0.99
+   },
+   {
+    "name": "Tartu",
+    "type": "location",
+    "description": "Place where Virtus Optics manufactures DepthSense.",
+    "confidence": 0.97
+   }
+  ],
+  "relationships": [
+   {
+    "source": "Kask",
+    "target": "Tallinn",
+    "type": "LEADS_TEAM_IN",
+    "description": "Kask leads a team of twelve engineers in Tallinn.",
+    "supporting_text": "Kask leads a team of twelve engineers in Tallinn.",
+    "confidence": 0.85
+   },
+   {
+    "source": "Priya Raman",
+    "target": "Lumen Robotics",
+    "type": "JOINED",
+    "description": "Priya Raman joined Lumen Robotics as head of perception in 2024.",
+    "supporting_text": "Priya Raman joined Lumen Robotics as head of perception in 2024.",
+    "confidence": 0.99
+   },
+   {
+    "source": "Priya Raman",
+    "target": "DepthSense camera",
+    "type": "LEADS_GROUP_BUILDING",
+    "description": "Priya Raman's group builds the DepthSense camera.",
+    "supporting_text": "Her group builds the DepthSense camera",
+    "confidence": 0.9
+   },
+   {
+    "source": "DepthSense camera",
+    "target": "Porter arm",
+    "type": "USED_ON",
+    "description": "The DepthSense camera is used on the Porter arm.",
+    "supporting_text": "the DepthSense camera used on the Porter arm",
+    "confidence": 0.97
+   },
+   {
+    "source": "Virtus Optics",
+    "target": "DepthSense camera",
+    "type": "MANUFACTURES",
+    "description": "Virtus Optics manufactures DepthSense.",
+    "supporting_text": "DepthSense is manufactured by Virtus Optics",
+    "confidence": 0.98
+   },
+   {
+    "source": "Virtus Optics",
+    "target": "Tartu",
+    "type": "LOCATED_IN",
+    "description": "Virtus Optics manufactures DepthSense in Tartu.",
+    "supporting_text": "DepthSense is manufactured by Virtus Optics in Tartu.",
+    "confidence": 0.8
+   }
+  ]
+ },
+ "11_repair.txt": {
+  "entities": [
+   {
+    "name": "Liisa Tamm",
+    "type": "person",
+    "description": "Person who asked for the foundations to be studied.",
+    "confidence": 0.99
+   },
+   {
+    "name": "Northgate Institute",
+    "type": "organization",
+    "description": "Institute asked to study the cracked foundations.",
+    "confidence": 0.99
+   },
+   {
+    "name": "cracked foundations",
+    "type": "concept",
+    "description": "Subject of the requested study.",
+    "confidence": 0.85
+   },
+   {
+    "name": "study",
+    "type": "process",
+    "description": "Study led by Marek Soo that blamed ice loading during the winter.",
+    "confidence": 0.85
+   },
+   {
+    "name": "Marek Soo",
+    "type": "person",
+    "description": "Leader of the study.",
+    "confidence": 0.99
+   },
+   {
+    "name": "ice loading",
+    "type": "concept",
+    "description": "Cause that the study blamed, during the winter.",
+    "confidence": 0.92
+   },
+   {
+    "name": "Baltic Science Fund",
+    "type": "organization",
+    "description": "Funder that paid for half of the study.",
+    "confidence": 0.99
+   }
+  ],
+  "relationships": [
+   {
+    "source": "Liisa Tamm",
+    "target": "Northgate Institute",
+    "type": "REQUESTED_STUDY_FROM",
+    "description": "Liisa Tamm asked the Northgate Institute to carry out a study.",
+    "supporting_text": "Liisa Tamm asked the Northgate Institute to study the cracked foundations.",
+    "confidence": 0.98
+   },
+   {
+    "source": "Northgate Institute",
+    "target": "cracked foundations",
+    "type": "ASKED_TO_STUDY",
+    "description": "The Northgate Institute was asked to study the cracked foundations.",
+    "supporting_text": "asked the Northgate Institute to study the cracked foundations",
+    "confidence": 0.95
+   },
+   {
+    "source": "Marek Soo",
+    "target": "study",
+    "type": "LED",
+    "description": "Marek Soo led the study.",
+    "supporting_text": "The study, led by Marek Soo,",
+    "confidence": 0.99
+   },
+   {
+    "source": "study",
+    "target": "ice loading",
+    "type": "BLAMED",
+    "description": "The study blamed ice loading during the winter.",
+    "supporting_text": "The study, led by Marek Soo, blamed ice loading during the winter.",
+    "confidence": 0.97
+   },
+   {
+    "source": "ice loading",
+    "target": "cracked foundations",
+    "type": "BLAMED_FOR",
+    "description": "According to the study, winter ice loading was to blame for the cracked foundations.",
+    "supporting_text": "blamed ice loading during the winter",
+    "confidence": 0.82
+   },
+   {
+    "source": "Baltic Science Fund",
+    "target": "study",
+    "type": "PARTLY_FUNDED",
+    "description": "The Baltic Science Fund paid for half of the study.",
+    "supporting_text": "The Baltic Science Fund paid for half of the study.",
+    "confidence": 0.98
+   }
+  ]
+ },
+ "09_wind.txt": {
+  "entities": [
+   {
+    "name": "Skerry Wind Cooperative",
+    "type": "organization",
+    "description": "Cooperative that operates eighteen turbines off the coast of Saaremaa.",
+    "confidence": 0.99
+   },
+   {
+    "name": "turbines",
+    "type": "technology",
+    "description": "Eighteen turbines operated by the cooperative.",
+    "confidence": 0.85
+   },
+   {
+    "name": "Saaremaa",
+    "type": "location",
+    "description": "Place off whose coast the turbines are.",
+    "confidence": 0.98
+   },
+   {
+    "name": "Liisa Tamm",
+    "type": "person",
+    "description": "Chair of the cooperative.",
+    "confidence": 0.99
+   },
+   {
+    "name": "Marlin Offshore Systems",
+    "type": "organization",
+    "description": "Company hired to inspect the turbine foundations.",
+    "confidence": 0.99
+   },
+   {
+    "name": "turbine foundations",
+    "type": "concept",
+    "description": "Foundations of the turbines, to be inspected.",
+    "confidence": 0.85
+   }
+  ],
+  "relationships": [
+   {
+    "source": "Skerry Wind Cooperative",
+    "target": "turbines",
+    "type": "OPERATES",
+    "description": "The cooperative operates eighteen turbines.",
+    "supporting_text": "The Skerry Wind Cooperative operates eighteen turbines",
+    "confidence": 0.98
+   },
+   {
+    "source": "turbines",
+    "target": "Saaremaa",
+    "type": "LOCATED_OFF",
+    "description": "The turbines are off the coast of Saaremaa.",
+    "supporting_text": "eighteen turbines off the coast of Saaremaa",
+    "confidence": 0.95
+   },
+   {
+    "source": "Liisa Tamm",
+    "target": "Skerry Wind Cooperative",
+    "type": "CHAIRS",
+    "description": "Liisa Tamm is the chair of the cooperative.",
+    "supporting_text": "Its chair is Liisa Tamm.",
+    "confidence": 0.99
+   },
+   {
+    "source": "Skerry Wind Cooperative",
+    "target": "Marlin Offshore Systems",
+    "type": "HIRED",
+    "description": "The cooperative hired Marlin Offshore Systems.",
+    "supporting_text": "The cooperative hired Marlin Offshore Systems",
+    "confidence": 0.99
+   },
+   {
+    "source": "Marlin Offshore Systems",
+    "target": "turbine foundations",
+    "type": "HIRED_TO_INSPECT",
+    "description": "Marlin Offshore Systems was hired to inspect the turbine foundations.",
+    "supporting_text": "hired Marlin Offshore Systems to inspect the turbine foundations",
+    "confidence": 0.97
+   }
+  ]
+ },
+ "05_supplier.txt": {
+  "entities": [
+   {
+    "name": "Virtus Optics",
+    "type": "organization",
+    "description": "Small lens maker based in Tartu.",
+    "confidence": 0.99
+   },
+   {
+    "name": "Tartu",
+    "type": "location",
+    "description": "City where Virtus Optics is based.",
+    "confidence": 0.99
+   },
+   {
+    "name": "Henrik Oja",
+    "type": "person",
+    "description": "Managing director of Virtus Optics who studied optics.",
+    "confidence": 0.99
+   },
+   {
+    "name": "Marlin Offshore Systems",
+    "type": "organization",
+    "description": "Customer to which Virtus Optics supplies sensors.",
+    "confidence": 0.99
+   },
+   {
+    "name": "University of Tartu",
+    "type": "organization",
+    "description": "University where Oja studied optics.",
+    "confidence": 0.99
+   },
+   {
+    "name": "optics",
+    "type": "concept",
+    "description": "Field that Oja studied.",
+    "confidence": 0.85
+   }
+  ],
+  "relationships": [
+   {
+    "source": "Virtus Optics",
+    "target": "Tartu",
+    "type": "BASED_IN",
+    "description": "Virtus Optics is based in Tartu.",
+    "supporting_text": "Virtus Optics is a small lens maker based in Tartu.",
+    "confidence": 0.99
+   },
+   {
+    "source": "Henrik Oja",
+    "target": "Virtus Optics",
+    "type": "MANAGING_DIRECTOR_OF",
+    "description": "Henrik Oja is the managing director of Virtus Optics.",
+    "supporting_text": "Its managing director is Henrik Oja.",
+    "confidence": 0.99
+   },
+   {
+    "source": "Virtus Optics",
+    "target": "Marlin Offshore Systems",
+    "type": "SUPPLIES",
+    "description": "Virtus Optics supplies sensors to Marlin Offshore Systems.",
+    "supporting_text": "The company also supplies sensors to Marlin Offshore Systems.",
+    "confidence": 0.98
+   },
+   {
+    "source": "Henrik Oja",
+    "target": "University of Tartu",
+    "type": "STUDIED_AT",
+    "description": "Oja studied at the University of Tartu.",
+    "supporting_text": "Oja studied optics at the University of Tartu.",
+    "confidence": 0.98
+   },
+   {
+    "source": "Henrik Oja",
+    "target": "optics",
+    "type": "STUDIED",
+    "description": "Oja studied optics.",
+    "supporting_text": "Oja studied optics",
+    "confidence": 0.95
+   }
+  ]
+ },
+ "10_inspection.txt": {
+  "entities": [
+   {
+    "name": "Marlin Offshore Systems",
+    "type": "organization",
+    "description": "Company that inspects foundations with an underwater drone.",
+    "confidence": 0.99
+   },
+   {
+    "name": "Ray",
+    "type": "product",
+    "description": "Underwater drone used to inspect foundations.",
+    "confidence": 0.98
+   },
+   {
+    "name": "foundations",
+    "type": "concept",
+    "description": "Structures inspected by Marlin Offshore Systems, two of which had reported cracks.",
+    "confidence": 0.8
+   },
+   {
+    "name": "Virtus Optics",
+    "type": "organization",
+    "description": "Source of the sensors that Ray carries.",
+    "confidence": 0.98
+   },
+   {
+    "name": "Oskar Berg",
+    "type": "person",
+    "description": "Chief engineer at Marlin who reported cracks.",
+    "confidence": 0.99
+   },
+   {
+    "name": "cracks",
+    "type": "concept",
+    "description": "Damage reported in two foundations.",
+    "confidence": 0.85
+   }
+  ],
+  "relationships": [
+   {
+    "source": "Marlin Offshore Systems",
+    "target": "Ray",
+    "type": "USES",
+    "description": "Marlin Offshore Systems inspects foundations with the drone Ray.",
+    "supporting_text": "Marlin Offshore Systems inspects foundations with an underwater drone called Ray.",
+    "confidence": 0.98
+   },
+   {
+    "source": "Marlin Offshore Systems",
+    "target": "foundations",
+    "type": "INSPECTS",
+    "description": "Marlin Offshore Systems inspects foundations.",
+    "supporting_text": "Marlin Offshore Systems inspects foundations",
+    "confidence": 0.97
+   },
+   {
+    "source": "Ray",
+    "target": "Virtus Optics",
+    "type": "CARRIES_SENSORS_FROM",
+    "description": "Ray carries sensors from Virtus Optics.",
+    "supporting_text": "Ray carries sensors from Virtus Optics.",
+    "confidence": 0.98
+   },
+   {
+    "source": "Oskar Berg",
+    "target": "Marlin Offshore Systems",
+    "type": "WORKS_FOR",
+    "description": "Oskar Berg is chief engineer at Marlin.",
+    "supporting_text": "Oskar Berg, chief engineer at Marlin,",
+    "confidence": 0.98
+   },
+   {
+    "source": "Oskar Berg",
+    "target": "cracks",
+    "type": "REPORTED",
+    "description": "Oskar Berg reported cracks in two foundations.",
+    "supporting_text": "Oskar Berg, chief engineer at Marlin, reported cracks in two foundations.",
+    "confidence": 0.97
+   },
+   {
+    "source": "cracks",
+    "target": "foundations",
+    "type": "FOUND_IN",
+    "description": "The reported cracks are in two foundations.",
+    "supporting_text": "cracks in two foundations",
+    "confidence": 0.95
+   }
+  ]
+ },
+ "02_partnership.txt": {
+  "entities": [
+   {
+    "name": "Baltic Freight Group",
+    "type": "organization",
+    "description": "Logistics firm that signed a supply agreement with Lumen Robotics.",
+    "confidence": 0.99
+   },
+   {
+    "name": "Lumen Robotics",
+    "type": "organization",
+    "description": "Counterparty to the supply agreement.",
+    "confidence": 0.99
+   },
+   {
+    "name": "supply agreement",
+    "type": "event",
+    "description": "Agreement signed last spring between Baltic Freight Group and Lumen Robotics.",
+    "confidence": 0.85
+   },
+   {
+    "name": "Porter arm",
+    "type": "product",
+    "description": "Robot to be installed at the Klaipeda hub.",
+    "confidence": 0.97
+   },
+   {
+    "name": "Klaipeda hub",
+    "type": "location",
+    "description": "Hub of the logistics firm that handles cold-chain cargo.",
+    "confidence": 0.97
+   },
+   {
+    "name": "Jonas Petrauskas",
+    "type": "person",
+    "description": "Operations director at Baltic Freight Group who championed the deal.",
+    "confidence": 0.99
+   },
+   {
+    "name": "cold-chain cargo",
+    "type": "concept",
+    "description": "Cargo handled at the hub, which the robots must tolerate.",
+    "confidence": 0.85
+   }
+  ],
+  "relationships": [
+   {
+    "source": "Baltic Freight Group",
+    "target": "Lumen Robotics",
+    "type": "SIGNED_SUPPLY_AGREEMENT_WITH",
+    "description": "Baltic Freight Group signed a supply agreement with Lumen Robotics last spring.",
+    "supporting_text": "Baltic Freight Group signed a supply agreement with Lumen Robotics last spring.",
+    "confidence": 0.99
+   },
+   {
+    "source": "Baltic Freight Group",
+    "target": "Porter arm",
+    "type": "WILL_INSTALL",
+    "description": "The logistics firm will install the Porter arm.",
+    "supporting_text": "The logistics firm will install the Porter arm at its Klaipeda hub.",
+    "confidence": 0.95
+   },
+   {
+    "source": "Porter arm",
+    "target": "Klaipeda hub",
+    "type": "TO_BE_INSTALLED_AT",
+    "description": "The Porter arm will be installed at the Klaipeda hub.",
+    "supporting_text": "install the Porter arm at its Klaipeda hub",
+    "confidence": 0.95
+   },
+   {
+    "source": "Baltic Freight Group",
+    "target": "Klaipeda hub",
+    "type": "OPERATES",
+    "description": "The Klaipeda hub belongs to the logistics firm.",
+    "supporting_text": "The logistics firm will install the Porter arm at its Klaipeda hub.",
+    "confidence": 0.9
+   },
+   {
+    "source": "Jonas Petrauskas",
+    "target": "Baltic Freight Group",
+    "type": "WORKS_FOR",
+    "description": "Jonas Petrauskas is operations director at Baltic Freight Group.",
+    "supporting_text": "Jonas Petrauskas, operations director at Baltic Freight Group,",
+    "confidence": 0.99
+   },
+   {
+    "source": "Jonas Petrauskas",
+    "target": "supply agreement",
+    "type": "CHAMPIONED",
+    "description": "Jonas Petrauskas championed the deal.",
+    "supporting_text": "Jonas Petrauskas, operations director at Baltic Freight Group, championed the deal.",
+    "confidence": 0.95
+   },
+   {
+    "source": "Klaipeda hub",
+    "target": "cold-chain cargo",
+    "type": "HANDLES",
+    "description": "The hub handles cold-chain cargo.",
+    "supporting_text": "The hub handles cold-chain cargo",
+    "confidence": 0.95
+   },
+   {
+    "source": "Porter arm",
+    "target": "cold-chain cargo",
+    "type": "MUST_TOLERATE",
+    "description": "The robots must tolerate the cold-chain cargo handled at the hub.",
+    "supporting_text": "cold-chain cargo, which the robots must tolerate",
+    "confidence": 0.7
+   }
+  ]
+ },
+ "01_company.txt": {
+  "entities": [
+   {
+    "name": "Lumen Robotics",
+    "type": "organization",
+    "description": "Company founded in Tallinn that builds warehouse robots.",
+    "confidence": 0.99
+   },
+   {
+    "name": "Mara Velling",
+    "type": "person",
+    "description": "Co-founder and chief executive.",
+    "confidence": 0.99
+   },
+   {
+    "name": "Teodor Kask",
+    "type": "person",
+    "description": "Co-founder who leads engineering.",
+    "confidence": 0.99
+   },
+   {
+    "name": "Tallinn",
+    "type": "location",
+    "description": "City where Lumen Robotics was founded.",
+    "confidence": 0.99
+   },
+   {
+    "name": "warehouse robots",
+    "type": "product",
+    "description": "Kind of robot the company builds.",
+    "confidence": 0.85
+   },
+   {
+    "name": "Porter arm",
+    "type": "product",
+    "description": "The company's first product, which sorts parcels.",
+    "confidence": 0.98
+   },
+   {
+    "name": "OpenGrip control software",
+    "type": "technology",
+    "description": "Control software the Porter arm uses to sort parcels.",
+    "confidence": 0.97
+   },
+   {
+    "name": "Riga",
+    "type": "location",
+    "description": "City of the second office opened in 2023.",
+    "confidence": 0.99
+   }
+  ],
+  "relationships": [
+   {
+    "source": "Mara Velling",
+    "target": "Lumen Robotics",
+    "type": "FOUNDED",
+    "description": "Mara Velling co-founded Lumen Robotics.",
+    "supporting_text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask.",
+    "confidence": 0.99
+   },
+   {
+    "source": "Teodor Kask",
+    "target": "Lumen Robotics",
+    "type": "FOUNDED",
+    "description": "Teodor Kask co-founded Lumen Robotics.",
+    "supporting_text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask.",
+    "confidence": 0.99
+   },
+   {
+    "source": "Lumen Robotics",
+    "target": "Tallinn",
+    "type": "FOUNDED_IN",
+    "description": "Lumen Robotics was founded in Tallinn.",
+    "supporting_text": "Lumen Robotics was founded in Tallinn",
+    "confidence": 0.99
+   },
+   {
+    "source": "Lumen Robotics",
+    "target": "warehouse robots",
+    "type": "BUILDS",
+    "description": "The company builds warehouse robots.",
+    "supporting_text": "The company builds warehouse robots.",
+    "confidence": 0.97
+   },
+   {
+    "source": "Lumen Robotics",
+    "target": "Porter arm",
+    "type": "MAKES",
+    "description": "The Porter arm is the company's first product.",
+    "supporting_text": "Its first product, the Porter arm,",
+    "confidence": 0.98
+   },
+   {
+    "source": "Porter arm",
+    "target": "OpenGrip control software",
+    "type": "USES",
+    "description": "The Porter arm sorts parcels using the OpenGrip control software.",
+    "supporting_text": "the Porter arm, sorts parcels using the OpenGrip control software",
+    "confidence": 0.98
+   },
+   {
+    "source": "Lumen Robotics",
+    "target": "Riga",
+    "type": "HAS_OFFICE_IN",
+    "description": "Lumen Robotics opened a second office in Riga in 2023.",
+    "supporting_text": "In 2023 Lumen Robotics opened a second office in Riga.",
+    "confidence": 0.98
+   },
+   {
+    "source": "Mara Velling",
+    "target": "Lumen Robotics",
+    "type": "CHIEF_EXECUTIVE_OF",
+    "description": "Velling serves as chief executive.",
+    "supporting_text": "Velling serves as chief executive",
+    "confidence": 0.97
+   },
+   {
+    "source": "Teodor Kask",
+    "target": "Lumen Robotics",
+    "type": "LEADS_ENGINEERING_AT",
+    "description": "Kask leads engineering at the company.",
+    "supporting_text": "Kask leads engineering",
+    "confidence": 0.96
+   }
+  ]
+ },
+ "07_fix.txt": {
+  "entities": [
+   {
+    "name": "Priya Raman",
+    "type": "person",
+    "description": "Proposer of a heated housing for the DepthSense camera.",
+    "confidence": 0.99
+   },
+   {
+    "name": "heated housing",
+    "type": "technology",
+    "description": "Housing proposed for the DepthSense camera.",
+    "confidence": 0.9
+   },
+   {
+    "name": "DepthSense camera",
+    "type": "product",
+    "description": "Camera that the heated housing was proposed for.",
+    "confidence": 0.98
+   },
+   {
+    "name": "Virtus Optics",
+    "type": "organization",
+    "description": "Company that shipped the first heated units.",
+    "confidence": 0.99
+   },
+   {
+    "name": "heated units",
+    "type": "product",
+    "description": "Units first shipped in May.",
+    "confidence": 0.8
+   },
+   {
+    "name": "OpenGrip version 5",
+    "type": "technology",
+    "description": "Version that added a frost warning.",
+    "confidence": 0.95
+   },
+   {
+    "name": "frost warning",
+    "type": "technology",
+    "description": "Warning that pauses the arm.",
+    "confidence": 0.9
+   },
+   {
+    "name": "arm",
+    "type": "product",
+    "description": "Arm that the frost warning pauses.",
+    "confidence": 0.8
+   }
+  ],
+  "relationships": [
+   {
+    "source": "Priya Raman",
+    "target": "heated housing",
+    "type": "PROPOSED",
+    "description": "Priya Raman proposed a heated housing.",
+    "supporting_text": "Priya Raman proposed a heated housing",
+    "confidence": 0.99
+   },
+   {
+    "source": "heated housing",
+    "target": "DepthSense camera",
+    "type": "DESIGNED_FOR",
+    "description": "The heated housing is for the DepthSense camera.",
+    "supporting_text": "a heated housing for the DepthSense camera",
+    "confidence": 0.96
+   },
+   {
+    "source": "Virtus Optics",
+    "target": "heated units",
+    "type": "SHIPPED",
+    "description": "Virtus Optics shipped the first heated units in May.",
+    "supporting_text": "Virtus Optics shipped the first heated units in May.",
+    "confidence": 0.98
+   },
+   {
+    "source": "OpenGrip version 5",
+    "target": "frost warning",
+    "type": "ADDED",
+    "description": "OpenGrip version 5 added a frost warning.",
+    "supporting_text": "OpenGrip version 5 added a frost warning",
+    "confidence": 0.98
+   },
+   {
+    "source": "frost warning",
+    "target": "arm",
+    "type": "PAUSES",
+    "description": "The frost warning pauses the arm.",
+    "supporting_text": "a frost warning that pauses the arm",
+    "confidence": 0.97
+   }
+  ]
+ },
+ "03_research.txt": {
+  "entities": [
+   {
+    "name": "Dr. Ines Halloran",
+    "type": "person",
+    "description": "Researcher at the Northgate Institute who studies grasp planning.",
+    "confidence": 0.99
+   },
+   {
+    "name": "Northgate Institute",
+    "type": "organization",
+    "description": "Halloran's institute, partly funded by the Baltic Science Fund.",
+    "confidence": 0.99
+   },
+   {
+    "name": "grasp planning",
+    "type": "concept",
+    "description": "Halloran's field of study.",
+    "confidence": 0.92
+   },
+   {
+    "name": "SoftTouch method",
+    "type": "technology",
+    "description": "Technique for handling fragile objects, published by Halloran's team.",
+    "confidence": 0.98
+   },
+   {
+    "name": "fragile objects",
+    "type": "concept",
+    "description": "Objects the SoftTouch method is for handling.",
+    "confidence": 0.75
+   },
+   {
+    "name": "OpenGrip",
+    "type": "technology",
+    "description": "Adopted SoftTouch in version 4.",
+    "confidence": 0.93
+   },
+   {
+    "name": "Baltic Science Fund",
+    "type": "organization",
+    "description": "Partial funder of the institute.",
+    "confidence": 0.99
+   },
+   {
+    "name": "Teodor Kask",
+    "type": "person",
+    "description": "Advised by Halloran during his doctorate.",
+    "confidence": 0.99
+   }
+  ],
+  "relationships": [
+   {
+    "source": "Dr. Ines Halloran",
+    "target": "Northgate Institute",
+    "type": "AFFILIATED_WITH",
+    "description": "Dr. Ines Halloran is of the Northgate Institute.",
+    "supporting_text": "Dr. Ines Halloran of the Northgate Institute",
+    "confidence": 0.98
+   },
+   {
+    "source": "Dr. Ines Halloran",
+    "target": "grasp planning",
+    "type": "STUDIES",
+    "description": "Halloran studies grasp planning.",
+    "supporting_text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning.",
+    "confidence": 0.98
+   },
+   {
+    "source": "Dr. Ines Halloran",
+    "target": "SoftTouch method",
+    "type": "TEAM_PUBLISHED",
+    "description": "Halloran's team published the SoftTouch method.",
+    "supporting_text": "Her team published the SoftTouch method",
+    "confidence": 0.94
+   },
+   {
+    "source": "SoftTouch method",
+    "target": "fragile objects",
+    "type": "USED_FOR_HANDLING",
+    "description": "SoftTouch is a technique for handling fragile objects.",
+    "supporting_text": "the SoftTouch method, a technique for handling fragile objects",
+    "confidence": 0.9
+   },
+   {
+    "source": "OpenGrip",
+    "target": "SoftTouch method",
+    "type": "ADOPTED",
+    "description": "OpenGrip adopted SoftTouch in version 4.",
+    "supporting_text": "OpenGrip adopted SoftTouch in version 4.",
+    "confidence": 0.98
+   },
+   {
+    "source": "Baltic Science Fund",
+    "target": "Northgate Institute",
+    "type": "PARTLY_FUNDS",
+    "description": "The institute is funded partly by the Baltic Science Fund.",
+    "supporting_text": "The institute is funded partly by the Baltic Science Fund.",
+    "confidence": 0.98
+   },
+   {
+    "source": "Dr. Ines Halloran",
+    "target": "Teodor Kask",
+    "type": "ADVISED",
+    "description": "Halloran advised Teodor Kask during his doctorate.",
+    "supporting_text": "Halloran previously advised Teodor Kask during his doctorate.",
+    "confidence": 0.99
+   }
+  ]
+ },
+ "06_incident.txt": {
+  "entities": [
+   {
+    "name": "Porter arm",
+    "type": "product",
+    "description": "Arm at the Klaipeda hub that dropped a crate of vaccines in March.",
+    "confidence": 0.98
+   },
+   {
+    "name": "Klaipeda hub",
+    "type": "location",
+    "description": "Hub where the incident happened.",
+    "confidence": 0.97
+   },
+   {
+    "name": "crate of vaccines",
+    "type": "product",
+    "description": "Cargo that the Porter arm dropped.",
+    "confidence": 0.8
+   },
+   {
+    "name": "investigation",
+    "type": "process",
+    "description": "Inquiry by Jonas Petrauskas that found frost had distorted depth readings.",
+    "confidence": 0.85
+   },
+   {
+    "name": "Jonas Petrauskas",
+    "type": "person",
+    "description": "Person who carried out the investigation.",
+    "confidence": 0.99
+   },
+   {
+    "name": "frost",
+    "type": "concept",
+    "description": "Frost on the lens that distorted depth readings.",
+    "confidence": 0.9
+   },
+   {
+    "name": "DepthSense lens",
+    "type": "product",
+    "description": "Lens that had frost on it.",
+    "confidence": 0.93
+   },
+   {
+    "name": "depth readings",
+    "type": "concept",
+    "description": "Measurements distorted by the frost.",
+    "confidence": 0.85
+   },
+   {
+    "name": "Baltic Freight Group",
+    "type": "organization",
+    "description": "Organization that asked for a heated lens housing.",
+    "confidence": 0.99
+   },
+   {
+    "name": "heated lens housing",
+    "type": "technology",
+    "description": "Housing that Baltic Freight Group asked for.",
+    "confidence": 0.93
+   }
+  ],
+  "relationships": [
+   {
+    "source": "Porter arm",
+    "target": "Klaipeda hub",
+    "type": "LOCATED_AT",
+    "description": "The Porter arm was at the Klaipeda hub.",
+    "supporting_text": "a Porter arm at the Klaipeda hub",
+    "confidence": 0.97
+   },
+   {
+    "source": "Porter arm",
+    "target": "crate of vaccines",
+    "type": "DROPPED",
+    "description": "The Porter arm dropped a crate of vaccines in March.",
+    "supporting_text": "In March a Porter arm at the Klaipeda hub dropped a crate of vaccines.",
+    "confidence": 0.99
+   },
+   {
+    "source": "Jonas Petrauskas",
+    "target": "investigation",
+    "type": "CONDUCTED",
+    "description": "The investigation was by Jonas Petrauskas.",
+    "supporting_text": "An investigation by Jonas Petrauskas",
+    "confidence": 0.98
+   },
+   {
+    "source": "investigation",
+    "target": "frost",
+    "type": "IDENTIFIED",
+    "description": "The investigation found that frost on the lens had distorted depth readings.",
+    "supporting_text": "An investigation by Jonas Petrauskas found that frost on the DepthSense lens had distorted depth readings.",
+    "confidence": 0.92
+   },
+   {
+    "source": "frost",
+    "target": "DepthSense lens",
+    "type": "FORMED_ON",
+    "description": "There was frost on the DepthSense lens.",
+    "supporting_text": "frost on the DepthSense lens",
+    "confidence": 0.93
+   },
+   {
+    "source": "frost",
+    "target": "depth readings",
+    "type": "DISTORTED",
+    "description": "Frost on the lens had distorted depth readings.",
+    "supporting_text": "frost on the DepthSense lens had distorted depth readings",
+    "confidence": 0.96
+   },
+   {
+    "source": "Baltic Freight Group",
+    "target": "heated lens housing",
+    "type": "REQUESTED",
+    "description": "Baltic Freight Group asked for a heated lens housing.",
+    "supporting_text": "Baltic Freight Group asked for a heated lens housing.",
+    "confidence": 0.99
+   }
+  ]
+ }
+}

@@ -102,7 +102,7 @@ def _mean(values: Iterable[float]) -> float:
     return round(statistics.fmean(values), 3) if values else 0.0
 
 
-def _evaluate(
+def evaluate(
     corpus: dict[str, Any],
     questions: list[dict[str, Any]],
     client: LLMClient,
@@ -310,8 +310,8 @@ def run() -> dict[str, Any]:
         "documents": len(corpus),
         "questions": {kind: types.count(kind) for kind in dict.fromkeys(types)},
         "extraction": extraction_scores(corpus),
-        "rule_graph": _evaluate(corpus, questions, RuleExtractor()),
-        "hand_graph": _evaluate(corpus, questions, GoldExtractor(corpus)),
+        "rule_graph": evaluate(corpus, questions, RuleExtractor()),
+        "hand_graph": evaluate(corpus, questions, GoldExtractor(corpus)),
     }
 
 
@@ -428,7 +428,7 @@ def run_live(settings: Settings) -> dict[str, Any]:
     corpus = json.loads((HERE / "corpus.json").read_text(encoding="utf-8"))
     questions = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))
     client = build_extraction_client(settings)
-    part = _evaluate(corpus, questions, client, live=settings)
+    part = evaluate(corpus, questions, client, live=settings)
     part.pop("drawing")
     for system in part["systems"].values():
         system.pop("rankings")
