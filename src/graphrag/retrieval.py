@@ -70,6 +70,19 @@ class Index:
     store: VectorStore
     embedder: Embedder | None
     _graph: nx.Graph | None = None
+    _order: dict[str, str] | None = None
+
+    def order(self, chunk_id: str) -> str:
+        """Breaks score ties by place in the corpus: chunk ids are random, so they cannot."""
+        if self._order is None:
+            self._order = {
+                r["id"]: f"{r['source_name']}|{r['ordinal']:08}"
+                for r in self.conn.execute(
+                    "SELECT c.id, d.source_name, c.ordinal FROM chunks c"
+                    " JOIN documents d ON d.id = c.document_id"
+                )
+            }
+        return self._order.get(chunk_id, chunk_id)
 
     @property
     def graph(self) -> nx.Graph:
@@ -84,8 +97,11 @@ class Index:
         return self.store.search(kind, self.embedder.model, query, k)
 
 
-def _ranked(scores: dict[str, float], k: int) -> list[tuple[str, float]]:
-    return sorted(scores.items(), key=lambda item: (-item[1], item[0]))[:k]
+def _ranked(
+    scores: dict[str, float], k: int, tie: Callable[[str], str] = str
+) -> list[tuple[str, float]]:
+    # Rounded, so that float noise from summing in a different order is still a tie.
+    return sorted(scores.items(), key=lambda item: (-round(item[1], 9), tie(item[0])))[:k]
 
 
 def match_entities(index: Index, question: str, limit: int = 8) -> list[str]:
@@ -138,7 +154,7 @@ def vector_search(index: Index, question: str, k: int, depth: int = 0) -> Result
 def entity_search(index: Index, question: str, k: int, depth: int = 0) -> Result:
     matched = match_entities(index, question)
     chunks = _chunks_of_entities(index, {entity: 1.0 for entity in matched})
-    return Result(chunks=_ranked(chunks, k), entities=matched)
+    return Result(chunks=_ranked(chunks, k, index.order), entities=matched)
 
 
 def relationship_search(index: Index, question: str, k: int, depth: int = 0) -> Result:
@@ -153,7 +169,7 @@ def relationship_search(index: Index, question: str, k: int, depth: int = 0) -> 
             weights[relationship_id] += score
     top = dict(_ranked(dict(weights), max(k, 10)))
     return Result(
-        chunks=_ranked(_chunks_of_relationships(index, top), k),
+        chunks=_ranked(_chunks_of_relationships(index, top), k, index.order),
         entities=sorted(matched),
         relationships=list(top),
     )
@@ -179,7 +195,7 @@ def _from_entity_scores(index: Index, scores: dict[str, float], k: int) -> Resul
         chunks[chunk_id] += score
     used = _ranked(weights, 25)
     return Result(
-        chunks=_ranked(dict(chunks), k),
+        chunks=_ranked(dict(chunks), k, index.order),
         entities=[entity for entity, _ in _ranked(scores, 25)],
         relationships=[relationship for relationship, _ in used],
     )
@@ -220,7 +236,7 @@ def community_search(index: Index, question: str, k: int, depth: int = 0) -> Res
         ):
             weights[row["entity_id"]] = max(weights[row["entity_id"]], score)
     return Result(
-        chunks=_ranked(_chunks_of_entities(index, dict(weights)), k),
+        chunks=_ranked(_chunks_of_entities(index, dict(weights)), k, index.order),
         entities=[entity for entity, _ in _ranked(dict(weights), 25)],
         communities=[community_id for community_id, _ in found],
     )
@@ -249,6 +265,7 @@ def fuse(
     *,
     method: str = "rrf",
     rrf_k: int = 60,
+    tie: Callable[[str], str] = str,
 ) -> list[tuple[str, float]]:
     """Weighted Reciprocal Rank Fusion (D8), or a weighted sum of min-max scores to compare."""
     scores: defaultdict[str, float] = defaultdict(float)
@@ -262,7 +279,7 @@ def fuse(
             for chunk_id, score in result.chunks:
                 scaled = (score - low) / (high - low) if high > low else 1.0
                 scores[chunk_id] += weight * scaled
-    return sorted(scores.items(), key=lambda item: (-item[1], item[0]))
+    return _ranked(dict(scores), len(scores), tie)
 
 
 def _diversify(index: Index, ranked: list[tuple[str, float]], k: int) -> list[tuple[str, float]]:
@@ -372,7 +389,8 @@ def retrieve(
         began = time.perf_counter()
         results[name] = RETRIEVERS[name](index, question, top_k * 2, depth)
         timings[name] = (time.perf_counter() - began) * 1000
-    fused = _diversify(index, fuse(results, plan.weights, method=fusion, rrf_k=rrf_k), top_k)
+    ranked = fuse(results, plan.weights, method=fusion, rrf_k=rrf_k, tie=index.order)
+    fused = _diversify(index, ranked, top_k)
     timings["total"] = (time.perf_counter() - started) * 1000
 
     def union(part: str) -> list[str]:

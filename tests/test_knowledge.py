@@ -15,6 +15,7 @@ from graphrag.__main__ import demo_settings, load_demo
 from graphrag.api.app import create_app
 from graphrag.config import Settings
 from graphrag.embeddings import HashingEmbedder
+from graphrag.eval.runner import SYSTEMS, metrics, run
 from graphrag.extraction.extractor import extract_document, extract_text
 from graphrag.extraction.rules import RuleExtractor
 from graphrag.generation import answer, collect_evidence
@@ -313,6 +314,25 @@ def test_the_demo_loads_the_sample_documents_once_and_serves_the_app(tmp_path: P
         assert client.get("/static/app.js").status_code == 200
         assert client.get("/api/graph/stats").json()["entities"] >= 30
         assert client.get("/api/graph/communities").json()["communities"]
+
+
+def test_the_evaluation_scores_every_strategy_and_repeats_exactly() -> None:
+    assert metrics(["a", "x", "b"], ["a", "b"])["recall@3"] == 1.0
+    assert metrics(["x", "a"], ["a"]) == {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 1 / np.log2(3),
+    }
+
+    first, second = run(), run()
+
+    for part in ("rule_graph", "hand_graph"):
+        assert set(first[part]["systems"]) == set(SYSTEMS)
+        for name, scores in first[part]["systems"].items():
+            assert 0 <= scores["recall@5"] <= 1, name
+            assert scores["recall@5"] == second[part]["systems"][name]["recall@5"], name
+    assert first["documents"] == 12 and sum(first["questions"].values()) == 35
 
 
 # --- rule extraction -------------------------------------------------------------------------
