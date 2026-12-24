@@ -1,0 +1,1350 @@
+{
+ "i01": {
+  "answer": "The Northgate Institute. The Porter arm is controlled by OpenGrip, which adopted the SoftTouch method published by Dr. Ines Halloran's team at that institute.",
+  "claims": [
+   {
+    "text": "The Porter arm sorts parcels using the OpenGrip control software.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "OpenGrip adopted the SoftTouch method in version 4.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "SoftTouch was published by the team of Dr. Ines Halloran of the Northgate Institute.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The method used by the Porter arm's control software therefore came from the Northgate Institute.",
+    "evidence_ids": [
+     "E2",
+     "E3"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "The chain runs from the Porter arm to OpenGrip, then to SoftTouch, then to Halloran's team. Halloran belongs to the Northgate Institute.",
+  "insufficient_evidence": false
+ },
+ "i02": {
+  "answer": "The evidence does not say what colour the Porter arm is painted.",
+  "claims": [],
+  "reasoning_summary": "The evidence covers the arm's incident, camera and planned installation, but never mentions its colour or paint.",
+  "insufficient_evidence": true
+ },
+ "i03": {
+  "answer": "Both co-founded Lumen Robotics. Velling is its chief executive, while Kask leads engineering, including a team of twelve engineers in Tallinn.",
+  "claims": [
+   {
+    "text": "Mara Velling and Teodor Kask founded Lumen Robotics in Tallinn.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Velling serves as chief executive, while Kask leads engineering.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Kask leads a team of twelve engineers in Tallinn.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Velling's role is company-wide executive leadership, whereas Kask's is specifically technical leadership.",
+    "evidence_ids": [
+     "E1",
+     "E3"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "The two share a founder role but hold different positions at the company. The engineering team detail adds to the description of Kask's role.",
+  "insufficient_evidence": false
+ },
+ "i04": {
+  "answer": "Halloran advised Kask during his doctorate. There is also an indirect link: her team's SoftTouch method was adopted by OpenGrip, the software that controls the Porter arm made by the company Kask co-founded.",
+  "claims": [
+   {
+    "text": "Ines Halloran previously advised Teodor Kask during his doctorate.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Halloran's team published the SoftTouch method, which OpenGrip adopted in version 4.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Kask co-founded Lumen Robotics and leads its engineering, and the company's Porter arm uses the OpenGrip control software.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Halloran's method is therefore used in the software behind a product of the company where Kask leads engineering.",
+    "evidence_ids": [
+     "E1",
+     "E2"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "The direct link is the doctoral advising relationship. A second, indirect link runs through SoftTouch, OpenGrip and the Porter arm.",
+  "insufficient_evidence": false
+ },
+ "i05": {
+  "answer": "Harbor Ventures is an investor in a company: it led a nine million euro round in Lumen Robotics, the money will pay for a new assembly line in Riga, and its Sofia Lindqvist joined the board. The Baltic Science Fund is a research funder: it supports research on machines that work in cold conditions and paid for half of a study on cracked foundations. The evidence gives no amount for the fund's payment and does not say how much Harbor Ventures itself put into the round.",
+  "claims": [
+   {
+    "text": "Harbor Ventures led a round in which Lumen Robotics raised nine million euros.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Sofia Lindqvist of Harbor Ventures joined the board.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The money from the round will pay for a new assembly line in Riga.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The Baltic Science Fund supports research on machines that work in cold conditions.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The Baltic Science Fund paid for half of the study of the cracked foundations.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Harbor Ventures funds a company's manufacturing expansion, while the Baltic Science Fund funds research.",
+    "evidence_ids": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "The evidence describes what each source paid for, which allows a comparison of purpose. It does not allow a full comparison of amounts or terms.",
+  "insufficient_evidence": false
+ },
+ "i06": {
+  "answer": "The study led by Marek Soo blamed ice loading during the winter for the cracked foundations.",
+  "claims": [
+   {
+    "text": "The study led by Marek Soo blamed ice loading during the winter.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "The evidence states the study's finding directly.",
+  "insufficient_evidence": false
+ },
+ "i07": {
+  "answer": "Lumen Robotics raised nine million euros in a round led by Harbor Ventures.",
+  "claims": [
+   {
+    "text": "Lumen Robotics raised nine million euros in a round led by Harbor Ventures.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "The funding document states the amount directly. No other evidence is needed.",
+  "insufficient_evidence": false
+ },
+ "i08": {
+  "answer": "The evidence does not say who advised him. It shows that Lumen Robotics makes the Porter arm and that Teodor Kask leads engineering there, but names no advisor.",
+  "claims": [
+   {
+    "text": "Lumen Robotics makes the Porter arm.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Teodor Kask leads engineering at Lumen Robotics.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "The evidence identifies the company and its engineering lead. Nothing in it mentions anyone advising him.",
+  "insufficient_evidence": true
+ },
+ "i09": {
+  "answer": "Virtus Optics is a small Tartu lens maker, run by managing director Henrik Oja, that acts as a supplier to other organisations. It manufactures the DepthSense camera from Lumen Robotics' perception group, used on the Porter arm, and shipped the first heated units in May. It also supplies sensors to Marlin Offshore Systems.",
+  "claims": [
+   {
+    "text": "Virtus Optics is a small lens maker based in Tartu, and its managing director is Henrik Oja.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Virtus Optics manufactures the DepthSense camera, which Priya Raman's group at Lumen Robotics builds and which is used on the Porter arm.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Virtus Optics shipped the first heated units in May, following Priya Raman's proposal of a heated housing for the DepthSense camera.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "inferred"
+   },
+   {
+    "text": "Virtus Optics also supplies sensors to Marlin Offshore Systems.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Virtus Optics therefore serves as a supplier to both Lumen Robotics and Marlin Offshore Systems.",
+    "evidence_ids": [
+     "E1",
+     "E3"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "The evidence shows Virtus Optics making the DepthSense camera and supplying sensors to a second company. The link between the heated units and Raman's proposal comes from reading the adjacent statements together.",
+  "insufficient_evidence": false
+ },
+ "i10": {
+  "answer": "The documents point to frost, ice loading and battery loss as the main problems for machines in cold conditions. They are named as research priorities, and the documents do not explain their effects further. Separately, robots at Baltic Freight Group's Klaipeda hub must tolerate cold-chain cargo.",
+  "claims": [
+   {
+    "text": "The director of the Baltic Science Fund, which supports research on machines that work in cold conditions, named frost, ice loading and battery loss as the three priorities for 2025.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Frost, ice loading and battery loss are therefore the main cold-related problems for machines that the documents identify.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "inferred"
+   },
+   {
+    "text": "The Klaipeda hub where the Porter arm will be installed handles cold-chain cargo, which the robots must tolerate.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "One document names three priorities for research on machines working in the cold, which reasonably indicates the main problems. Another mentions a cold-tolerance requirement but describes no specific problem.",
+  "insufficient_evidence": false
+ },
+ "i11": {
+  "answer": "Liisa Tamm asked the Northgate Institute, which is funded partly by the Baltic Science Fund. No other funders of the institute are named.",
+  "claims": [
+   {
+    "text": "Liisa Tamm asked the Northgate Institute to study the cracked foundations.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The Northgate Institute is funded partly by the Baltic Science Fund.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The institute Liisa Tamm asked for help is therefore partly funded by the Baltic Science Fund.",
+    "evidence_ids": [
+     "E1",
+     "E3"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "One source identifies the institute Tamm approached and another names a partial funder of that institute.",
+  "insufficient_evidence": false
+ },
+ "i12": {
+  "answer": "Harbor Ventures. Sofia Lindqvist of Harbor Ventures joined the board of Lumen Robotics, which has a supply agreement with Baltic Freight Group. The evidence does not give her title, so it does not itself call her a partner.",
+  "claims": [
+   {
+    "text": "Lumen Robotics is the company supplying Baltic Freight Group under a supply agreement.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "inferred"
+   },
+   {
+    "text": "Sofia Lindqvist of Harbor Ventures joined the board of Lumen Robotics.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Harbor Ventures is the investor with a person on the board of Baltic Freight Group's supplier.",
+    "evidence_ids": [
+     "E1",
+     "E3"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "The supply agreement identifies Lumen Robotics as the supplier, and the funding report places a Harbor Ventures person on its board.",
+  "insufficient_evidence": false
+ },
+ "i13": {
+  "answer": "The evidence does not say who runs Virtus Optics, the company that manufactures the DepthSense camera used on the Porter arm.",
+  "claims": [
+   {
+    "text": "The camera used on the Porter arm is the DepthSense camera.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "DepthSense is manufactured by Virtus Optics in Tartu.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "The evidence identifies Virtus Optics as the manufacturer but names nobody who runs it. The chief executive mentioned in the evidence belongs to Lumen Robotics, a different company.",
+  "insufficient_evidence": true
+ },
+ "i14": {
+  "answer": "The Skerry Wind Cooperative operates eighteen turbines.",
+  "claims": [
+   {
+    "text": "The Skerry Wind Cooperative operates eighteen turbines off the coast of Saaremaa.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "The evidence states the number of turbines directly. No combination of facts is needed.",
+  "insufficient_evidence": false
+ },
+ "i15": {
+  "answer": "Virtus Optics.",
+  "claims": [
+   {
+    "text": "The Skerry Wind Cooperative hired Marlin Offshore Systems to inspect the turbine foundations.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "DepthSense is manufactured by Virtus Optics in Tartu.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Virtus Optics, which the graph facts list as a supplier to Marlin Offshore Systems, is therefore the inspector's supplier that also makes the DepthSense camera.",
+    "evidence_ids": [
+     "E1",
+     "E2"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "E1 identifies the inspector and E2 identifies the camera's maker. The supply link between Virtus Optics and Marlin Offshore Systems comes from the graph facts only; none of the numbered evidence states it.",
+  "insufficient_evidence": false
+ },
+ "i16": {
+  "answer": "Liisa Tamm asked the Northgate Institute, which is funded partly by the Baltic Science Fund.",
+  "claims": [
+   {
+    "text": "Liisa Tamm asked the Northgate Institute to study the cracked foundations.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The Northgate Institute is funded partly by the Baltic Science Fund.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The institute Liisa Tamm asked for help is therefore partly funded by the Baltic Science Fund.",
+    "evidence_ids": [
+     "E1",
+     "E3"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "E1 identifies the institute Liisa Tamm approached as the Northgate Institute, and E3 states that the Baltic Science Fund partly funds it. No other funder of the institute is named.",
+  "insufficient_evidence": false
+ },
+ "i17": {
+  "answer": "The evidence does not say who won the football championship.",
+  "claims": [],
+  "reasoning_summary": "No evidence was provided for this question. It therefore cannot be answered without guessing.",
+  "insufficient_evidence": true
+ },
+ "i18": {
+  "answer": "The Baltic Science Fund partly funds the Northgate Institute. It also paid for half of the study of cracked foundations that Liisa Tamm asked the institute to carry out.",
+  "claims": [
+   {
+    "text": "The Northgate Institute is funded partly by the Baltic Science Fund.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The Baltic Science Fund paid for half of the study of the cracked foundations that Liisa Tamm asked the Northgate Institute to carry out.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "The relationship is one of funding, stated directly for the institute. It is reinforced by the fund's payment toward a study requested from the institute.",
+  "insufficient_evidence": false
+ },
+ "i19": {
+  "answer": "The evidence does not say. The Porter arm uses the OpenGrip control software, but no method or institute behind that software is mentioned.",
+  "claims": [
+   {
+    "text": "The Porter arm sorts parcels using the OpenGrip control software.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "The controlling software is named, but neither the evidence nor the graph facts describe a method it uses or any institute that developed one.",
+  "insufficient_evidence": true
+ },
+ "i20": {
+  "answer": "The evidence does not say. It shows that Baltic Freight Group has a supply agreement with Lumen Robotics, but nothing about that company's board, its investors or their partners.",
+  "claims": [
+   {
+    "text": "Baltic Freight Group signed a supply agreement with Lumen Robotics.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "The supplier can be identified as Lumen Robotics. No evidence mentions an investor, an investor's partner or a board seat.",
+  "insufficient_evidence": true
+ },
+ "i21": {
+  "answer": "The clearest cold-weather problem is ice loading during winter: a study blamed it for cracked foundations, and it is also one of the Baltic Science Fund's three priorities for 2025. The other two priorities are frost and battery loss. A requirement for robots to tolerate cold-chain cargo also appears, but it concerns cargo handling rather than weather.",
+  "claims": [
+   {
+    "text": "The study led by Marek Soo blamed ice loading during the winter for the cracked foundations.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The Baltic Science Fund's director, Anna Kivi, named frost, ice loading and battery loss as the three priorities for 2025.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "These three priorities can be read as cold-related problems, since the fund supports research on machines that work in cold conditions.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "inferred"
+   },
+   {
+    "text": "The Klaipeda hub handles cold-chain cargo that the robots must tolerate; this is a cold-tolerance requirement, not a reported weather problem.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "Ice loading is supported by both a damage finding and a research priority. Frost and battery loss appear only as priorities, with no specific damage described for them.",
+  "insufficient_evidence": false
+ },
+ "i22": {
+  "answer": "The evidence does not say who advised Teodor Kask, who leads engineering at Lumen Robotics, the maker of the Porter arm.",
+  "claims": [
+   {
+    "text": "The Porter arm is the first product of Lumen Robotics.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The person who leads engineering at Lumen Robotics is Teodor Kask.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "The engineer can be identified as Teodor Kask. Neither the evidence nor the graph facts mention anyone advising him.",
+  "insufficient_evidence": true
+ },
+ "i23": {
+  "answer": "The connection runs through the DepthSense camera. Priya Raman is head of perception at Lumen Robotics, her group builds DepthSense, and Virtus Optics manufactures it; she also proposed a heated housing for the camera, and Virtus Optics shipped the first heated units in May. The evidence does not say she works for or deals directly with Virtus Optics.",
+  "claims": [
+   {
+    "text": "Priya Raman joined Lumen Robotics as head of perception in 2024, and her group builds the DepthSense camera.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "DepthSense is manufactured by Virtus Optics in Tartu.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Priya Raman proposed a heated housing for the DepthSense camera.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The heated units Virtus Optics shipped in May followed from Raman's heated housing proposal.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "Raman and Virtus Optics are both tied to the DepthSense camera, one through design work and the other through manufacturing. No direct employment or personal relationship is stated.",
+  "insufficient_evidence": false
+ },
+ "i24": {
+  "answer": "Version 4 added the SoftTouch method, a technique for handling fragile objects. Version 5 added a frost warning that pauses the arm. The first concerns how delicate items are handled, while the second concerns responding to frost by stopping the arm.",
+  "claims": [
+   {
+    "text": "OpenGrip adopted SoftTouch in version 4; SoftTouch is a technique for handling fragile objects.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "OpenGrip version 5 added a frost warning that pauses the arm.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The version 4 addition concerns handling delicate items, whereas the version 5 addition is a response to frost that halts the arm.",
+    "evidence_ids": [
+     "E1",
+     "E2"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "Each version's addition is stated directly in one piece of evidence. The contrast between them combines the two.",
+  "insufficient_evidence": false
+ },
+ "i25": {
+  "answer": "The Baltic Science Fund is based in Riga.",
+  "claims": [
+   {
+    "text": "The Baltic Science Fund is based in Riga.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "The evidence states the fund's base directly.",
+  "insufficient_evidence": false
+ },
+ "i26": {
+  "answer": "Harbor Ventures is an investor: it led a round in which Lumen Robotics raised nine million euros for a new assembly line in Riga, and its Sofia Lindqvist joined the board. The Baltic Science Fund, based in Riga, is a research funder for work on machines in cold conditions, and it paid for half of a study into cracked foundations. So one backs a company's expansion and the other backs research; no amount is given for the Fund's contribution.",
+  "claims": [
+   {
+    "text": "Harbor Ventures led the round in which Lumen Robotics raised nine million euros.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Sofia Lindqvist of Harbor Ventures joined the board, and the money will pay for a new assembly line in Riga.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The Baltic Science Fund is based in Riga and supports research on machines that work in cold conditions, with frost, ice loading and battery loss named as its three priorities for 2025.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The Baltic Science Fund paid for half of the Northgate Institute's study of the cracked foundations.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Harbor Ventures' money finances a company's growth and came with a board seat, whereas the Fund's money finances research.",
+    "evidence_ids": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "The evidence describes a company funding round for one and research support for the other. The comparison sets their recipients, purposes and attached roles side by side.",
+  "insufficient_evidence": false
+ },
+ "i27": {
+  "answer": "Virtus Optics supplies sensors to Marlin Offshore Systems, and Marlin's underwater inspection drone, Ray, carries sensors from Virtus Optics.",
+  "claims": [
+   {
+    "text": "Virtus Optics supplies sensors to Marlin Offshore Systems.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Marlin Offshore Systems inspects foundations with an underwater drone called Ray, which carries sensors from Virtus Optics.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Virtus Optics is thus a sensor supplier for the equipment Marlin uses in its foundation inspections.",
+    "evidence_ids": [
+     "E1",
+     "E2"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "One document states the supply relationship and another shows where the sensors are used. Together they describe Virtus Optics as a supplier to Marlin's inspection work.",
+  "insufficient_evidence": false
+ },
+ "i28": {
+  "answer": "Henrik Oja is the managing director of Virtus Optics.",
+  "claims": [
+   {
+    "text": "The managing director of Virtus Optics is Henrik Oja.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "E1 states directly who the managing director of Virtus Optics is.",
+  "insufficient_evidence": false
+ },
+ "i29": {
+  "answer": "The evidence does not say when Zephyr Dynamics was acquired.",
+  "claims": [],
+  "reasoning_summary": "No evidence was provided for this question, so there is nothing to support a date or even that an acquisition took place.",
+  "insufficient_evidence": true
+ },
+ "i30": {
+  "answer": "The evidence does not say who runs Virtus Optics, the company that manufactures the DepthSense camera used on the Porter arm.",
+  "claims": [
+   {
+    "text": "The DepthSense camera used on the Porter arm is manufactured by Virtus Optics in Tartu.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "The evidence identifies Virtus Optics as the camera's manufacturer but names nobody who runs it. The leadership roles it does give belong to Lumen Robotics, which is not named as the manufacturer.",
+  "insufficient_evidence": true
+ },
+ "i31": {
+  "answer": "The evidence does not say who heads the DepthSense manufacturer, Virtus Optics, or which university that person attended.",
+  "claims": [
+   {
+    "text": "DepthSense is manufactured by Virtus Optics in Tartu.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "The evidence names the manufacturer of DepthSense. It names no head of that company and mentions no university.",
+  "insufficient_evidence": true
+ },
+ "i32": {
+  "answer": "Lumen Robotics was founded in Tallinn.",
+  "claims": [
+   {
+    "text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "The evidence states the founding location directly.",
+  "insufficient_evidence": false
+ },
+ "i33": {
+  "answer": "OpenGrip version 5.",
+  "claims": [
+   {
+    "text": "OpenGrip version 5 added a frost warning that pauses the arm.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "E1 states this directly.",
+  "insufficient_evidence": false
+ },
+ "i34": {
+  "answer": "OpenGrip version 4 adopted the SoftTouch method, a technique for handling fragile objects, while version 5 added a frost warning that pauses the arm. Version 4's addition concerns how objects are handled, whereas version 5's concerns warning about frost and stopping the arm.",
+  "claims": [
+   {
+    "text": "OpenGrip adopted the SoftTouch method, a technique for handling fragile objects, in version 4.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "OpenGrip version 5 added a frost warning that pauses the arm.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Version 4 added a way of handling fragile objects, while version 5 added a warning that halts the arm when frost is flagged.",
+    "evidence_ids": [
+     "E1",
+     "E2"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "One evidence item states what version 4 adopted and another states what version 5 added. The contrast between the two comes from setting these statements side by side.",
+  "insufficient_evidence": false
+ },
+ "i35": {
+  "answer": "The evidence does not describe any failure at Lumen Robotics' logistics customer, so no cause can be given.",
+  "claims": [
+   {
+    "text": "Baltic Freight Group, a logistics firm that signed a supply agreement with Lumen Robotics, will install the Porter arm at its Klaipeda hub.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "The evidence covers the supply agreement, the planned installation and the cold-chain requirement. None of it reports a failure or a cause of one.",
+  "insufficient_evidence": true
+ },
+ "i36": {
+  "answer": "A crate of vaccines, at the Klaipeda hub.",
+  "claims": [
+   {
+    "text": "In March a Porter arm at the Klaipeda hub dropped a crate of vaccines.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "The incident report states this directly.",
+  "insufficient_evidence": false
+ },
+ "i37": {
+  "answer": "Ines Halloran advised Teodor Kask during his doctorate. There is also an indirect link: her team's SoftTouch method was adopted by OpenGrip in version 4, and OpenGrip is the control software used by the Porter arm from Lumen Robotics, which Kask co-founded and where he leads engineering. The evidence does not say which OpenGrip version the Porter arm uses.",
+  "claims": [
+   {
+    "text": "Halloran advised Teodor Kask during his doctorate.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Halloran's team published the SoftTouch method, which OpenGrip adopted in version 4.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Teodor Kask co-founded Lumen Robotics and leads engineering there.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Halloran's research is indirectly connected to Kask's company, because OpenGrip adopted SoftTouch and Lumen's Porter arm uses OpenGrip.",
+    "evidence_ids": [
+     "E1",
+     "E2"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "The direct link is the doctoral advising relationship. The software connection is indirect and does not establish that the Porter arm uses SoftTouch.",
+  "insufficient_evidence": false
+ },
+ "i38": {
+  "answer": "The Skerry Wind Cooperative operates eighteen turbines.",
+  "claims": [
+   {
+    "text": "The Skerry Wind Cooperative operates eighteen turbines off the coast of Saaremaa.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "The evidence states the number of turbines the cooperative operates directly.",
+  "insufficient_evidence": false
+ },
+ "i39": {
+  "answer": "The study led by Marek Soo blamed ice loading during the winter for the cracked foundations.",
+  "claims": [
+   {
+    "text": "The study led by Marek Soo blamed ice loading during the winter.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The study was of the cracked foundations.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "The evidence states directly that the study led by Marek Soo blamed winter ice loading. It also shows that the study concerned the cracked foundations.",
+  "insufficient_evidence": false
+ },
+ "i40": {
+  "answer": "The evidence does not establish this. The cooperative's inspector is Marlin Offshore Systems and Virtus Optics manufactures the DepthSense camera, but nothing states that Virtus Optics, or any other company, supplies Marlin.",
+  "claims": [
+   {
+    "text": "The Skerry Wind Cooperative hired Marlin Offshore Systems to inspect its turbine foundations.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "DepthSense is manufactured by Virtus Optics in Tartu.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "Both ends of the question are covered, but the supplier relationship that would connect Marlin Offshore Systems to the camera maker is missing from the evidence.",
+  "insufficient_evidence": true
+ },
+ "i41": {
+  "answer": "The evidence does not give a share price for Harbor Ventures.",
+  "claims": [],
+  "reasoning_summary": "The sources mention Harbor Ventures only as the leader of a funding round and as Sofia Lindqvist's firm. Neither gives any share price.",
+  "insufficient_evidence": true
+ },
+ "i42": {
+  "answer": "The SoftTouch method, a technique for handling fragile objects.",
+  "claims": [
+   {
+    "text": "Dr. Ines Halloran's team published the SoftTouch method, a technique for handling fragile objects.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "E1 states this directly.",
+  "insufficient_evidence": false
+ },
+ "i43": {
+  "answer": "Virtus Optics, a small lens maker in Tartu led by managing director Henrik Oja, acts as a supplier. It supplies sensors to Marlin Offshore Systems, which are carried on the underwater drone Ray that Marlin uses to inspect foundations. It also shipped the first heated units in May, which appear to be the heated housing proposed for the DepthSense camera; the evidence does not name who received them.",
+  "claims": [
+   {
+    "text": "Virtus Optics is a small lens maker based in Tartu, and its managing director is Henrik Oja.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Virtus Optics supplies sensors to Marlin Offshore Systems.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Sensors from Virtus Optics are carried on Ray, the underwater drone with which Marlin Offshore Systems inspects foundations.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "inferred"
+   },
+   {
+    "text": "Virtus Optics shipped the first heated units in May.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Those heated units appear to be the heated housing that Priya Raman proposed for the DepthSense camera.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "E1 and E2 show Virtus Optics supplying sensors to Marlin Offshore Systems, and E3 shows it shipping heated units. The link between those units and the DepthSense camera housing is inferred from the passage.",
+  "insufficient_evidence": false
+ },
+ "i44": {
+  "answer": "Jonas Petrauskas' investigation found a sensing problem: frost on the DepthSense lens had distorted depth readings, in connection with a Porter arm dropping a crate of vaccines. Oskar Berg reported a structural problem: cracks in two foundations. The evidence shows no link between the two.",
+  "claims": [
+   {
+    "text": "In March a Porter arm at the Klaipeda hub dropped a crate of vaccines, and an investigation by Jonas Petrauskas found that frost on the DepthSense lens had distorted depth readings.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Jonas Petrauskas is operations director at Baltic Freight Group.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Oskar Berg, chief engineer at Marlin, reported cracks in two foundations.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The problems differ in kind: one is distorted readings from a frosted lens on warehouse equipment, the other is physical cracking in foundations.",
+    "evidence_ids": [
+     "E1",
+     "E2"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "Each person's problem is stated directly in one document. The comparison sets a frost-related sensing fault against structural cracks, and nothing in the evidence connects them.",
+  "insufficient_evidence": false
+ },
+ "i45": {
+  "answer": "Jonas Petrauskas's investigation found that frost on the DepthSense lens had distorted depth readings, in connection with a Porter arm dropping a crate of vaccines at the Klaipeda hub. Oskar Berg reported cracks in two foundations. The first is a sensing problem in a robot arm, while the second is structural damage.",
+  "claims": [
+   {
+    "text": "An investigation by Jonas Petrauskas found that frost on the DepthSense lens had distorted depth readings, following an incident in March in which a Porter arm at the Klaipeda hub dropped a crate of vaccines.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Oskar Berg, chief engineer at Marlin Offshore Systems, reported cracks in two foundations.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The two problems differ in kind: Petrauskas's concerns faulty depth sensing caused by frost, while Berg's concerns physical damage to foundations.",
+    "evidence_ids": [
+     "E1",
+     "E2"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "The evidence gives the finding of Petrauskas's investigation and Berg's report of cracks. The difference in kind is drawn by comparing the two.",
+  "insufficient_evidence": false
+ },
+ "i46": {
+  "answer": "Jonas Petrauskas investigated a problem involving the DepthSense camera: his investigation found that frost on the DepthSense lens had distorted depth readings. He also championed his company's deal to install the Porter arm, which uses that camera.",
+  "claims": [
+   {
+    "text": "An investigation by Jonas Petrauskas found that frost on the DepthSense lens had distorted depth readings.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The DepthSense camera is used on the Porter arm.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Petrauskas, operations director at Baltic Freight Group, championed the deal under which the company will install the Porter arm, an arm that uses the DepthSense camera.",
+    "evidence_ids": [
+     "E3",
+     "E1"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "The incident evidence links Petrauskas to the camera directly through his investigation. A second, indirect link runs through the Porter arm deal he championed.",
+  "insufficient_evidence": false
+ },
+ "i47": {
+  "answer": "The funder named in these documents is the Baltic Science Fund, which supports research on machines that work in cold conditions and has set frost, ice loading and battery loss as its 2025 priorities. It partly funds the Northgate Institute, where Dr. Ines Halloran studies grasp planning and her team published the SoftTouch method. It also paid half of an institute study of cracked foundations, led by Marek Soo, which blamed ice loading during the winter.",
+  "claims": [
+   {
+    "text": "The Baltic Science Fund supports research on machines that work in cold conditions, and its director Anna Kivi named frost, ice loading and battery loss as the three priorities for 2025.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The Northgate Institute is funded partly by the Baltic Science Fund.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The fund paid for half of the study of the cracked foundations that Liisa Tamm asked the Northgate Institute to carry out; the study was led by Marek Soo and blamed ice loading during the winter.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Halloran's grasp planning work, including SoftTouch, comes from an institute the fund partly supports, but no document says the fund paid for that work specifically.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "inferred"
+   },
+   {
+    "text": "The foundation study's finding concerns ice loading, which is one of the fund's named priorities.",
+    "evidence_ids": [
+     "E1",
+     "E3"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "The overview combines the fund's stated aims with the two places the documents connect it to research: partial funding of the institute and half the cost of the foundation study. The evidence gives no amounts and does not say who paid the other half.",
+  "insufficient_evidence": false
+ },
+ "i48": {
+  "answer": "OpenGrip version 5 added the frost warning, which pauses the arm.",
+  "claims": [
+   {
+    "text": "OpenGrip version 5 added a frost warning that pauses the arm.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "The evidence states directly that OpenGrip version 5 added a frost warning. No other version is said to have added one.",
+  "insufficient_evidence": false
+ },
+ "i49": {
+  "answer": "The underwater drone is called Ray.",
+  "claims": [
+   {
+    "text": "Marlin Offshore Systems inspects foundations with an underwater drone called Ray.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   }
+  ],
+  "reasoning_summary": "The evidence names the drone directly. It describes Ray as the underwater drone Marlin uses to inspect foundations.",
+  "insufficient_evidence": false
+ },
+ "i50": {
+  "answer": "Both founded Lumen Robotics. Mara Velling serves as chief executive, while Teodor Kask leads engineering, including a team of twelve engineers in Tallinn.",
+  "claims": [
+   {
+    "text": "Lumen Robotics was founded in Tallinn by Mara Velling and Teodor Kask.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Velling serves as chief executive, while Kask leads engineering.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Kask leads a team of twelve engineers in Tallinn.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The two share the founder role, with Velling heading the company as a whole and Kask heading its engineering side.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "E1 gives both people's roles and their shared founding of the company. E3 adds the size and location of the team Kask leads.",
+  "insufficient_evidence": false
+ },
+ "i51": {
+  "answer": "Priya Raman is connected to Virtus Optics through the DepthSense camera: her group at Lumen Robotics builds it and Virtus Optics manufactures it. She also proposed a heated housing for the camera, and Virtus Optics shipped the first heated units in May.",
+  "claims": [
+   {
+    "text": "Priya Raman joined Lumen Robotics as head of perception in 2024, and her group builds the DepthSense camera.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "DepthSense is manufactured by Virtus Optics in Tartu.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Raman proposed a heated housing for the DepthSense camera.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The heated units Virtus Optics shipped in May appear to follow from Raman's heated housing proposal.",
+    "evidence_ids": [
+     "E3"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "The camera is the common link, since Raman's group builds it and Virtus Optics manufactures it. The evidence states no employment or other direct role for her at Virtus Optics.",
+  "insufficient_evidence": false
+ },
+ "i52": {
+  "answer": "No evidence was provided, so this cannot be answered.",
+  "claims": [],
+  "reasoning_summary": "The item contains no evidence or graph facts, and outside knowledge is not allowed.",
+  "insufficient_evidence": true
+ },
+ "i53": {
+  "answer": "Jonas Petrauskas investigated the March incident in which a Porter arm dropped a crate of vaccines, and found that frost on the DepthSense lens had distorted depth readings. His connection to the camera is as the investigator who identified this problem with it.",
+  "claims": [
+   {
+    "text": "An investigation by Jonas Petrauskas found that frost on the DepthSense lens had distorted depth readings.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The DepthSense camera is used on the Porter arm.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Petrauskas is linked to the DepthSense camera as the investigator who identified a frost problem with its lens after a Porter arm dropped a crate.",
+    "evidence_ids": [
+     "E1",
+     "E2"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "The only evidence tying Petrauskas to DepthSense is his investigation finding about the frosted lens. The evidence describes no other role for him regarding the camera.",
+  "insufficient_evidence": false
+ },
+ "i54": {
+  "answer": "The Baltic Science Fund supports research on machines that work in cold conditions, with frost, ice loading and battery loss as the 2025 priorities. It also partly funds the Northgate Institute, where Dr. Ines Halloran studies grasp planning and her team published SoftTouch, a technique for handling fragile objects that OpenGrip adopted in version 4. The evidence does not say the fund paid for that particular work.",
+  "claims": [
+   {
+    "text": "The Baltic Science Fund supports research on machines that work in cold conditions, and its director named frost, ice loading and battery loss as the three priorities for 2025.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The Northgate Institute is funded partly by the Baltic Science Fund.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Dr. Ines Halloran of the Northgate Institute studies grasp planning, and her team published the SoftTouch method for handling fragile objects, which OpenGrip adopted in version 4.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Halloran's research sits at an institute the fund partly supports, but it is not stated that the fund financed her work specifically.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "The fund's stated research focus comes from one document, and its partial funding of the Northgate Institute from another. The link between the fund and Halloran's specific research is only indirect.",
+  "insufficient_evidence": false
+ },
+ "i55": {
+  "answer": "The Baltic Science Fund is a funder of the Northgate Institute. It funds the institute in part, and it also paid for half of a study of cracked foundations that the institute was asked to carry out.",
+  "claims": [
+   {
+    "text": "The Northgate Institute is funded partly by the Baltic Science Fund.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Liisa Tamm asked the Northgate Institute to study the cracked foundations, and the Baltic Science Fund paid for half of that study.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "The relationship is therefore one of funder and recipient, covering both the institute in general and a specific study it was asked to do.",
+    "evidence_ids": [
+     "E1",
+     "E2"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "E2 states the partial funding of the institute, and E1 shows the fund paying half of a study requested from it.",
+  "insufficient_evidence": false
+ },
+ "i56": {
+  "answer": "Virtus Optics is a sensor supplier to Marlin Offshore Systems. Its sensors are carried on Ray, the underwater drone Marlin uses to inspect foundations.",
+  "claims": [
+   {
+    "text": "Virtus Optics supplies sensors to Marlin Offshore Systems.",
+    "evidence_ids": [
+     "E2"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Marlin Offshore Systems inspects foundations with an underwater drone called Ray, which carries sensors from Virtus Optics.",
+    "evidence_ids": [
+     "E1"
+    ],
+    "kind": "retrieved"
+   },
+   {
+    "text": "Virtus Optics' sensors are therefore part of the equipment Marlin uses for foundation inspections.",
+    "evidence_ids": [
+     "E1",
+     "E2"
+    ],
+    "kind": "inferred"
+   }
+  ],
+  "reasoning_summary": "The supplier evidence states the supply relationship, and the inspection evidence shows where Virtus Optics sensors are used in Marlin's work.",
+  "insufficient_evidence": false
+ }
+}

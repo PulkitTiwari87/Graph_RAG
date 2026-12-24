@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+import re
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -44,6 +47,42 @@ def test_a_packet_holds_no_more_than_its_size() -> None:
 )
 def test_the_rating_rule_written_before_the_run(difference: int, score: int) -> None:
     assert review.rating(difference) == score
+
+
+def test_scoring_counts_a_right_refusal_and_keeps_unbacked_answers_apart() -> None:
+    questions = [
+        {"q": "a", "type": "multi-hop", "docs": ["1"]},
+        {"q": "b", "type": "unanswerable", "docs": []},
+    ]
+    both = {"arms": ["plain", "graph"], "missing": [], "facts": []}
+    items = [{"item": "i1", "question": "a", **both}, {"item": "i2", "question": "b", **both}]
+    sheet = {"g1": {"item": "i1"}, "g2": {"item": "i2"}}
+    verdicts = {
+        "g1": {"verdict": "correct", "supported": False},
+        "g2": {"verdict": "declined", "supported": None},
+    }
+
+    summary = review.summarise(review.score(questions, items, sheet, verdicts))
+
+    plain = summary["plain"]
+    assert (plain["correct"], plain["correct_and_supported"], plain["declined"]) == (2, 1, 0)
+    assert (plain["had_all_passages"], plain["answerable"]) == (1, 1)
+    assert summary["ratings"]["correct_answers"] == 3
+
+
+def test_the_landing_page_shows_the_numbers_the_review_recorded() -> None:
+    root = Path(__file__).parents[1]
+    results = json.loads((root / "docs/eval/review/results.json").read_text(encoding="utf-8"))
+    page = (root / "src/graphrag/web/landing.html").read_text(encoding="utf-8")
+
+    shown = re.findall(r'data-review="([\w.]+)">(\d+)<', page)
+
+    assert len(shown) >= 10
+    for path, number in shown:
+        value = results
+        for key in path.split("."):
+            value = value[key]
+        assert int(number) == value, path
 
 
 def test_both_searches_run_on_a_recorded_graph_and_identical_inputs_merge(

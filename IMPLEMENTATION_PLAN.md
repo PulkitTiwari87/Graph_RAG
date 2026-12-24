@@ -125,7 +125,9 @@ Validation met: 21 tests; ruff clean; secret never appears in repr/health; Netwo
 ## Status 2026-12-25 (supersedes the table above and the task list below)
 
 **Later the same day:** Gemini was run on the 12 sample documents (`docs/eval/report-live.md`). That measures
-extraction and retrieval. Answer correctness is still unchecked, and the other unverified items below stand.
+extraction and retrieval. Answers were then checked once with Claude, blind, without a provider
+(`docs/eval/review/report.md`). Answers from Gemini, or any model called through its API, are still unchecked,
+and the other unverified items below stand.
 
 M3 to M10 are built. None has been reviewed by anyone but the author, and nothing that needs a model
 has run, so these criteria are **unverified**: M2 extraction accuracy, M4 semantic retrieval, M7 answer

@@ -66,6 +66,14 @@ even on a hand-labelled graph. Read the report before claiming anything about Gr
 `--live`). The model read the documents far better than the rules did (relationship F1 0.91 against
 0.69), and **plain embedding search still scored at least as high as every graph method overall**.
 
+[docs/eval/review/report.md](docs/eval/review/report.md) compares written answers, with no provider
+(rules in [plan.md](docs/eval/review/plan.md), written before the run): Claude built the graph,
+answered each question blind from 3 passages, and graded blind. Plain word search got 26 of 35
+right, GraphRAG 29; all of the difference is in multi-step and overview questions, and passages
+found were about the same (21 and 22 of 30). One run on invented documents. To repeat it, run
+`python -m graphrag.eval.review` through its steps (`extract`, `packets`, `sheet`, `report`); the
+model replies and grades are supplied by hand between them.
+
 ## API
 
 Interactive reference at `/api/docs`. Main endpoints: `POST /api/documents/upload`,

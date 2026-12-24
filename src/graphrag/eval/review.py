@@ -376,6 +376,8 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
     for arm in ARMS:
         mine = [r for r in rows if r["arm"] == arm]
         multi = [r for r in mine if r["type"] == "multi-hop"]
+        spread = [r for r in mine if r["type"] in ("multi-hop", "global")]
+        rest = [r for r in mine if r not in spread]
         summary[arm] = {
             **{verdict: sum(r["verdict"] == verdict for r in mine) for verdict in VERDICTS},
             "questions": len(mine),
@@ -384,7 +386,15 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "multi_hop_questions": len(multi),
             "multi_hop_correct": sum(r["verdict"] == "correct" for r in multi),
             "multi_hop_had_all_passages": sum(bool(r["has_passages"]) for r in multi),
+            # Multi-step and overview questions against all the others (split after the run).
+            "spread_questions": len(spread),
+            "spread_correct": sum(r["verdict"] == "correct" for r in spread),
+            "other_questions": len(rest),
+            "other_correct": sum(r["verdict"] == "correct" for r in rest),
             "unsupported": sum(r["supported"] is False for r in mine),
+            "correct_and_supported": sum(
+                r["verdict"] == "correct" and r["supported"] is not False for r in mine
+            ),
         }
     plain, graph = summary["plain"], summary["graph"]
     summary["ratings"] = {
@@ -408,7 +418,11 @@ def _report(results: dict[str, Any], rows: list[dict[str, Any]]) -> str:
         ("Wrong", "wrong", "questions"),
         ("Declined though the documents answer it", "declined", "questions"),
         ("Multi-step questions correct", "multi_hop_correct", "multi_hop_questions"),
+        ("Multi-step and overview questions correct", "spread_correct", "spread_questions"),
+        ("All other questions correct", "other_correct", "other_questions"),
         ("Answers with a claim its passage does not support", "unsupported", "questions"),
+        ("Correct with every claim backed (added after the run)", "correct_and_supported",
+         "questions"),
     ):
         table.append(
             f"| {label} | {plain[field]} of {plain[out_of]} | {graph[field]} of {graph[out_of]} |"
@@ -435,6 +449,10 @@ def _report(results: dict[str, Any], rows: list[dict[str, Any]]) -> str:
         "Rules, written before the run: [plan.md](plan.md). No provider was called. Claude built"
         " the graph, answered blind and graded blind; search on both sides is by matching words."
         " 12 short invented documents, 35 questions, one run.",
+        "",
+        "## How the run went",
+        "",
+        *[f"- {note}" for note in results["notes"]],
         "",
         "## Answers and passages",
         "",
@@ -495,6 +513,7 @@ def make_report(blind: Path) -> str:
     results = {
         **summarise(rows),
         "judgement": _read(OUT / "judgement.json"),
+        "notes": _read(OUT / "notes.json"),
         "extraction": check_extraction(corpus, extraction),
         "strategies": {
             label: {k: v for k, v in s.items() if k not in ("median_ms", "rankings")}

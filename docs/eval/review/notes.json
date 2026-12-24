@@ -1,0 +1,7 @@
+[
+ "Claude Sonnet 5.6 built the graph, answered and graded. Helpers answered; the session that graded had read the documents and written the key.",
+ "Ten helper runs: one for the graph and one for each of 8 answer packets, with one packet run twice. Its first helper had consulted a stronger advisor model, so that reply was discarded unread.",
+ "Logs show each helper read only its own packet. Each also had the project instructions and commit titles loaded: these held no passages or expected answers, but showed that plain search was being compared with GraphRAG.",
+ "56 distinct inputs were answered. Where both sides retrieved the same thing (14 questions) one answer counts for both.",
+ "Grades were given without knowing which side produced an answer. Where only one side had graph facts, the answer's wording could sometimes hint at it."
+]

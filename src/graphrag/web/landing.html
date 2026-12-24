@@ -117,6 +117,14 @@ th:first-child,td:first-child { text-align:left; }
 
 .verdict { font-size:clamp(48px,10vw,138px); font-weight:850; line-height:.94; letter-spacing:-.055em; margin:8px 0 26px; }
 .two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:30px 0 40px; }
+.words th, .words td { white-space:normal; text-align:left; vertical-align:top; min-width:11em; }
+.words th:first-child, .words td:first-child { min-width:8em; }
+.stars { font-size:19px; font-weight:750; white-space:nowrap; }
+.nums td:first-child { white-space:normal; }
+@media (max-width:860px) {
+  .words th, .words td, .words th:first-child, .words td:first-child { min-width:0; }
+  .nums th, .nums td, .words th, .words td { padding:9px 5px; }
+}
 footer { padding:90px 0 110px; }
 footer .name { font-size:clamp(60px,19vw,250px); font-weight:850; letter-spacing:-.065em; line-height:.86; margin:0 0 20px; background:linear-gradient(180deg,var(--ink),transparent 92%); -webkit-background-clip:text; background-clip:text; color:transparent; }
 
@@ -210,7 +218,7 @@ footer .name { font-size:clamp(60px,19vw,250px); font-weight:850; letter-spacing
       <article class="card reveal"><h3>Connect</h3><p>Every entity and relationship is tied to the chunks that prove it. Re-ingest a changed document and its stale facts disappear.</p></article>
       <article class="card reveal"><h3>Group</h3><p>Leiden community detection finds clusters once a graph has thirty entities. Summaries are written only when a model is asked for them, then cached.</p></article>
       <article class="card wide reveal"><h3>Retrieve</h3><p>Six retrievers can each be called alone: similarity, entity, relationship, breadth-first traversal, Personalized PageRank and community. A router picks by the wording, and reciprocal rank fusion combines them.</p></article>
-      <article class="card wide reveal"><h3>Answer</h3><p>A model is given numbered evidence and must cite it. Every citation is checked, unsupported claims are removed, and “not enough evidence” is a valid answer. Run once with Gemini on the sample documents; whether its answers are correct has not been checked.</p></article>
+      <article class="card wide reveal"><h3>Answer</h3><p>A model is given numbered evidence and must cite it. A claim that cites no passage it was given is removed, and “not enough evidence” is a valid answer. The check does not prove the cited passage supports the claim.</p></article>
     </div>
   </section>
 
@@ -246,16 +254,61 @@ footer .name { font-size:clamp(60px,19vw,250px); font-weight:850; letter-spacing
     <p class="lead reveal" style="margin-top:22px"><span id="resolution"></span> The extractor's list of organisation words, one of its splitting rules and the router's cue words were written after the documents and questions, by the same author, so extraction and routing scores are optimistic. The set is small and homemade: it shows how this code behaves, not how GraphRAG behaves in general.</p>
   </section>
 
+  <section id="differs">
+    <div class="reveal">
+      <h2>GraphRAG and <span class="grad">normal RAG</span></h2>
+      <p class="lead">Both find passages and hand them to a model to answer from. They differ in how they find them.</p>
+      <h3>Normal RAG</h3>
+      <div class="flow"><b>Documents</b><i></i><b>Passages</b><i></i><b>Find the passages most like the question</b><i></i><b>Model answers</b></div>
+      <h3>GraphRAG</h3>
+      <div class="flow"><b>Documents</b><i></i><b>Passages</b><i></i><b>A model lists people, things and links</b><i></i><b>Graph</b></div>
+      <div class="flow"><b>Question</b><i></i><b>Follow links from what it names</b><i></i><b>Those passages, plus similar ones</b><i></i><b>Model answers from passages and links</b></div>
+    </div>
+    <div class="card reveal" style="margin-top:28px"><div class="scroll"><table class="words">
+      <tr><th></th><th>Normal RAG</th><th>GraphRAG</th></tr>
+      <tr><td>What is stored</td><td>Passages and their vectors</td><td>The same, plus a graph of names and links, each tied to the passage that states it</td></tr>
+      <tr><td>How it searches</td><td>By likeness to the question</td><td>By likeness, and by following links from the things the question names</td></tr>
+      <tr><td>What the model reads</td><td>Passages</td><td>Passages, and the links between the things in them</td></tr>
+      <tr><td>Cost to build</td><td>One vector per passage</td><td>Also a model call for every passage, redone when a document changes</td></tr>
+      <tr><td>What you can show a reader</td><td>The passages used</td><td>The passages, and how two things are connected</td></tr>
+    </table></div></div>
+  </section>
+
   <section id="compare">
     <div class="reveal">
-      <h2>Is GraphRAG better than other RAG?</h2>
-      <p class="verdict">Sometimes.<br><span class="grad">Not here.</span></p>
-      <p class="lead">The figures on this page compare against word matching. One later run with Gemini’s embedding model showed no measurable advantage for the graph either.</p>
-      <p class="lead">Ordinary RAG asks “which text is like this question?”. A graph asks “what is connected to this, and how?”. On short documents whose words match the questions, the first is enough, on a rule-built graph and on a graph of hand-labelled names and links. Combining both matched word search on every kind of question except multi-step ones, where it did worse.</p>
+      <h2>How useful is <span class="grad">GraphRAG</span>?</h2>
+      <p class="verdict">Sometimes.<br><span class="grad">At a price.</span></p>
+      <p class="lead">Both answered the same 35 questions from 3 passages each. Claude wrote each answer from only what that search had found, and the answers were graded without knowing which search produced them.</p>
     </div>
+    <div class="card reveal"><div class="scroll"><table class="nums">
+      <tr><th></th><th>Normal RAG</th><th>GraphRAG</th></tr>
+      <tr><td>Correct answers, of 35</td><td data-review="plain.correct">26</td><td data-review="graph.correct">29</td></tr>
+      <tr><td>Correct and backed by the cited passages</td><td data-review="plain.correct_and_supported">26</td><td data-review="graph.correct_and_supported">28</td></tr>
+      <tr><td>All needed documents found, of 30</td><td data-review="plain.had_all_passages">21</td><td data-review="graph.had_all_passages">22</td></tr>
+      <tr><td>Multi-step and overview questions, of 11</td><td data-review="plain.spread_correct">2</td><td data-review="graph.spread_correct">5</td></tr>
+      <tr><td>All other questions, of 24</td><td data-review="plain.other_correct">24</td><td data-review="graph.other_correct">24</td></tr>
+    </table></div></div>
     <div class="two">
-      <article class="card reveal"><h3>Use plain retrieval when</h3><p>The answer sits in one passage, the collection is small or changes often, and building a graph with a model for every chunk would not be repaid.</p></article>
-      <article class="card reveal"><h3>Consider a graph when</h3><p>Answers need several documents joined through shared people or things, readers ask what the themes of a collection are, or you must show how two things are connected.</p></article>
+      <article class="card reveal"><h3>Where the graph helped</h3><p>Questions that ask for an overview or join several documents. It sometimes picked better passages, and sometimes its links supplied a fact from a passage it had not returned. On single facts, relationships, comparisons and unanswerable questions there was no difference.</p></article>
+      <article class="card reveal"><h3>Where it did not</h3><p>It found hardly more of the right passages, lost one question plain search answered, and still missed most multi-step ones. An answer built on a graph fact cannot cite the passage behind it.</p></article>
+    </div>
+    <div class="card reveal">
+      <h3>Rating against normal RAG</h3>
+      <p>Out of 5, where 3 means no difference. The first three follow a rule written before the run; the last three are judgement.</p>
+      <div class="scroll"><table class="words">
+        <tr><th>Aspect</th><th>Score</th><th>Why</th></tr>
+        <tr><td>Finding passages</td><td class="stars"><span data-review="ratings.finding_passages">3</span> / 5</td><td>One question more</td></tr>
+        <tr><td>Multi-step questions</td><td class="stars"><span data-review="ratings.multi_step_questions">3</span> / 5</td><td>One more correct, of 8</td></tr>
+        <tr><td>Correct answers</td><td class="stars"><span data-review="ratings.correct_answers">4</span> / 5</td><td>Three more, just enough to count as a difference</td></tr>
+        <tr><td>Showing why</td><td class="stars"><span data-review="judgement.showing_why.score">4</span> / 5</td><td>It can show how two things are connected, each link tied to a sentence</td></tr>
+        <tr><td>Cost to build</td><td class="stars"><span data-review="judgement.cost_to_build.score">1</span> / 5</td><td>A model call for every passage, repeated when a document changes</td></tr>
+        <tr><td>Overall</td><td class="stars"><span data-review="judgement.overall.score">3</span> / 5</td><td>Worth it for overview and connection questions, not for looking facts up</td></tr>
+      </table></div>
+    </div>
+    <p class="lead reveal" style="margin-top:22px">Read these as a first sign, not proof: 12 short invented documents, one run, and Claude wrote the documents and questions, built the graph, answered and graded. “Normal RAG” here searches by matching words, not meaning; an earlier run with a semantic embedding model found no measurable advantage for the graph in finding passages. <a href="https://github.com/PulkitTiwari87/Graph_RAG/blob/main/docs/eval/review/report.md">Full results</a>.</p>
+    <div class="two">
+      <article class="card reveal"><h3>Use normal RAG when</h3><p>The answer sits in one passage, the collection changes often, or building a graph with a model for every passage would not be repaid.</p></article>
+      <article class="card reveal"><h3>Consider GraphRAG when</h3><p>Readers ask for overviews, answers must join several documents, or you have to show how two things are connected.</p></article>
     </div>
     <div class="reveal"><h3>What others have reported</h3><p class="lead">The authors' results on their own data with real models. We have not reproduced them.</p></div>
     <div class="bento" style="margin-top:0">
@@ -268,7 +321,7 @@ footer .name { font-size:clamp(60px,19vw,250px); font-weight:850; letter-spacing
   <section id="built">
     <div class="card reveal">
       <h2>How it was built</h2>
-      <p>Written by AI agents (Claude), directed by the project's owner in December 2026. The first milestone was checked by a separate reviewer and tester agent; the later ones had no separate review. There are over 200 tests. Still missing: a check that model-written answers are correct, a run against a Qdrant server and a built container image.</p>
+      <p>Written by AI agents (Claude), directed by the project's owner in December 2026. The first milestone was checked by a separate reviewer and tester agent; the later ones had no separate review. There are over 200 tests. Still missing: the same comparison with semantic search on larger documents, a run against a Qdrant server and a built container image.</p>
       <div class="buttons" style="margin-top:22px"><a class="btn primary" href="https://github.com/PulkitTiwari87/Graph_RAG">Read the code</a></div>
     </div>
   </section>

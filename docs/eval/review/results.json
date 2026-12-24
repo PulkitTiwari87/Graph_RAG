@@ -1,0 +1,159 @@
+{
+ "plain": {
+  "correct": 26,
+  "partly": 2,
+  "wrong": 1,
+  "declined": 6,
+  "questions": 35,
+  "answerable": 30,
+  "had_all_passages": 21,
+  "multi_hop_questions": 8,
+  "multi_hop_correct": 2,
+  "multi_hop_had_all_passages": 2,
+  "spread_questions": 11,
+  "spread_correct": 2,
+  "other_questions": 24,
+  "other_correct": 24,
+  "unsupported": 1,
+  "correct_and_supported": 26
+ },
+ "graph": {
+  "correct": 29,
+  "partly": 1,
+  "wrong": 0,
+  "declined": 5,
+  "questions": 35,
+  "answerable": 30,
+  "had_all_passages": 22,
+  "multi_hop_questions": 8,
+  "multi_hop_correct": 3,
+  "multi_hop_had_all_passages": 2,
+  "spread_questions": 11,
+  "spread_correct": 5,
+  "other_questions": 24,
+  "other_correct": 24,
+  "unsupported": 1,
+  "correct_and_supported": 28
+ },
+ "ratings": {
+  "finding_passages": 3,
+  "multi_step_questions": 3,
+  "correct_answers": 4
+ },
+ "judgement": {
+  "showing_why": {
+   "score": 4,
+   "why": "It can show how two things are connected, each link tied to a sentence. Held back because a model cannot cite a graph fact, so an answer built on one can point at passages that do not state it."
+  },
+  "cost_to_build": {
+   "score": 1,
+   "why": "It needs a model call for every passage, repeated when a document changes. Plain word search needs none."
+  },
+  "overall": {
+   "score": 3,
+   "why": "A small gain in correct answers, at the edge of what counts as a difference, no gain in finding passages, and a much higher cost. Worth it for overview and connection questions, not for looking facts up."
+  }
+ },
+ "notes": [
+  "Claude Sonnet 5.6 built the graph, answered and graded. Helpers answered; the session that graded had read the documents and written the key.",
+  "Ten helper runs: one for the graph and one for each of 8 answer packets, with one packet run twice. Its first helper had consulted a stronger advisor model, so that reply was discarded unread.",
+  "Logs show each helper read only its own packet. Each also had the project instructions and commit titles loaded: these held no passages or expected answers, but showed that plain search was being compared with GraphRAG.",
+  "56 distinct inputs were answered. Where both sides retrieved the same thing (14 questions) one answer counts for both.",
+  "Grades were given without knowing which side produced an answer. Where only one side had graph facts, the answer's wording could sometimes hint at it."
+ ],
+ "extraction": {
+  "names_or_quotes_not_in_their_passage": 0,
+  "entities_precision": 0.663,
+  "entities_recall": 0.966,
+  "entities_f1": 0.786,
+  "relationships_precision": 0.507,
+  "relationships_recall": 0.804,
+  "relationships_f1": 0.622
+ },
+ "strategies": {
+  "Word matching only": {
+   "recall@3": 0.861,
+   "recall@5": 0.919,
+   "mrr": 0.961,
+   "ndcg@5": 0.899,
+   "by_type": {
+    "factual": 1.0,
+    "multi-hop": 0.646,
+    "relationship": 1.0,
+    "comparative": 1.0,
+    "global": 0.556
+   },
+   "unanswerable_returned_nothing": 0.6
+  },
+  "Graph: PageRank": {
+   "recall@3": 0.708,
+   "recall@5": 0.783,
+   "mrr": 0.667,
+   "ndcg@5": 0.665,
+   "by_type": {
+    "factual": 0.8,
+    "multi-hop": 0.5,
+    "relationship": 1.0,
+    "comparative": 0.875,
+    "global": 0.25
+   },
+   "unanswerable_returned_nothing": 0.6
+  },
+  "Graph: traversal": {
+   "recall@3": 0.681,
+   "recall@5": 0.789,
+   "mrr": 0.698,
+   "ndcg@5": 0.675,
+   "by_type": {
+    "factual": 0.8,
+    "multi-hop": 0.458,
+    "relationship": 0.9,
+    "comparative": 0.875,
+    "global": 0.25
+   },
+   "unanswerable_returned_nothing": 0.6
+  },
+  "Graph: communities": {
+   "recall@3": 0.781,
+   "recall@5": 0.892,
+   "mrr": 0.717,
+   "ndcg@5": 0.737,
+   "by_type": {
+    "factual": 0.9,
+    "multi-hop": 0.521,
+    "relationship": 1.0,
+    "comparative": 0.75,
+    "global": 0.75
+   },
+   "unanswerable_returned_nothing": 0.6
+  },
+  "Hybrid (words + graph)": {
+   "recall@3": 0.844,
+   "recall@5": 0.886,
+   "mrr": 0.944,
+   "ndcg@5": 0.868,
+   "by_type": {
+    "factual": 1.0,
+    "multi-hop": 0.583,
+    "relationship": 1.0,
+    "comparative": 1.0,
+    "global": 0.556
+   },
+   "unanswerable_returned_nothing": 0.6
+  },
+  "Router picks": {
+   "recall@3": 0.872,
+   "recall@5": 0.914,
+   "mrr": 0.928,
+   "ndcg@5": 0.874,
+   "by_type": {
+    "factual": 1.0,
+    "multi-hop": 0.646,
+    "relationship": 1.0,
+    "comparative": 1.0,
+    "global": 0.667
+   },
+   "unanswerable_returned_nothing": 0.6
+  }
+ }
+}
