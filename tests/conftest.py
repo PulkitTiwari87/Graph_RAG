@@ -18,8 +18,10 @@ from graphrag.storage.db import connect, migrate
 @pytest.fixture(autouse=True)
 def clean_env(monkeypatch: pytest.MonkeyPatch) -> None:
     for name in list(os.environ):
-        if name.startswith("GRAPHRAG_") or name == "ANTHROPIC_API_KEY":
+        if name.startswith("GRAPHRAG_") or name.endswith("_API_KEY"):
             monkeypatch.delenv(name, raising=False)
+    # The developer's .env holds real keys. No test may read it (an explicit _env_file still works).
+    monkeypatch.setitem(Settings.model_config, "env_file", None)
 
 
 @pytest.fixture

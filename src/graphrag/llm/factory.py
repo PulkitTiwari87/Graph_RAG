@@ -6,6 +6,7 @@ from graphrag.config import Settings
 from graphrag.extraction.rules import RuleExtractor
 from graphrag.llm.anthropic_client import AnthropicClient
 from graphrag.llm.base import LLMClient, LLMUnavailableError
+from graphrag.llm.gemini_client import GeminiClient
 from graphrag.llm.ollama_client import OllamaClient
 
 
@@ -24,6 +25,10 @@ def build_client(settings: Settings) -> LLMClient:
             "claude-haiku-4"
         ) else "low"
         return AnthropicClient(settings, model=settings.effective_extraction_model, effort=effort)
+    if settings.llm_provider == "gemini":
+        if settings.gemini_api_key is None:
+            raise LLMUnavailableError("no Gemini key is configured (GEMINI_API_KEY in .env)")
+        return GeminiClient(settings, model=settings.extraction_model or settings.gemini_model)
     if settings.llm_provider == "ollama":
         model = settings.extraction_model or settings.ollama_model
         if not model:

@@ -17,6 +17,8 @@ import httpx
 import numpy as np
 
 from graphrag.config import Settings
+from graphrag.llm.base import LLMError
+from graphrag.llm.gemini_client import gemini_http, post
 
 _STOP_TEXT = (
     "a an and are as at be been but by did do does for from had has have how in into is it its of "
@@ -116,7 +118,47 @@ class SentenceTransformerEmbedder:
         return np.asarray(self._model.encode(texts, normalize_embeddings=True), dtype=np.float32)
 
 
+class GeminiEmbedder:
+    """Gemini's embedding model: matches meaning. Text is sent to Google."""
+
+    BATCH = 100
+    DIMENSIONS = 768
+
+    def __init__(self, settings: Settings, *, client: httpx.Client | None = None) -> None:
+        self._settings = settings
+        self._name = settings.gemini_embedding_model
+        self.model = f"{self._name}@{self.DIMENSIONS}"
+        self._client = client or gemini_http(settings)
+
+    def embed(self, texts: list[str]) -> np.ndarray:
+        rows: list[list[float]] = []
+        for start in range(0, len(texts), self.BATCH):
+            requests = [
+                {
+                    "model": f"models/{self._name}",
+                    "content": {"parts": [{"text": text}]},
+                    "outputDimensionality": self.DIMENSIONS,
+                }
+                for text in texts[start : start + self.BATCH]
+            ]
+            try:
+                reply = post(
+                    self._client,
+                    self._settings,
+                    f"models/{self._name}:batchEmbedContents",
+                    {"requests": requests},
+                )
+                rows += [e["values"] for e in reply["embeddings"]]
+            except (LLMError, KeyError, ValueError) as exc:
+                raise EmbeddingError(f"Gemini could not embed: {exc}") from exc
+        return _normalised(np.asarray(rows, dtype=np.float32))
+
+
 def build_embedder(settings: Settings) -> Embedder:
+    if settings.embedding_provider == "gemini":
+        if settings.gemini_api_key is None:
+            raise EmbeddingError("no Gemini key is configured (GEMINI_API_KEY in .env)")
+        return GeminiEmbedder(settings)
     if settings.embedding_provider == "hashing":
         return HashingEmbedder()
     if settings.embedding_provider == "ollama":

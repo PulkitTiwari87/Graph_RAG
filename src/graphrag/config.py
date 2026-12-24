@@ -15,8 +15,8 @@ from typing import Any, Literal
 from pydantic import AliasChoices, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-LLMProvider = Literal["anthropic", "ollama", "none"]
-EmbeddingProvider = Literal["sentence-transformers", "ollama", "hashing", "none"]
+LLMProvider = Literal["anthropic", "gemini", "ollama", "none"]
+EmbeddingProvider = Literal["sentence-transformers", "gemini", "ollama", "hashing", "none"]
 VectorBackend = Literal["numpy", "qdrant"]
 FusionMethod = Literal["rrf", "weighted"]
 
@@ -52,6 +52,12 @@ class Settings(BaseSettings):
         default=None,
         validation_alias=AliasChoices("GRAPHRAG_ANTHROPIC_API_KEY", "ANTHROPIC_API_KEY"),
     )
+    gemini_api_key: SecretStr | None = Field(
+        default=None,
+        validation_alias=AliasChoices("GRAPHRAG_GEMINI_API_KEY", "GEMINI_API_KEY"),
+    )
+    gemini_model: str = "gemini-3.8-flash"
+    gemini_embedding_model: str = "gemini-embedding-001"
     ollama_base_url: str = "http://127.0.0.1:11434"
     # A pulled Ollama model tag. No default: which models exist is up to the machine.
     ollama_model: str = ""
@@ -117,6 +123,8 @@ class Settings(BaseSettings):
             "vector_backend": self.vector_backend,
             "fusion_method": self.fusion_method,
             "anthropic_key_configured": self.anthropic_api_key is not None,
+            "gemini_model": self.gemini_model,
+            "gemini_key_configured": self.gemini_api_key is not None,
         }
 
 

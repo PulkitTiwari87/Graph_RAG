@@ -13,7 +13,6 @@ import time
 import uuid
 from collections import deque
 from datetime import UTC, datetime
-from functools import lru_cache
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, HTTPException, Query, Request
@@ -37,26 +36,24 @@ RATE_LIMIT = 60
 _recent: dict[str, deque[float]] = {}
 
 
-@lru_cache(maxsize=4)
-def _cached_embedder(provider: str, model: str, base_url: str) -> Embedder:
-    return build_embedder(
-        Settings(
-            embedding_provider=provider,  # type: ignore[arg-type]
-            embedding_model=model,
-            ollama_base_url=base_url,
-            _env_file=None,  # type: ignore[call-arg]
-        )
-    )
+#: Built once per configuration: loading a local model on every request would be slow.
+_embedders: dict[tuple[str, str, str, str], Embedder] = {}
 
 
 def _embedder(settings: Settings) -> Embedder | None:
+    key = (
+        settings.embedding_provider,
+        settings.embedding_model,
+        settings.gemini_embedding_model,
+        settings.ollama_base_url,
+    )
     try:
-        return _cached_embedder(
-            settings.embedding_provider, settings.embedding_model, settings.ollama_base_url
-        )
+        if key not in _embedders:
+            _embedders[key] = build_embedder(settings)
     except EmbeddingError as exc:
         log.info("vector search is off: %s", exc)
         return None
+    return _embedders[key]
 
 
 def _client(settings: Settings) -> LLMClient | None:
