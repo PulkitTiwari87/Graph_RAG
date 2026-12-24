@@ -40,6 +40,11 @@ _recent: dict[str, deque[float]] = {}
 _embedders: dict[tuple[str, str, str, str], Embedder] = {}
 
 
+def _interactive(settings: Settings) -> Settings:
+    """Someone is waiting on the request: retry a busy provider once, not for minutes."""
+    return settings.model_copy(update={"llm_max_retries": min(settings.llm_max_retries, 1)})
+
+
 def _embedder(settings: Settings) -> Embedder | None:
     key = (
         settings.embedding_provider,
@@ -49,7 +54,7 @@ def _embedder(settings: Settings) -> Embedder | None:
     )
     try:
         if key not in _embedders:
-            _embedders[key] = build_embedder(settings)
+            _embedders[key] = build_embedder(_interactive(settings))
     except EmbeddingError as exc:
         log.info("vector search is off: %s", exc)
         return None
@@ -61,7 +66,7 @@ def _client(settings: Settings) -> LLMClient | None:
     try:
         if settings.llm_provider == "anthropic" and settings.anthropic_api_key is None:
             return None
-        return build_client(settings)
+        return build_client(_interactive(settings))
     except LLMError as exc:
         log.info("no answering model: %s", exc)
         return None
@@ -265,16 +270,21 @@ def query(request: Request, settings: SettingsDep, body: QueryRequest) -> dict[s
     client = _client(settings)
     with request_connection(settings) as conn:
         index = retrieval.Index(conn, NumpyVectorStore(settings.vector_path), _embedder(settings))
-        found = retrieval.retrieve(
-            index,
-            body.question,
-            strategy=body.strategy,
-            top_k=body.top_k or settings.retrieval_top_k,
-            depth=settings.traversal_depth if body.depth is None else body.depth,
-            fusion=body.fusion or settings.fusion_method,
-            rrf_k=settings.rrf_k,
-            client=client,
-        )
+        try:
+            found = retrieval.retrieve(
+                index,
+                body.question,
+                strategy=body.strategy,
+                top_k=body.top_k or settings.retrieval_top_k,
+                depth=settings.traversal_depth if body.depth is None else body.depth,
+                fusion=body.fusion or settings.fusion_method,
+                rrf_k=settings.rrf_k,
+                client=client,
+            )
+        except EmbeddingError as exc:
+            raise HTTPException(
+                status_code=503, detail=f"{exc}. Wait a minute and ask again."
+            ) from exc
         evidence = collect_evidence(conn, found.fused)
         named = graph.list_entities(conn, ids=found.entities[:25], limit=25)
         related = graph.list_relationships(conn, ids=found.relationships[:25], limit=25)

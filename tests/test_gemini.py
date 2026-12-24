@@ -8,9 +8,11 @@ from collections.abc import Callable
 import httpx
 import numpy as np
 import pytest
+from fastapi.testclient import TestClient
 
 from graphrag.config import Settings
-from graphrag.embeddings import GeminiEmbedder
+from graphrag.embeddings import EmbeddingError, GeminiEmbedder
+from graphrag.eval.runner import live_report, relabel
 from graphrag.llm.base import (
     LLMError,
     LLMOutputError,
@@ -144,6 +146,61 @@ def test_embeddings_are_sent_in_batches_and_normalised(settings: Settings) -> No
     assert sizes == [100, 50] and vectors.shape == (150, 2)
     assert np.allclose(vectors[0], [0.6, 0.8])
     assert embedder.model.startswith("gemini-embedding")
+
+
+def test_a_question_during_an_embedding_outage_is_a_503_not_a_500(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class Down:
+        model = "down"
+
+        def embed(self, texts: list[str]) -> np.ndarray:
+            raise EmbeddingError("Gemini returned 429: quota")
+
+    monkeypatch.setattr("graphrag.api.routes_knowledge._embedder", lambda _: Down())
+
+    reply = client.post(
+        "/api/graphrag/query",
+        json={"question": "who?", "strategy": "vector", "answer": False},
+    )
+
+    assert reply.status_code == 503
+    assert "429" in reply.text
+
+
+def test_the_live_report_names_its_strategies_and_shows_no_timings() -> None:
+    measured = {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "unanswerable_returned_nothing": 0.0,
+        "by_type": {"factual": 1.0},
+        "median_ms": 459.7,
+    }
+    results = relabel(
+        {
+            "model": "m",
+            "embedder": "e",
+            "date": "2026-12-25",
+            "extraction": {"entities": {"precision": 1.0, "recall": 1.0, "f1": 1.0}},
+            "systems": {"Word matching only": measured, "Hybrid (words + graph)": measured},
+            "answers": {
+                "answerable": 30,
+                "answered": 28,
+                "unanswerable": 5,
+                "citation_precision": 0.96,
+                "unanswerable_declined": 1.0,
+                "failed": 0,
+            },
+        }
+    )
+
+    text = live_report(results)
+
+    assert "Embedding search only" in text and "Hybrid (embeddings + graph)" in text
+    assert "words" not in text and "Median" not in text and "459.7" not in text
+    assert "5 of 5" in text
 
 
 def test_without_a_key_nothing_is_attempted_and_the_key_is_never_shown(

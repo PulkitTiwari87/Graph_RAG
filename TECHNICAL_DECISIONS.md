@@ -45,6 +45,11 @@ Each decision lists what we chose, why, what we rejected, and when to revisit. I
   honours it.
 - **Ollama:** native HTTP API via `httpx` (not an OpenAI shim); the machine already has Ollama environment variables, and the
   RTX 4060 (8 GB) fits a 7-8B 4-bit model for extraction experiments. Quality is lower; the evaluation will say how much.
+- **Gemini (added 2026-12-25, the human supplied a key):** language model and embeddings over the REST API with `httpx`, so no
+  SDK dependency. The key is read from `.env` and sent only in the `x-goog-api-key` header. Default model
+  `gemini-3.5-flash-lite`, because the larger flash models often answered "high demand" when tried. Embeddings are
+  `gemini-embedding-001` at 768 dimensions. This changes D3's "data stays on the machine" for anyone who selects it.
+  Rate limits are retried using the server's delay; a request someone is waiting on retries once.
 - **Tests:** a deterministic fake provider lives in `tests/` only. The runtime never falls back to a fake.
 - **Needs human OK:** any run that calls a paid API (state the estimated cost first).
 

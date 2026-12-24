@@ -1,0 +1,124 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "embedder": "gemini-embedding-001@768",
+  "extraction": {
+    "entities": {
+      "precision": 0.95,
+      "recall": 0.966,
+      "f1": 0.958
+    },
+    "relationships": {
+      "precision": 0.913,
+      "recall": 0.913,
+      "f1": 0.913
+    }
+  },
+  "systems": {
+    "Embedding search only": {
+      "recall@3": 0.906,
+      "recall@5": 0.983,
+      "mrr": 0.975,
+      "ndcg@5": 0.963,
+      "by_type": {
+        "factual": 1.0,
+        "multi-hop": 0.708,
+        "relationship": 1.0,
+        "comparative": 1.0,
+        "global": 0.833
+      },
+      "unanswerable_returned_nothing": 0.0
+    },
+    "Graph: PageRank": {
+      "recall@3": 0.722,
+      "recall@5": 0.814,
+      "mrr": 0.725,
+      "ndcg@5": 0.707,
+      "by_type": {
+        "factual": 0.8,
+        "multi-hop": 0.583,
+        "relationship": 0.7,
+        "comparative": 0.875,
+        "global": 0.667
+      },
+      "unanswerable_returned_nothing": 0.6
+    },
+    "Graph: traversal": {
+      "recall@3": 0.722,
+      "recall@5": 0.9,
+      "mrr": 0.783,
+      "ndcg@5": 0.78,
+      "by_type": {
+        "factual": 0.8,
+        "multi-hop": 0.646,
+        "relationship": 0.7,
+        "comparative": 0.75,
+        "global": 0.667
+      },
+      "unanswerable_returned_nothing": 0.6
+    },
+    "Graph: communities": {
+      "recall@3": 0.583,
+      "recall@5": 0.747,
+      "mrr": 0.641,
+      "ndcg@5": 0.629,
+      "by_type": {
+        "factual": 0.5,
+        "multi-hop": 0.542,
+        "relationship": 0.9,
+        "comparative": 0.5,
+        "global": 0.556
+      },
+      "unanswerable_returned_nothing": 0.0
+    },
+    "Hybrid (embeddings + graph)": {
+      "recall@3": 0.881,
+      "recall@5": 0.931,
+      "mrr": 0.906,
+      "ndcg@5": 0.862,
+      "by_type": {
+        "factual": 1.0,
+        "multi-hop": 0.646,
+        "relationship": 1.0,
+        "comparative": 1.0,
+        "global": 0.75
+      },
+      "unanswerable_returned_nothing": 0.0
+    },
+    "Router picks": {
+      "recall@3": 0.889,
+      "recall@5": 0.958,
+      "mrr": 0.936,
+      "ndcg@5": 0.906,
+      "by_type": {
+        "factual": 1.0,
+        "multi-hop": 0.646,
+        "relationship": 1.0,
+        "comparative": 1.0,
+        "global": 0.833
+      },
+      "unanswerable_returned_nothing": 0.0
+    }
+  },
+  "graph": {
+    "entities": 37,
+    "relationships": 48,
+    "merges": 2,
+    "communities": 5
+  },
+  "build_seconds": 47.45,
+  "build_peak_mb": 3.1,
+  "resolution": {
+    "alternate_spellings": 4,
+    "joined": 1,
+    "wrong_merges": 0
+  },
+  "answers": {
+    "answerable": 30,
+    "answered": 28,
+    "citation_precision": 0.955,
+    "unanswerable_declined": 1.0,
+    "failed": 0,
+    "unanswerable": 5
+  },
+  "date": "2026-12-25"
+}

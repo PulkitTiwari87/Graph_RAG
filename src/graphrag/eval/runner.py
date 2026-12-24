@@ -316,14 +316,17 @@ def run() -> dict[str, Any]:
 
 
 def _table(part: dict[str, Any]) -> str:
+    timed = all("median_ms" in s for s in part["systems"].values())
     lines = [
-        "| Strategy | Recall@3 | Recall@5 | MRR | NDCG@5 | Nothing for unanswerable | Median ms |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Strategy | Recall@3 | Recall@5 | MRR | NDCG@5 | Nothing for unanswerable |"
+        + (" Median ms |" if timed else ""),
+        "| --- | ---: | ---: | ---: | ---: | ---: |" + (" ---: |" if timed else ""),
     ]
     for label, s in part["systems"].items():
         lines.append(
             f"| {label} | {s['recall@3']:.2f} | {s['recall@5']:.2f} | {s['mrr']:.2f} |"
-            f" {s['ndcg@5']:.2f} | {s['unanswerable_returned_nothing']:.0%} | {s['median_ms']} |"
+            f" {s['ndcg@5']:.2f} | {s['unanswerable_returned_nothing']:.0%} |"
+            + (f" {s['median_ms']} |" if timed else "")
         )
     kinds = list(next(iter(part["systems"].values()))["by_type"])
     lines += [
@@ -429,26 +432,54 @@ def run_live(settings: Settings) -> dict[str, Any]:
     part.pop("drawing")
     for system in part["systems"].values():
         system.pop("rankings")
+    part["answers"]["unanswerable"] = sum(1 for q in questions if not q["docs"])
+    return relabel(
+        {
+            "model": client.model,
+            "embedder": build_embedder(settings).model,
+            "date": time.strftime("%Y-%m-%d"),
+            "extraction": extraction_scores(corpus, client),
+            **part,
+        }
+    )
+
+
+#: With a real embedder, the strategies that "match words" offline match meaning.
+_LIVE_LABELS = {
+    "Word matching only": "Embedding search only",
+    "Hybrid (words + graph)": "Hybrid (embeddings + graph)",
+}
+
+
+def relabel(results: dict[str, Any]) -> dict[str, Any]:
+    """Name the strategies for a live run and drop its timings. A question's vector is fetched by
+    the first strategy and reused by the rest, so their times cannot be compared."""
     return {
-        "model": client.model,
-        "embedder": build_embedder(settings).model,
-        "extraction": extraction_scores(corpus, client),
-        **part,
+        **results,
+        "systems": {
+            _LIVE_LABELS.get(label, label): {k: v for k, v in s.items() if k != "median_ms"}
+            for label, s in results["systems"].items()
+        },
     }
 
 
 def live_report(results: dict[str, Any]) -> str:
     a = results["answers"]
+    declined = round(a["unanswerable_declined"] * a["unanswerable"])
     return "\n".join(
         [
             "# Evaluation with a real model",
             "",
-            f"`python -m graphrag.eval.runner --live` on {time.strftime('%Y-%m-%d')}:"
+            f"`python -m graphrag.eval.runner --live` on {results['date']}:"
             f" extraction and answers by `{results['model']}`, vectors by"
-            f" `{results['embedder']}`. The same 12"
-            " documents and 35 questions. One run; a model's replies vary between runs.",
+            f" `{results['embedder']}`. The same 12 short, invented"
+            " documents and 35 questions. One run; a model's replies vary between runs, and with"
+            " this few questions a difference of 0.03 is about one question.",
             "",
             "## Extraction against the hand labels",
+            "",
+            "A relationship counts when both ends match; its type and direction are not checked."
+            " These scores come from a second extraction pass, not the one that built the graph.",
             "",
             "| | Precision | Recall | F1 |",
             "| --- | ---: | ---: | ---: |",
@@ -459,13 +490,18 @@ def live_report(results: dict[str, Any]) -> str:
             "",
             "## Retrieval",
             "",
-            _table(results).replace("Word matching only", "Embedding search only"),
+            _table(results),
+            "",
+            "No timings here: each question's vector is fetched once and then reused.",
             "",
             "## Answers (router's choice of retrievers)",
             "",
-            f"- {a['answered']} of {a['answerable']} answerable questions answered.",
-            f"- {a['citation_precision']:.0%} of cited documents hold the answer.",
-            f"- {a['unanswerable_declined']:.0%} of unanswerable questions declined.",
+            f"- The model answered {a['answered']} of the {a['answerable']} answerable questions."
+            " Whether those answers are right was not checked.",
+            f"- On average {a['citation_precision']:.0%} of the documents an answer cites are ones"
+            " labelled as holding the answer. The claims themselves were not checked.",
+            f"- It declined {declined} of {a['unanswerable']} questions the documents cannot"
+            " answer.",
             f"- {a['failed']} questions got no reply from the provider.",
             "",
         ]
