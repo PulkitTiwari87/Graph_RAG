@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
+import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -341,6 +344,26 @@ def test_the_landing_page_shows_exactly_what_the_evaluation_measures(client: Tes
     block = page.split('<script type="application/json" id="evidence">')[1].split("</script>")[0]
 
     assert json.loads(block) == json.loads(json.dumps(page_data(run())))
+
+
+def test_communities_are_the_same_in_every_process() -> None:
+    """Python orders sets of strings differently in each process; the seed alone is not enough."""
+    script = (
+        "import networkx as nx; from graphrag.graph import detect_communities;"
+        "g = nx.les_miserables_graph(); print(detect_communities(g))"
+    )
+    outputs = {
+        subprocess.run(
+            [sys.executable, "-c", script],
+            env={**os.environ, "PYTHONHASHSEED": seed},
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+        for seed in ("1", "2", "3", "4")
+    }
+
+    assert len(outputs) == 1
 
 
 # --- rule extraction -------------------------------------------------------------------------

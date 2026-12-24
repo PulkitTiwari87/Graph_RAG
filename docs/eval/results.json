@@ -206,7 +206,7 @@
           "global": 0.25
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 1.6,
+        "median_ms": 1.3,
         "rankings": [
           [
             "01_company.txt",
@@ -370,7 +370,7 @@
           "global": 0.25
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 0.7,
+        "median_ms": 0.4,
         "rankings": [
           [
             "01_company.txt",
@@ -521,6 +521,168 @@
           []
         ]
       },
+      "Graph: communities": {
+        "recall@3": 0.556,
+        "recall@5": 0.697,
+        "mrr": 0.572,
+        "ndcg@5": 0.567,
+        "by_type": {
+          "factual": 0.4,
+          "multi-hop": 0.583,
+          "relationship": 1.0,
+          "comparative": 0.625,
+          "global": 0.167
+        },
+        "unanswerable_returned_nothing": 0.6,
+        "median_ms": 1.3,
+        "rankings": [
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "07_fix.txt"
+          ],
+          [
+            "01_company.txt",
+            "02_partnership.txt",
+            "03_research.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "09_wind.txt"
+          ],
+          [
+            "03_research.txt",
+            "11_repair.txt",
+            "09_wind.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "07_fix.txt"
+          ],
+          [],
+          [
+            "01_company.txt",
+            "02_partnership.txt",
+            "03_research.txt"
+          ],
+          [],
+          [
+            "01_company.txt",
+            "02_partnership.txt",
+            "03_research.txt"
+          ],
+          [
+            "01_company.txt",
+            "02_partnership.txt",
+            "03_research.txt"
+          ],
+          [
+            "03_research.txt",
+            "01_company.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "09_wind.txt",
+            "04_engineering.txt",
+            "06_incident.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "07_fix.txt"
+          ],
+          [
+            "03_research.txt",
+            "11_repair.txt",
+            "09_wind.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "04_engineering.txt",
+            "06_incident.txt"
+          ],
+          [
+            "10_inspection.txt",
+            "04_engineering.txt",
+            "05_supplier.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "07_fix.txt"
+          ],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "07_fix.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "03_research.txt"
+          ],
+          [
+            "03_research.txt",
+            "11_repair.txt",
+            "09_wind.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "10_inspection.txt",
+            "04_engineering.txt",
+            "05_supplier.txt"
+          ],
+          [
+            "01_company.txt",
+            "04_engineering.txt",
+            "08_funding.txt"
+          ],
+          [
+            "01_company.txt",
+            "02_partnership.txt",
+            "03_research.txt"
+          ],
+          [],
+          [
+            "04_engineering.txt",
+            "06_incident.txt",
+            "07_fix.txt"
+          ],
+          [],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [],
+          [
+            "01_company.txt",
+            "02_partnership.txt",
+            "03_research.txt"
+          ],
+          [],
+          []
+        ]
+      },
       "Hybrid (words + graph)": {
         "recall@3": 0.828,
         "recall@5": 0.919,
@@ -534,7 +696,7 @@
           "global": 0.556
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 4.8,
+        "median_ms": 3.8,
         "rankings": [
           [
             "01_company.txt",
@@ -708,7 +870,7 @@
           "global": 0.556
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 2.2,
+        "median_ms": 2.0,
         "rankings": [
           [
             "01_company.txt",
@@ -874,22 +1036,22 @@
       "merges": 5,
       "communities": 7
     },
-    "build_seconds": 0.17,
+    "build_seconds": 0.16,
     "build_peak_mb": 1.6,
     "drawing": {
       "nodes": [
         {
           "name": "Anna Kivi",
-          "x": -0.801,
-          "y": 0.411,
+          "x": -0.766,
+          "y": 0.584,
           "documents": [
             "12_policy.txt"
           ]
         },
         {
           "name": "Baltic Freight Group",
-          "x": -0.188,
-          "y": -0.169,
+          "x": -0.579,
+          "y": 0.04,
           "documents": [
             "02_partnership.txt",
             "06_incident.txt"
@@ -897,8 +1059,8 @@
         },
         {
           "name": "Baltic Science Fund",
-          "x": 1.0,
-          "y": 0.208,
+          "x": 0.767,
+          "y": -0.603,
           "documents": [
             "03_research.txt",
             "11_repair.txt",
@@ -907,8 +1069,8 @@
         },
         {
           "name": "DepthSense",
-          "x": -0.066,
-          "y": -0.004,
+          "x": -0.172,
+          "y": 0.374,
           "documents": [
             "04_engineering.txt",
             "06_incident.txt",
@@ -917,32 +1079,32 @@
         },
         {
           "name": "Harbor Ventures",
-          "x": -0.341,
-          "y": -0.242,
+          "x": -0.787,
+          "y": -0.197,
           "documents": [
             "08_funding.txt"
           ]
         },
         {
           "name": "Henrik Oja",
-          "x": 0.113,
-          "y": 0.954,
+          "x": 0.832,
+          "y": 0.494,
           "documents": [
             "05_supplier.txt"
           ]
         },
         {
           "name": "Ines Halloran",
-          "x": -0.21,
-          "y": -0.525,
+          "x": -0.236,
+          "y": -0.793,
           "documents": [
             "03_research.txt"
           ]
         },
         {
           "name": "Jonas Petrauskas",
-          "x": -0.132,
-          "y": -0.077,
+          "x": -0.453,
+          "y": 0.292,
           "documents": [
             "02_partnership.txt",
             "06_incident.txt"
@@ -950,8 +1112,8 @@
         },
         {
           "name": "Klaipeda",
-          "x": -0.077,
-          "y": 0.208,
+          "x": -0.316,
+          "y": 0.834,
           "documents": [
             "02_partnership.txt",
             "06_incident.txt"
@@ -959,8 +1121,8 @@
         },
         {
           "name": "Liisa Tamm",
-          "x": -0.184,
-          "y": -0.706,
+          "x": 0.168,
+          "y": -0.91,
           "documents": [
             "09_wind.txt",
             "11_repair.txt"
@@ -968,8 +1130,8 @@
         },
         {
           "name": "Lumen Robotics",
-          "x": -0.225,
-          "y": -0.265,
+          "x": -0.522,
+          "y": -0.267,
           "documents": [
             "01_company.txt",
             "02_partnership.txt",
@@ -979,24 +1141,24 @@
         },
         {
           "name": "Mara Velling",
-          "x": -0.238,
-          "y": -0.348,
+          "x": -0.638,
+          "y": -0.518,
           "documents": [
             "01_company.txt"
           ]
         },
         {
           "name": "Marek Soo",
-          "x": 0.855,
-          "y": -0.475,
+          "x": 0.518,
+          "y": -0.783,
           "documents": [
             "11_repair.txt"
           ]
         },
         {
           "name": "Marlin Offshore Systems",
-          "x": 0.286,
-          "y": 0.067,
+          "x": 0.607,
+          "y": 0.011,
           "documents": [
             "05_supplier.txt",
             "09_wind.txt",
@@ -1005,8 +1167,8 @@
         },
         {
           "name": "Northgate Institute",
-          "x": -0.2,
-          "y": -0.629,
+          "x": -0.024,
+          "y": -0.886,
           "documents": [
             "03_research.txt",
             "11_repair.txt"
@@ -1014,8 +1176,8 @@
         },
         {
           "name": "OpenGrip",
-          "x": -0.151,
-          "y": 0.238,
+          "x": 0.029,
+          "y": 0.858,
           "documents": [
             "01_company.txt",
             "03_research.txt",
@@ -1024,16 +1186,16 @@
         },
         {
           "name": "Oskar Berg",
-          "x": 0.365,
-          "y": 0.081,
+          "x": 0.677,
+          "y": -0.194,
           "documents": [
             "10_inspection.txt"
           ]
         },
         {
           "name": "Porter",
-          "x": -0.1,
-          "y": 0.135,
+          "x": -0.162,
+          "y": 0.692,
           "documents": [
             "01_company.txt",
             "02_partnership.txt",
@@ -1043,8 +1205,8 @@
         },
         {
           "name": "Priya Raman",
-          "x": -0.139,
-          "y": -0.137,
+          "x": -0.347,
+          "y": 0.055,
           "documents": [
             "04_engineering.txt",
             "07_fix.txt"
@@ -1052,16 +1214,16 @@
         },
         {
           "name": "Ray",
-          "x": 0.183,
-          "y": 0.048,
+          "x": 0.442,
+          "y": 0.217,
           "documents": [
             "10_inspection.txt"
           ]
         },
         {
           "name": "Riga",
-          "x": -0.299,
-          "y": -0.299,
+          "x": -0.304,
+          "y": -0.367,
           "documents": [
             "01_company.txt",
             "08_funding.txt",
@@ -1070,40 +1232,40 @@
         },
         {
           "name": "Saaremaa",
-          "x": 0.696,
-          "y": 0.592,
+          "x": 0.997,
+          "y": -0.16,
           "documents": [
             "09_wind.txt"
           ]
         },
         {
           "name": "Skerry Wind Cooperative",
-          "x": 0.732,
-          "y": 0.632,
+          "x": 1.0,
+          "y": 0.011,
           "documents": [
             "09_wind.txt"
           ]
         },
         {
           "name": "Sofia Lindqvist",
-          "x": -0.429,
-          "y": -0.229,
+          "x": -0.946,
+          "y": -0.074,
           "documents": [
             "08_funding.txt"
           ]
         },
         {
           "name": "SoftTouch",
-          "x": -0.186,
-          "y": 0.316,
+          "x": 0.225,
+          "y": 0.914,
           "documents": [
             "03_research.txt"
           ]
         },
         {
           "name": "Tallinn",
-          "x": -0.197,
-          "y": -0.343,
+          "x": -0.531,
+          "y": -0.474,
           "documents": [
             "01_company.txt",
             "04_engineering.txt"
@@ -1111,8 +1273,8 @@
         },
         {
           "name": "Tartu",
-          "x": 0.006,
-          "y": 0.018,
+          "x": 0.033,
+          "y": 0.479,
           "documents": [
             "04_engineering.txt",
             "05_supplier.txt"
@@ -1120,8 +1282,8 @@
         },
         {
           "name": "Teodor Kask",
-          "x": -0.216,
-          "y": -0.399,
+          "x": -0.439,
+          "y": -0.592,
           "documents": [
             "01_company.txt",
             "03_research.txt",
@@ -1130,16 +1292,16 @@
         },
         {
           "name": "University of Tartu",
-          "x": 0.078,
-          "y": 0.915,
+          "x": 0.728,
+          "y": 0.626,
           "documents": [
             "05_supplier.txt"
           ]
         },
         {
           "name": "Virtus Optics",
-          "x": 0.063,
-          "y": 0.024,
+          "x": 0.166,
+          "y": 0.353,
           "documents": [
             "04_engineering.txt",
             "05_supplier.txt",
@@ -1266,6 +1428,11 @@
           29
         ]
       ]
+    },
+    "resolution": {
+      "alternate_spellings": 5,
+      "joined": 5,
+      "wrong_merges": 0
     }
   },
   "hand_graph": {
@@ -1283,7 +1450,7 @@
           "global": 0.556
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 1.0,
+        "median_ms": 0.8,
         "rankings": [
           [
             "01_company.txt",
@@ -1454,7 +1621,7 @@
           "global": 0.25
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 1.2,
+        "median_ms": 1.3,
         "rankings": [
           [
             "01_company.txt",
@@ -1622,7 +1789,7 @@
           "global": 0.25
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 0.5,
+        "median_ms": 0.4,
         "rankings": [
           [
             "01_company.txt",
@@ -1777,6 +1944,174 @@
           []
         ]
       },
+      "Graph: communities": {
+        "recall@3": 0.619,
+        "recall@5": 0.728,
+        "mrr": 0.59,
+        "ndcg@5": 0.593,
+        "by_type": {
+          "factual": 0.8,
+          "multi-hop": 0.354,
+          "relationship": 0.9,
+          "comparative": 0.625,
+          "global": 0.25
+        },
+        "unanswerable_returned_nothing": 0.6,
+        "median_ms": 0.8,
+        "rankings": [
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "10_inspection.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "06_incident.txt",
+            "02_partnership.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "11_repair.txt",
+            "09_wind.txt",
+            "03_research.txt"
+          ],
+          [
+            "03_research.txt",
+            "01_company.txt",
+            "07_fix.txt"
+          ],
+          [
+            "11_repair.txt",
+            "09_wind.txt",
+            "03_research.txt"
+          ],
+          [
+            "11_repair.txt",
+            "09_wind.txt",
+            "03_research.txt"
+          ],
+          [
+            "03_research.txt",
+            "01_company.txt",
+            "07_fix.txt"
+          ],
+          [],
+          [
+            "06_incident.txt",
+            "02_partnership.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "06_incident.txt",
+            "02_partnership.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "06_incident.txt",
+            "02_partnership.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "11_repair.txt",
+            "09_wind.txt",
+            "06_incident.txt"
+          ],
+          [
+            "06_incident.txt",
+            "02_partnership.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "11_repair.txt",
+            "09_wind.txt",
+            "03_research.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "06_incident.txt",
+            "04_engineering.txt",
+            "02_partnership.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "10_inspection.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "06_incident.txt",
+            "02_partnership.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "05_supplier.txt",
+            "10_inspection.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "01_company.txt",
+            "03_research.txt",
+            "08_funding.txt"
+          ],
+          [
+            "11_repair.txt",
+            "09_wind.txt",
+            "03_research.txt"
+          ],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [
+            "06_incident.txt",
+            "04_engineering.txt",
+            "05_supplier.txt"
+          ],
+          [
+            "11_repair.txt",
+            "01_company.txt",
+            "09_wind.txt"
+          ],
+          [
+            "03_research.txt",
+            "01_company.txt",
+            "07_fix.txt"
+          ],
+          [],
+          [
+            "05_supplier.txt",
+            "10_inspection.txt",
+            "04_engineering.txt"
+          ],
+          [],
+          [
+            "01_company.txt",
+            "08_funding.txt",
+            "04_engineering.txt"
+          ],
+          [],
+          [
+            "06_incident.txt",
+            "02_partnership.txt",
+            "04_engineering.txt"
+          ],
+          [],
+          []
+        ]
+      },
       "Hybrid (words + graph)": {
         "recall@3": 0.844,
         "recall@5": 0.919,
@@ -1790,7 +2125,7 @@
           "global": 0.556
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 4.4,
+        "median_ms": 4.0,
         "rankings": [
           [
             "01_company.txt",
@@ -1967,7 +2302,7 @@
           "global": 0.556
         },
         "unanswerable_returned_nothing": 0.6,
-        "median_ms": 2.1,
+        "median_ms": 1.9,
         "rankings": [
           [
             "01_company.txt",
@@ -2133,22 +2468,22 @@
       "merges": 0,
       "communities": 5
     },
-    "build_seconds": 0.14,
+    "build_seconds": 0.13,
     "build_peak_mb": 2.1,
     "drawing": {
       "nodes": [
         {
           "name": "Anna Kivi",
-          "x": -0.046,
-          "y": -0.894,
+          "x": 0.315,
+          "y": 0.299,
           "documents": [
             "12_policy.txt"
           ]
         },
         {
           "name": "Baltic Freight Group",
-          "x": -0.343,
-          "y": 0.25,
+          "x": -0.39,
+          "y": 0.314,
           "documents": [
             "02_partnership.txt",
             "06_incident.txt"
@@ -2156,8 +2491,8 @@
         },
         {
           "name": "Baltic Science Fund",
-          "x": -0.048,
-          "y": -0.641,
+          "x": 0.175,
+          "y": -0.057,
           "documents": [
             "03_research.txt",
             "11_repair.txt",
@@ -2166,8 +2501,8 @@
         },
         {
           "name": "DepthSense",
-          "x": -0.086,
-          "y": 0.327,
+          "x": -0.061,
+          "y": 0.375,
           "documents": [
             "04_engineering.txt",
             "06_incident.txt",
@@ -2176,32 +2511,32 @@
         },
         {
           "name": "Harbor Ventures",
-          "x": -0.76,
-          "y": -0.034,
+          "x": -0.937,
+          "y": 0.357,
           "documents": [
             "08_funding.txt"
           ]
         },
         {
           "name": "Henrik Oja",
-          "x": 0.515,
-          "y": 0.787,
+          "x": 0.634,
+          "y": 0.667,
           "documents": [
             "05_supplier.txt"
           ]
         },
         {
           "name": "Ines Halloran",
-          "x": -0.125,
-          "y": -0.494,
+          "x": -0.274,
+          "y": -0.593,
           "documents": [
             "03_research.txt"
           ]
         },
         {
           "name": "Jonas Petrauskas",
-          "x": -0.244,
-          "y": 0.444,
+          "x": -0.213,
+          "y": 0.59,
           "documents": [
             "02_partnership.txt",
             "06_incident.txt"
@@ -2209,8 +2544,8 @@
         },
         {
           "name": "Klaipeda hub",
-          "x": -0.48,
-          "y": 0.323,
+          "x": -0.563,
+          "y": 0.068,
           "documents": [
             "02_partnership.txt",
             "06_incident.txt"
@@ -2218,8 +2553,8 @@
         },
         {
           "name": "Liisa Tamm",
-          "x": 0.489,
-          "y": -0.348,
+          "x": 0.448,
+          "y": -0.728,
           "documents": [
             "09_wind.txt",
             "11_repair.txt"
@@ -2227,8 +2562,8 @@
         },
         {
           "name": "Lumen Robotics",
-          "x": -0.488,
-          "y": -0.068,
+          "x": -0.661,
+          "y": 0.169,
           "documents": [
             "01_company.txt",
             "02_partnership.txt",
@@ -2238,24 +2573,24 @@
         },
         {
           "name": "Mara Velling",
-          "x": -0.746,
-          "y": -0.172,
+          "x": -1.0,
+          "y": 0.095,
           "documents": [
             "01_company.txt"
           ]
         },
         {
           "name": "Marek Soo",
-          "x": 0.339,
-          "y": -0.761,
+          "x": 0.445,
+          "y": -0.505,
           "documents": [
             "11_repair.txt"
           ]
         },
         {
           "name": "Marlin Offshore Systems",
-          "x": 0.63,
-          "y": 0.282,
+          "x": 0.793,
+          "y": -0.115,
           "documents": [
             "05_supplier.txt",
             "09_wind.txt",
@@ -2264,8 +2599,8 @@
         },
         {
           "name": "Northgate Institute",
-          "x": 0.198,
-          "y": -0.561,
+          "x": 0.158,
+          "y": -0.52,
           "documents": [
             "03_research.txt",
             "11_repair.txt"
@@ -2273,8 +2608,8 @@
         },
         {
           "name": "OpenGrip",
-          "x": -0.308,
-          "y": -0.153,
+          "x": -0.475,
+          "y": -0.444,
           "documents": [
             "01_company.txt",
             "03_research.txt",
@@ -2283,16 +2618,16 @@
         },
         {
           "name": "Oskar Berg",
-          "x": 0.864,
-          "y": 0.342,
+          "x": 0.924,
+          "y": -0.377,
           "documents": [
             "10_inspection.txt"
           ]
         },
         {
           "name": "Porter arm",
-          "x": -0.347,
-          "y": 0.132,
+          "x": -0.393,
+          "y": 0.027,
           "documents": [
             "01_company.txt",
             "02_partnership.txt",
@@ -2302,8 +2637,8 @@
         },
         {
           "name": "Priya Raman",
-          "x": -0.251,
-          "y": 0.126,
+          "x": -0.436,
+          "y": 0.501,
           "documents": [
             "04_engineering.txt",
             "07_fix.txt"
@@ -2311,16 +2646,16 @@
         },
         {
           "name": "Ray",
-          "x": 0.562,
-          "y": 0.457,
+          "x": 0.847,
+          "y": 0.143,
           "documents": [
             "10_inspection.txt"
           ]
         },
         {
           "name": "Riga",
-          "x": -0.257,
-          "y": -0.358,
+          "x": -0.212,
+          "y": 0.134,
           "documents": [
             "01_company.txt",
             "08_funding.txt",
@@ -2329,40 +2664,40 @@
         },
         {
           "name": "Saaremaa",
-          "x": 0.917,
-          "y": -0.129,
+          "x": 0.828,
+          "y": -0.801,
           "documents": [
             "09_wind.txt"
           ]
         },
         {
           "name": "Skerry Wind Cooperative",
-          "x": 0.688,
-          "y": -0.066,
+          "x": 0.74,
+          "y": -0.543,
           "documents": [
             "09_wind.txt"
           ]
         },
         {
           "name": "Sofia Lindqvist",
-          "x": -0.721,
-          "y": 0.055,
+          "x": -0.829,
+          "y": 0.486,
           "documents": [
             "08_funding.txt"
           ]
         },
         {
           "name": "SoftTouch",
-          "x": -0.285,
-          "y": -0.434,
+          "x": -0.453,
+          "y": -0.764,
           "documents": [
             "03_research.txt"
           ]
         },
         {
           "name": "Tallinn",
-          "x": -0.584,
-          "y": -0.279,
+          "x": -0.844,
+          "y": -0.154,
           "documents": [
             "01_company.txt",
             "04_engineering.txt"
@@ -2370,8 +2705,8 @@
         },
         {
           "name": "Tartu",
-          "x": 0.348,
-          "y": 0.711,
+          "x": 0.854,
+          "y": 0.448,
           "documents": [
             "04_engineering.txt",
             "05_supplier.txt"
@@ -2379,8 +2714,8 @@
         },
         {
           "name": "Teodor Kask",
-          "x": -0.411,
-          "y": -0.339,
+          "x": -0.625,
+          "y": -0.289,
           "documents": [
             "01_company.txt",
             "03_research.txt",
@@ -2389,16 +2724,16 @@
         },
         {
           "name": "University of Tartu",
-          "x": 0.629,
-          "y": 1.0,
+          "x": 0.611,
+          "y": 0.918,
           "documents": [
             "05_supplier.txt"
           ]
         },
         {
           "name": "Virtus Optics",
-          "x": 0.35,
-          "y": 0.496,
+          "x": 0.565,
+          "y": 0.31,
           "documents": [
             "04_engineering.txt",
             "05_supplier.txt",
@@ -2569,6 +2904,11 @@
           29
         ]
       ]
+    },
+    "resolution": {
+      "alternate_spellings": 0,
+      "joined": 0,
+      "wrong_merges": 0
     }
   }
 }

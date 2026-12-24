@@ -71,6 +71,10 @@ def chunk_text(text: str, chunk_size: int, chunk_overlap: int) -> list[ChunkSpan
 
     With ``chunk_overlap=0`` the whitespace between two chunks belongs to neither of them, so the
     chunks do not cover every offset. Every non-whitespace character is still in a chunk.
+
+    "Overlap is at least ``chunk_overlap``" does **not** hold after a chunk of a single sentence:
+    repeating it would restart where that chunk began, so the next one starts after it. Retrieval
+    over long-sentence documents therefore gets little or no overlap.
     """
     if chunk_size <= 0:
         raise ValueError("chunk_size must be positive")

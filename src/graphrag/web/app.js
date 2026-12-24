@@ -171,7 +171,7 @@ $("upload-form").addEventListener("submit", (event) => {
 const canvas = $("canvas");
 const context = canvas.getContext("2d");
 const PALETTE = ["#0f8b8d", "#d1495b", "#edae49", "#5b6cff", "#66a182", "#9d4edd", "#e76f51", "#4d908e"];
-let nodes = [], edges = [], focus = "", selected = null, heat = 0;
+let nodes = [], edges = [], focus = "", selected = null;
 let view = { x: 0, y: 0, k: 1 };
 
 const colourOf = (key) => {
@@ -198,9 +198,11 @@ async function loadGraph(center = "") {
   $("graph-type").value = types.includes(chosen) ? chosen : "";
   $("graph-count").textContent = `${nodes.length} of ${data.total_entities} entities, ${edges.length} relationships`;
   selected = null;
-  view = { x: 0, y: 0, k: 1, touched: false };
-  heat = 300;
-  requestAnimationFrame(tick);
+  view = { x: 0, y: 0, k: 1 };
+  // Lay out before the first draw, so nothing moves under the pointer.
+  for (let i = 0; i < 300; i++) step();
+  fit();
+  draw();
   if (!nodes.length) {
     $("detail").replaceChildren(el("p", {}, "The graph is empty. Add a document, then choose Extract graph."));
   }
@@ -236,17 +238,7 @@ function step() {
   }
 }
 
-function tick() {
-  if ($("graph").hidden) return;
-  if (heat > 0) {
-    step(); heat -= 1;
-    if (!view.touched) fit();
-    requestAnimationFrame(tick);
-  }
-  draw();
-}
-
-// Show the whole graph, leaving room for labels, until the person pans or zooms.
+// Show the whole graph, leaving room for labels.
 function fit() {
   if (!nodes.length) return;
   const { width, height } = canvas.getBoundingClientRect();
@@ -322,7 +314,7 @@ canvas.addEventListener("pointermove", (event) => {
   const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
   if (Math.abs(dx) + Math.abs(dy) > 2) drag.moved = true;
   if (drag.node) Object.assign(drag.node, pointAt(event));
-  else { view.x += dx; view.y += dy; view.touched = true; }
+  else { view.x += dx; view.y += dy; }
   drag.x = event.clientX; drag.y = event.clientY;
   draw();
 });
@@ -341,7 +333,6 @@ canvas.addEventListener("dblclick", (event) => {
 });
 canvas.addEventListener("wheel", (event) => {
   event.preventDefault();
-  view.touched = true;
   view.k = Math.min(4, Math.max(0.15, view.k * (event.deltaY < 0 ? 1.15 : 0.87)));
   draw();
 }, { passive: false });

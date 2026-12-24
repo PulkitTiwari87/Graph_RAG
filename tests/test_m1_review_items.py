@@ -191,6 +191,29 @@ def test_csv_row_count_leaves_out_rows_with_no_values(tmp_path: Path) -> None:
     assert load_file(path).metadata["rows"] == 1
 
 
+# --- before M3 and M4 ------------------------------------------------------------------------
+
+
+def test_superseding_a_failed_version_leaves_its_record_alone(conn: sqlite3.Connection) -> None:
+    documents = DocumentRepo(conn)
+    failed = _document().model_copy(update={"status": "failed"})
+    documents.insert(failed)
+
+    documents.supersede(failed.id)
+
+    kept = documents.get(failed.id)
+    assert kept is not None and kept.status == "failed"
+
+
+def test_single_sentence_chunks_do_not_overlap() -> None:
+    text = " ".join(f"This sentence is long enough to fill a chunk, number {i}." for i in range(3))
+
+    chunks = chunk_text(text, 100, 95)
+
+    assert len(chunks) == 3
+    assert all(a.char_end <= b.char_start for a, b in zip(chunks, chunks[1:], strict=False))
+
+
 # --- C2-4: chunking without overlap ----------------------------------------------------------
 
 

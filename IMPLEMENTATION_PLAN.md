@@ -127,7 +127,9 @@ Validation met: 21 tests; ruff clean; secret never appears in repr/health; Netwo
 M3 to M10 are built. None has been reviewed by anyone but the author, and nothing that needs a model
 has run, so these criteria are **unverified**: M2 extraction accuracy, M4 semantic retrieval, M7 answer
 quality and routing by model, M9 answer metrics. Not done: the Qdrant adapter (M4), the Docker image
-build (M10), a browser check of a 500-node graph (M8). Measured results: `docs/eval/report.md`.
+build (M10), a browser check of a 500-node graph (M8). **M5's multi-hop goal was not met:** on the sample
+corpus PageRank and traversal retrieve fewer connected evidence chains than word matching.
+Measured results: `docs/eval/report.md`.
 
 ## Task list (reviewed 2026-12-24)
 

@@ -259,7 +259,19 @@ def detect_communities(
     graph: nx.Graph, *, seed: int = 42, max_size: int = MAX_COMMUNITY
 ) -> list[tuple[int, int | None, list[str]]]:
     """``(level, parent index, members)``. Large communities are split again one level down."""
-    found: list[tuple[int, int | None, list[str]]] = []
+    # Leiden sees numbers, not names: Python orders sets of strings differently in every process,
+    # which would change the result despite the seed.
+    names = sorted(graph.nodes)
+    number = {name: i for i, name in enumerate(names)}
+    numbered = nx.Graph()
+    numbered.add_nodes_from(range(len(names)))
+    numbered.add_edges_from(
+        sorted(
+            (*sorted((number[a], number[b])), {"weight": w})
+            for a, b, w in graph.edges(data="weight", default=1.0)
+        )
+    )
+    found: list[tuple[int, int | None, list[int]]] = []
 
     def split(subgraph: nx.Graph, level: int, parent: int | None) -> None:
         # metric="modularity": the default, cpm, fragments badly (D7).
@@ -271,11 +283,11 @@ def detect_communities(
                 continue
             found.append((level, parent, part))
             if len(part) > max_size and len(part) < subgraph.number_of_nodes():
-                split(graph.subgraph(part).copy(), level + 1, len(found) - 1)
+                split(numbered.subgraph(part).copy(), level + 1, len(found) - 1)
 
     if graph.number_of_nodes() >= MIN_ENTITIES_FOR_COMMUNITIES and graph.number_of_edges():
-        split(graph, 0, None)
-    return found
+        split(numbered, 0, None)
+    return [(level, parent, [names[i] for i in part]) for level, parent, part in found]
 
 
 def _store_communities(conn: sqlite3.Connection) -> int:

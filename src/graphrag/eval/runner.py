@@ -34,16 +34,23 @@ from graphrag.extraction.rules import RuleExtractor
 from graphrag.extraction.schema import EntityCandidate, Extraction, RelationshipCandidate
 from graphrag.graph import list_entities, projection, refresh_index
 from graphrag.ingestion.pipeline import run_ingest
+from graphrag.resolution import normalise
 from graphrag.retrieval import Index, retrieve
 from graphrag.storage.db import connect, migrate
 from graphrag.vector import NumpyVectorStore
 
 HERE = Path(__file__).parent
+CAVEAT = (
+    "The extractor's list of organisation words, one of its splitting rules and the router's cue"
+    " words were written after the documents and questions, by the same author, so extraction and"
+    " routing scores are optimistic."
+)
 #: Strategy in the report -> strategy in the code.
 SYSTEMS = {
     "Word matching only": "vector",
     "Graph: PageRank": "ppr",
     "Graph: traversal": "traversal",
+    "Graph: communities": "community",
     "Hybrid (words + graph)": "hybrid",
     "Router picks": "auto",
 }
@@ -151,6 +158,7 @@ def _evaluate(
                     "rankings": rankings,
                 }
             drawing = _drawing(conn)
+            resolution = resolution_scores(conn, corpus)
         finally:
             conn.close()
     return {
@@ -159,7 +167,30 @@ def _evaluate(
         "build_seconds": round(build_seconds, 2),
         "build_peak_mb": round(peak / 1_000_000, 1),
         "drawing": drawing,
+        "resolution": resolution,
     }
+
+
+def resolution_scores(conn: sqlite3.Connection, corpus: dict[str, Any]) -> dict[str, int]:
+    """Were the labelled spellings of one thing joined, and were two different things?"""
+    gold = {
+        normalise(surface): entry.split("|")[0]
+        for document in corpus.values()
+        for entry in document["entities"]
+        for surface in entry.split("|")
+    }
+    found: dict[str, set[str]] = {}
+    spellings: dict[str, int] = {}
+    wrong = 0
+    for entity in list_entities(conn, limit=1000):
+        known = {normalise(a) for a in entity["aliases"]} & gold.keys()
+        wrong += len({gold[s] for s in known}) > 1
+        for surface in known:
+            found.setdefault(gold[surface], set()).add(entity["id"])
+            spellings[gold[surface]] = spellings.get(gold[surface], 0) + 1
+    extra = sum(count - 1 for count in spellings.values())
+    split = sum(len(entities) - 1 for entities in found.values())
+    return {"alternate_spellings": extra, "joined": extra - split, "wrong_merges": wrong}
 
 
 def _drawing(conn: sqlite3.Connection) -> dict[str, Any]:
@@ -170,7 +201,10 @@ def _drawing(conn: sqlite3.Connection) -> dict[str, Any]:
     ordered = nx.Graph()
     ordered.add_nodes_from(ids)
     ordered.add_edges_from(sorted(sorted(edge) for edge in graph.edges))
-    spots = nx.spring_layout(ordered, seed=7, k=0.55, iterations=200)
+    # A faint hub holds the unconnected pieces in, so they do not squeeze the rest into a knot.
+    held = ordered.copy()
+    held.add_weighted_edges_from([("hub", entity_id, 0.15) for entity_id in ids])
+    spots = nx.spring_layout(held, seed=7, k=0.6, iterations=300)
     number = {entity_id: n for n, entity_id in enumerate(ids)}
     return {
         "nodes": [
@@ -268,8 +302,12 @@ def report(results: dict[str, Any]) -> str:
                 for kind, s in extraction.items()
             ],
             "",
-            "One rule (splitting 'X of Y') was corrected after looking at this corpus, so these"
-            " scores flatter the extractor.",
+            CAVEAT,
+            "",
+            "Entity resolution on the rule-built graph: {joined} of {alternate_spellings} alternate"
+            " spellings joined to their entity, {wrong_merges} wrong merges.".format(
+                **results["rule_graph"]["resolution"]
+            ),
             "",
             "## Retrieval on the graph the rules built",
             "",
@@ -277,7 +315,8 @@ def report(results: dict[str, Any]) -> str:
             "",
             "## Retrieval on a graph built from the hand labels",
             "",
-            "What the same retrieval code does when extraction is perfect.",
+            "The same retrieval code on hand-labelled names and links. It is not a perfect graph:"
+            " aliases are left out and every link has the same type.",
             "",
             _table(results["hand_graph"]),
             "",
@@ -296,6 +335,7 @@ def page_data(results: dict[str, Any]) -> dict[str, Any]:
     return {
         "documents": results["documents"],
         "extraction": results["extraction"],
+        "resolution": part["resolution"],
         "questions": questions,
         "drawing": part["drawing"],
         **{

@@ -109,11 +109,15 @@ class DocumentRepo:
         return [_to_document(r) for r in rows], int(total)
 
     def supersede(self, document_id: str) -> None:
-        """Retire a document version and its chunks; a newer version has taken over."""
-        self._conn.execute(
-            "UPDATE documents SET status = 'superseded' WHERE id = ?", (document_id,)
+        """Retire an *active* version and its chunks. A failed version keeps its record."""
+        retired = self._conn.execute(
+            "UPDATE documents SET status = 'superseded' WHERE id = ? AND status = 'active'",
+            (document_id,),
         )
-        self._conn.execute("UPDATE chunks SET superseded = 1 WHERE document_id = ?", (document_id,))
+        if retired.rowcount:
+            self._conn.execute(
+                "UPDATE chunks SET superseded = 1 WHERE document_id = ?", (document_id,)
+            )
 
     # --- chunks --------------------------------------------------------------------------
     def insert_chunks(self, chunks: builtins.list[Chunk]) -> None:
