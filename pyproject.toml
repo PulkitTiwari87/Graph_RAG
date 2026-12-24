@@ -58,5 +58,5 @@ strict = true
 mypy_path = "src"
 
 [[tool.mypy.overrides]]
-module = ["anthropic", "sentence_transformers"]  # optional extras, imported lazily
+module = ["anthropic", "sentence_transformers", "networkx"]  # optional extras, or no stubs
 ignore_missing_imports = true

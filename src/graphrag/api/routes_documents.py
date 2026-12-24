@@ -7,6 +7,7 @@ HTTP status an ``IngestionError`` becomes (see ``INGESTION_STATUS``).
 
 from __future__ import annotations
 
+import logging
 import sqlite3
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -26,6 +27,7 @@ from graphrag.api.schemas import (
 )
 from graphrag.config import Settings
 from graphrag.domain.models import DocumentStatus
+from graphrag.graph import refresh_index
 from graphrag.ingestion.errors import (
     EmptyDocumentError,
     FileTooLargeError,
@@ -70,6 +72,20 @@ def request_connection(settings: Settings) -> Iterator[sqlite3.Connection]:
 SettingsDep = Annotated[Settings, Depends(get_settings_from_app)]
 
 
+def _ingest(
+    conn: sqlite3.Connection, settings: Settings, source_name: str, raw_bytes: bytes
+) -> IngestOut:
+    """Ingest, then bring vectors (and, when a version was retired, the graph) up to date."""
+    result = run_ingest(conn, settings, source_name=source_name, raw_bytes=raw_bytes)
+    if result.created_new_version:
+        try:
+            refresh_index(conn, settings, rebuild=result.document.version > 1)
+        except Exception:  # the document is stored; indexing runs again after the next change
+            conn.rollback()
+            log.exception("document %s: indexing failed", result.document.id)
+    return _ingest_out(conn, result)
+
+
 def _ingest_out(conn: sqlite3.Connection, result: IngestResult) -> IngestOut:
     chunk_count = DocumentRepo(conn).chunk_count(result.document.id)
     return IngestOut(
@@ -78,6 +94,8 @@ def _ingest_out(conn: sqlite3.Connection, result: IngestResult) -> IngestOut:
         created_new_version=result.created_new_version,
     )
 
+
+log = logging.getLogger("graphrag.api")
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 
@@ -90,7 +108,8 @@ def upload_document(settings: SettingsDep, file: Annotated[UploadFile, File()]) 
         raise HTTPException(status_code=422, detail="the uploaded file needs a filename")
     # Extension and size are plain client-input errors: reject before any row is written.
     check_supported(name)
-    raw_bytes = file.file.read()
+    # One byte past the limit is enough to reject it without reading the rest into memory.
+    raw_bytes = file.file.read(settings.max_upload_mb * 1024 * 1024 + 1)
     check_size(len(raw_bytes), settings)
 
     uploads = settings.data_dir / "uploads"
@@ -103,9 +122,7 @@ def upload_document(settings: SettingsDep, file: Annotated[UploadFile, File()]) 
     source_name = f"uploads/{stored.resolve().name}"
 
     with request_connection(settings) as conn:
-        return _ingest_out(
-            conn, run_ingest(conn, settings, source_name=source_name, raw_bytes=raw_bytes)
-        )
+        return _ingest(conn, settings, source_name, raw_bytes)
 
 
 @router.post("/ingest")
@@ -125,9 +142,7 @@ def ingest_document(settings: SettingsDep, body: IngestRequest) -> IngestOut:
     check_size(len(raw_bytes), settings)
     source_name = candidate.relative_to(data_dir).as_posix()
     with request_connection(settings) as conn:
-        return _ingest_out(
-            conn, run_ingest(conn, settings, source_name=source_name, raw_bytes=raw_bytes)
-        )
+        return _ingest(conn, settings, source_name, raw_bytes)
 
 
 @router.get("")

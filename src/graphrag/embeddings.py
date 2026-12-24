@@ -78,7 +78,12 @@ class OllamaEmbedder:
     """A local embedding model served by Ollama."""
 
     def __init__(
-        self, base_url: str, model: str, *, timeout: float = 120.0, client: httpx.Client | None = None
+        self,
+        base_url: str,
+        model: str,
+        *,
+        timeout: float = 120.0,
+        client: httpx.Client | None = None,
     ) -> None:
         self.model = model
         self._client = client or httpx.Client(base_url=base_url, timeout=timeout)

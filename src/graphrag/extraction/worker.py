@@ -17,6 +17,7 @@ from datetime import UTC, datetime
 from graphrag.config import Settings
 from graphrag.domain.models import Job
 from graphrag.extraction.extractor import extract_document
+from graphrag.graph import refresh_index
 from graphrag.llm.base import LLMClient, LLMError
 from graphrag.storage.db import connect
 from graphrag.storage.documents import DocumentRepo
